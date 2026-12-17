@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CATTI 二级韩语笔译 · 刷题 + 实务 + 单词搭配默写本 (永久存档版)</title>
+<title>CATTI 二级韩语笔译 · 全能刷题 + Naver/选项自动默写本 + AI 精讲</title>
 <style>
   :root {
     --bg: #f4f6fb;
@@ -21,6 +21,9 @@
     --purple: #7c3aed;
     --purple-soft: #f5f3ff;
     --purple-border: #ddd6fe;
+    --naver: #03c75a;
+    --naver-soft: #ecfdf3;
+    --naver-border: #86efac;
     --text: #1e293b;
     --text-sub: #64748b;
     --border: #e2e8f0;
@@ -78,6 +81,9 @@
     --purple: #c4b5fd;
     --purple-soft: rgba(139, 92, 246, 0.18);
     --purple-border: rgba(167, 139, 250, 0.35);
+    --naver: #4ade80;
+    --naver-soft: rgba(3, 199, 90, 0.14);
+    --naver-border: rgba(74, 222, 128, 0.35);
     --success: #4ade80;
     --success-bg: rgba(22, 163, 74, 0.16);
     --success-border: rgba(74, 222, 128, 0.4);
@@ -125,139 +131,99 @@
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
   }
   .topbar-inner {
-    max-width: 1280px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 10px 18px;
+    padding: 10px 16px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
+  .brand { display: flex; align-items: center; gap: 8px; }
   .brand-badge {
-    background: var(--primary);
-    color: #fff;
-    font-weight: 700;
-    font-size: 12px;
-    padding: 4px 9px;
-    border-radius: 8px;
+    background: var(--primary); color: #fff; font-weight: 700;
+    font-size: 12px; padding: 3px 8px; border-radius: 8px;
   }
-  .brand h1 { font-size: 15.5px; font-weight: 700; }
+  .brand h1 { font-size: 15px; font-weight: 700; }
+
   .module-switch {
-    display: inline-flex;
-    flex-wrap: wrap;
-    background: var(--bg);
-    padding: 4px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    gap: 4px;
+    display: inline-flex; flex-wrap: wrap; background: var(--bg);
+    padding: 3px; border-radius: 12px; border: 1px solid var(--border); gap: 3px;
   }
   .module-btn {
-    border: none;
-    background: transparent;
-    padding: 6px 13px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-sub);
-    cursor: pointer;
-    transition: all 0.16s;
+    border: none; background: transparent; padding: 6px 12px; border-radius: 8px;
+    font-size: 12.8px; font-weight: 600; color: var(--text-sub); cursor: pointer; transition: all 0.16s;
   }
-  .module-btn.active {
-    background: var(--card);
-    color: var(--primary);
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
-  }
+  .module-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1); }
   .module-btn.active.prac-tab { color: var(--accent); }
   .module-btn.active.vocab-tab { color: var(--purple); }
 
-  .top-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+  .naver-quick-bar {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--naver-border); background: var(--naver-soft);
+    border-radius: 99px; padding: 2px 4px 2px 10px; gap: 4px;
   }
+  .naver-quick-bar input {
+    border: none; background: transparent; outline: none; font-size: 12.5px;
+    color: var(--text); width: 138px; font-family: inherit;
+  }
+  .naver-quick-bar button {
+    border: none; background: var(--naver); color: #fff; font-size: 11.5px; font-weight: 700;
+    padding: 4px 9px; border-radius: 99px; cursor: pointer; white-space: nowrap;
+  }
+  html[data-theme="dark"] .naver-quick-bar button { color: #052e16; }
+
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .icon-btn {
-    border: 1px solid var(--border);
-    background: var(--card-sub);
-    color: var(--text);
-    padding: 5px 9px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
+    border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+    padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
   .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .ai-pill-btn {
+    border: 1px solid var(--gemini-border); background: var(--gemini-soft); color: var(--gemini);
+    padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ai-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+  .ai-dot.ready { background: #16a34a; box-shadow: 0 0 6px #4ade80; }
   .backup-pill-btn {
-    border: 1px solid var(--success-border);
-    background: var(--success-bg);
-    color: var(--success);
-    padding: 5px 11px;
-    border-radius: 99px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
+    border: 1px solid var(--success-border); background: var(--success-bg); color: var(--success);
+    padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
 
-  /* Main */
-  .container {
-    max-width: 1280px;
-    margin: 18px auto 0;
-    padding: 0 18px;
-  }
+  /* Main Container */
+  .container { max-width: 1300px; margin: 16px auto 0; padding: 0 18px; }
   .view-section { display: none; }
   .view-section.active { display: block; }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-    margin-bottom: 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px;
   }
   .btn {
-    padding: 6px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: inherit;
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 13px; cursor: pointer;
+    transition: all 0.15s; font-family: inherit;
   }
   .btn:hover:not(:disabled) { background: var(--card-sub); border-color: var(--primary); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn.active {
-    background: var(--primary-soft);
-    border-color: var(--primary);
-    color: var(--primary);
-    font-weight: 600;
-  }
+  .btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
   .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
   .btn.teal { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
   .btn.purple { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 600; }
+  .btn.gemini-solid { background: var(--gemini); border-color: var(--gemini); color: #fff; font-weight: 600; }
   .btn.soft-teal { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
   .btn.soft-purple { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple); font-weight: 600; }
   .btn.soft-gemini { background: var(--gemini-soft); border-color: var(--gemini-border); color: var(--gemini); font-weight: 600; }
-  html[data-theme="dark"] .btn.primary, html[data-theme="dark"] .btn.teal, html[data-theme="dark"] .btn.purple { color: #0f172a; }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn.soft-naver { background: var(--naver-soft); border-color: var(--naver-border); color: #15803d; font-weight: 600; }
+  html[data-theme="dark"] .btn.primary, html[data-theme="dark"] .btn.teal, html[data-theme="dark"] .btn.purple, html[data-theme="dark"] .btn.gemini-solid { color: #0f172a; }
+  html[data-theme="dark"] .btn.soft-naver { color: #4ade80; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
   .pill-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
   .pill {
-    border: 1px solid var(--border);
-    background: var(--card-sub);
-    color: var(--text-sub);
-    padding: 5px 12px;
-    border-radius: 99px;
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
+    border: 1px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+    padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 500; cursor: pointer;
   }
   .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
   .pill.teal-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
@@ -267,184 +233,67 @@
   .divider { height: 1px; background: var(--border); margin: 12px 0; }
   .studio-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 
-  /* ================= 单词与搭配默写本 Styles ================= */
-  .nb-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-    gap: 16px;
-  }
+  /* ================= 单词与搭配默写本 ================= */
+  .nb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 15px; }
   @media (max-width: 600px) { .nb-grid { grid-template-columns: 1fr; } }
   .word-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    position: relative;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
   }
-  .word-card.is-mastered {
-    border-color: var(--success-border);
-  }
-  .wc-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .wc-kr {
-    font-size: calc(20px * var(--font-scale));
-    font-weight: 800;
-    color: var(--text);
-    line-height: 1.3;
-  }
-  .wc-hanja {
-    font-size: 12px;
-    color: var(--text-sub);
-    font-weight: 500;
-    margin-left: 6px;
-  }
-  .wc-zh {
-    font-size: calc(15px * var(--font-scale));
-    font-weight: 600;
-    color: var(--primary);
-  }
-  .tag-badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
+  .word-card.is-mastered { border-color: var(--success-border); }
+  .wc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .wc-kr { font-size: calc(19.5px * var(--font-scale)); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .wc-hanja { font-size: 12px; color: var(--text-sub); font-weight: 500; margin-left: 6px; }
+  .wc-zh { font-size: calc(14.8px * var(--font-scale)); font-weight: 600; color: var(--primary); margin-top: 2px; }
+  .tag-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  .tag-naver { background: #dcfce7; color: #166534; }
   .tag-stem { background: #fef3c7; color: #92400e; }
   .tag-option { background: #dbeafe; color: #1e40af; }
   .tag-extension { background: #ede9fe; color: #5b21b6; }
   .tag-idiom { background: #fce7f3; color: #9d174d; }
   .tag-grammar { background: #ccfbf1; color: #115e59; }
+  html[data-theme="dark"] .tag-naver { background: rgba(34,197,94,0.22); color: #86efac; }
   html[data-theme="dark"] .tag-stem { background: rgba(245,158,11,0.2); color: #fcd34d; }
   html[data-theme="dark"] .tag-option { background: rgba(59,130,246,0.2); color: #93c5fd; }
   html[data-theme="dark"] .tag-extension { background: rgba(139,92,246,0.22); color: #c4b5fd; }
   html[data-theme="dark"] .tag-idiom { background: rgba(236,72,153,0.2); color: #f9a8d4; }
   html[data-theme="dark"] .tag-grammar { background: rgba(20,184,166,0.2); color: #5eead4; }
 
-  .wc-section {
-    background: var(--card-sub);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-  }
-  .wc-sec-title {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-sub);
-    margin-bottom: 6px;
-    letter-spacing: 0.3px;
-  }
-  .colloc-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
+  .wc-section { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+  .wc-sec-title { font-size: 11.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; }
+  .colloc-list { display: flex; flex-direction: column; gap: 4px; }
   .colloc-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6px;
-    font-size: calc(13.8px * var(--font-scale));
-    padding: 3px 0;
-    border-bottom: 1px dashed var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 6px; font-size: calc(13.6px * var(--font-scale)); padding: 3px 0; border-bottom: 1px dashed var(--border);
   }
   .colloc-row:last-child { border-bottom: none; }
-  .ext-note {
-    font-size: 12px;
-    color: var(--text-sub);
-    width: 100%;
-    margin-top: 1px;
-  }
+  .ext-note { font-size: 12px; color: var(--text-sub); width: 100%; }
 
   .mask-chip {
-    display: inline-block;
-    padding: 1px 8px;
-    border-radius: 6px;
-    background: var(--border);
-    color: transparent;
-    cursor: pointer;
-    user-select: none;
-    transition: all 0.15s;
+    display: inline-block; padding: 1px 8px; border-radius: 6px;
+    background: var(--border); color: transparent; cursor: pointer; user-select: none;
   }
-  .mask-chip:hover { opacity: 0.82; }
-  .mask-chip.revealed {
-    background: var(--purple-soft);
-    color: var(--text);
-  }
+  .mask-chip.revealed { background: var(--purple-soft); color: var(--text); }
 
-  /* Dictation & Flashcard */
-  .dict-box {
-    max-width: 720px;
-    margin: 0 auto;
-    text-align: center;
-    padding: 28px 22px;
-  }
+  .dict-box { max-width: 720px; margin: 0 auto; text-align: center; padding: 26px 22px; }
   .dict-type-pill {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 99px;
-    background: var(--purple-soft);
-    color: var(--purple);
-    border: 1px solid var(--purple-border);
-    margin-bottom: 12px;
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px;
+    background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border); margin-bottom: 12px;
   }
-  .dict-prompt {
-    font-size: calc(23px * var(--font-scale));
-    font-weight: 800;
-    margin-bottom: 8px;
-    word-break: keep-all;
-  }
-  .dict-sub {
-    font-size: 13.5px;
-    color: var(--text-sub);
-    margin-bottom: 18px;
-  }
+  .dict-prompt { font-size: calc(23px * var(--font-scale)); font-weight: 800; margin-bottom: 8px; word-break: keep-all; }
+  .dict-sub { font-size: 13.5px; color: var(--text-sub); margin-bottom: 18px; }
   .dict-input {
-    width: 100%;
-    max-width: 480px;
-    padding: 13px 16px;
-    font-size: 18px;
-    text-align: center;
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    background: var(--card-sub);
-    color: var(--text);
-    font-family: inherit;
-    outline: none;
+    width: 100%; max-width: 480px; padding: 13px 16px; font-size: 18px; text-align: center;
+    border: 2px solid var(--border); border-radius: 12px; background: var(--card-sub);
+    color: var(--text); font-family: inherit; outline: none;
   }
   .dict-input:focus { border-color: var(--purple); }
-  .dict-fb {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    text-align: left;
-    font-size: 14.5px;
-    line-height: 1.75;
-  }
+  .dict-fb { margin-top: 16px; padding: 14px 16px; border-radius: 12px; text-align: left; font-size: 14.5px; line-height: 1.75; }
   .dict-fb.ok { background: var(--success-bg); border: 1px solid var(--success-border); }
   .dict-fb.bad { background: var(--danger-bg); border: 1px solid var(--danger-border); }
-
   .flashcard {
-    max-width: 680px;
-    margin: 0 auto;
-    min-height: 300px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 28px;
-    border: 2px solid var(--purple-border);
+    max-width: 680px; margin: 0 auto; min-height: 300px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; padding: 28px; border: 2px solid var(--purple-border);
   }
 
   /* ================= 笔译综合 Quiz ================= */
@@ -452,50 +301,29 @@
   .quiz-workspace.has-passage { grid-template-columns: 1fr 1fr; align-items: start; }
   @media (max-width: 860px) { .quiz-workspace.has-passage { grid-template-columns: 1fr; } }
   .passage-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-    position: sticky;
-    top: 76px;
-    max-height: calc(100vh - 96px);
-    overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); position: sticky; top: 76px;
+    max-height: calc(100vh - 96px); overflow-y: auto;
   }
   .q-stem { font-weight: 600; margin: 10px 0 16px; line-height: 1.8; word-break: keep-all; }
   .options-list { display: flex; flex-direction: column; gap: 10px; }
   .opt-btn {
-    text-align: left;
-    padding: 12px 15px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
-    color: var(--text);
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: inherit;
-    user-select: text;
+    text-align: left; padding: 12px 15px; border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--card); color: var(--text); cursor: pointer; display: flex;
+    justify-content: space-between; align-items: center; font-family: inherit; user-select: text;
   }
   .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
   .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
   .opt-btn.correct { border-color: var(--success); background: var(--success-bg); font-weight: 600; }
   .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); font-weight: 600; }
   .exp-box {
-    margin-top: 16px;
-    padding: 14px 16px;
-    background: var(--card-sub);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--primary);
-    border-radius: 10px;
-    font-size: calc(14px * var(--font-scale));
-    white-space: pre-line;
+    margin-top: 16px; padding: 14px 16px; background: var(--card-sub); border: 1px solid var(--border);
+    border-left: 4px solid var(--primary); border-radius: 10px; font-size: calc(14px * var(--font-scale)); white-space: pre-line;
   }
   .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 7px; margin-top: 10px; }
   .sheet-num {
-    height: 34px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--card-sub); color: var(--text-sub); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-sub);
+    color: var(--text-sub); font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .sheet-num.current { outline: 2px solid var(--primary); outline-offset: 1px; }
   .sheet-num.ans-right { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
@@ -509,10 +337,7 @@
   }
   .timer-display { font-family: ui-monospace, monospace; font-weight: 700; color: var(--accent); min-width: 64px; text-align: center; }
   .task-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .task-chip {
-    border: 1px solid var(--border); background: var(--card-sub); border-radius: 10px;
-    padding: 8px 13px; cursor: pointer; text-align: left; max-width: 280px;
-  }
+  .task-chip { border: 1px solid var(--border); background: var(--card-sub); border-radius: 10px; padding: 8px 13px; cursor: pointer; text-align: left; max-width: 280px; }
   .task-chip.active { border-color: var(--accent); background: var(--accent-soft); }
   .para-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--border); }
   .para-pair:last-child { border-bottom: none; }
@@ -521,9 +346,8 @@
   .para-idx { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 1px 8px; border-radius: 6px; margin-bottom: 8px; }
   .draft-col { display: flex; flex-direction: column; gap: 10px; }
   .draft-textarea {
-    width: 100%; min-height: 122px; padding: 13px 15px; border: 1.5px solid var(--border);
-    border-radius: 12px; font-family: inherit; font-size: calc(15px * var(--font-scale));
-    line-height: 1.8; color: var(--text); resize: vertical; background: var(--card);
+    width: 100%; min-height: 122px; padding: 13px 15px; border: 1.5px solid var(--border); border-radius: 12px;
+    font-family: inherit; font-size: calc(15px * var(--font-scale)); line-height: 1.8; color: var(--text); resize: vertical; background: var(--card);
   }
   .draft-textarea:focus { outline: none; border-color: var(--accent); }
   .ref-box {
@@ -536,6 +360,52 @@
   .diff-del { background: var(--diff-del-bg); color: var(--diff-del-text); text-decoration: line-through; padding: 1px 3px; border-radius: 4px; }
   .notes-box { background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 4px solid var(--warn); border-radius: 10px; padding: 14px 16px; font-size: 13.8px; white-space: pre-line; margin-top: 12px; }
 
+  /* ================= Right Sliding AI Assistant Drawer ================= */
+  .ai-drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.25); z-index: 120; display: none;
+  }
+  .ai-drawer-backdrop.show { display: block; }
+  .ai-drawer {
+    position: fixed; top: 0; right: -480px; width: 460px; max-width: 100vw; height: 100vh;
+    background: var(--card); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -8px 0 32px rgba(15, 23, 42, 0.18); z-index: 130;
+    display: flex; flex-direction: column; transition: right 0.22s ease;
+  }
+  .ai-drawer.open { right: 0; }
+  .ai-drawer-head {
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card-sub);
+  }
+  .ai-drawer-head h3 { font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .ai-chat-body {
+    flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .ai-msg {
+    padding: 11px 14px; border-radius: 12px; font-size: 13.8px; line-height: 1.75;
+    word-break: break-word;
+  }
+  .ai-msg.user {
+    background: var(--primary-soft); border: 1px solid var(--primary); align-self: flex-end; max-width: 90%;
+  }
+  .ai-msg.assistant {
+    background: var(--card-sub); border: 1px solid var(--border); align-self: stretch;
+  }
+  .ai-msg.system-tip {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); font-size: 13px;
+  }
+  .ai-msg h4, .ai-msg h3 { font-size: 14.5px; margin: 8px 0 4px; color: var(--primary); }
+  .ai-msg ul, .ai-msg ol { padding-left: 18px; margin: 4px 0; }
+  .ai-msg code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .ai-drawer-foot {
+    padding: 12px 14px; border-top: 1px solid var(--border); background: var(--card-sub);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ai-input-row { display: flex; gap: 6px; }
+  .ai-input-row textarea {
+    flex: 1; min-height: 44px; max-height: 110px; padding: 9px 11px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--card); color: var(--text); font-family: inherit; font-size: 13.5px; resize: none;
+  }
+
   /* Floating Selection Popover */
   .sel-popover {
     position: absolute; z-index: 95; background: #1e1b4b; color: #fff;
@@ -547,11 +417,12 @@
   }
   .sel-popover.show { display: flex; }
   .sel-pop-btn {
-    background: transparent; border: none; color: #fff; font-size: 12.5px;
-    font-weight: 600; padding: 6px 10px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+    background: transparent; border: none; color: #fff; font-size: 12.2px;
+    font-weight: 600; padding: 6px 9px; border-radius: 7px; cursor: pointer; white-space: nowrap;
   }
   .sel-pop-btn:hover { background: rgba(255,255,255,0.16); }
-  .sel-pop-btn.primary { background: #7c3aed; }
+  .sel-pop-btn.primary { background: #4f46e5; }
+  .sel-pop-btn.naver { background: #03c75a; color: #052e16; }
 
   /* Modal */
   .modal-backdrop {
@@ -585,20 +456,31 @@
   <div class="topbar-inner">
     <div class="brand">
       <span class="brand-badge">CATTI 2级</span>
-      <h1>韩语笔译工作台 · 永久存档版</h1>
+      <h1>韩语笔译工作台</h1>
     </div>
 
     <div class="module-switch">
       <button class="module-btn active" id="nav-comprehensive" onclick="switchModule('comprehensive')">📝 笔译综合刷题</button>
       <button class="module-btn vocab-tab" id="nav-vocab" onclick="switchModule('vocab')">📖 单词与搭配默写本</button>
-      <button class="module-btn prac-tab" id="nav-practice" onclick="switchModule('practice')">✍️ 笔译实务训练</button>
+      <button class="module-btn prac-tab" id="nav-practice" onclick="switchModule('practice')">✍️ 笔译实务</button>
+    </div>
+
+    <!-- Built-in Naver Quick Lookup (Auto-Saves to Notebook!) -->
+    <div class="naver-quick-bar" title="在这里查 Naver 词典，查询的每个词都会自动收入默写本">
+      <input id="top-naver-input" placeholder="Naver查词自动收录..." onkeydown="if(event.key==='Enter'){quickNaverLookup();}" />
+      <button onclick="quickNaverLookup()">📖 查词</button>
     </div>
 
     <div class="top-actions">
-      <button class="backup-pill-btn" onclick="openMasterBackupModal()" title="一键备份/恢复所有刷题记录、默写本与翻译草稿">💾 数据存档/恢复</button>
+      <button class="ai-pill-btn" onclick="openAiConfigModal()" title="配置 Gemini / DeepSeek / Kimi / OpenAI API Key">
+        <span class="ai-dot" id="ai-status-dot"></span>
+        <span id="ai-config-btn-text">⚙️ 配置AI</span>
+      </button>
+      <button class="ai-pill-btn" onclick="toggleAiDrawer(true)">✨ 问AI</button>
+      <button class="backup-pill-btn" onclick="openMasterBackupModal()" title="永久存档与跨设备恢复">💾 存档</button>
       <button class="icon-btn" onclick="adjustFont(-0.1)">A-</button>
       <button class="icon-btn" onclick="adjustFont(0.1)">A+</button>
-      <button class="icon-btn" id="theme-toggle-btn" onclick="cycleTheme()">☀️ 亮色</button>
+      <button class="icon-btn" id="theme-toggle-btn" onclick="cycleTheme()">☀️</button>
     </div>
   </div>
 </header>
@@ -611,12 +493,12 @@
       <div class="studio-header">
         <div class="pill-bar" id="obj-cat-tabs"></div>
         <div class="btn-row">
-          <span style="font-size:13px;color:var(--text-sub);" id="obj-stats-text"></span>
+          <span style="font-size:12.8px;color:var(--text-sub);" id="obj-stats-text"></span>
           <button class="btn" id="obj-unans-btn" onclick="toggleObjUnanswered()">仅看未做：关</button>
           <button class="btn" id="obj-mode-btn" onclick="toggleObjExamMode()">练习模式</button>
           <button class="btn primary" id="obj-submit-btn" style="display:none;" onclick="submitObjExam()">交卷算分</button>
           <button class="btn" id="obj-shuffle-btn" onclick="toggleObjShuffle()">顺序刷题</button>
-          <button class="btn primary" onclick="openObjImportModal()">+ 导入题库 (JSON)</button>
+          <button class="btn primary" onclick="openObjImportModal()">+ 导入题库</button>
         </div>
       </div>
       <div class="pill-bar" id="obj-unit-tabs" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:none;"></div>
@@ -625,7 +507,7 @@
     <div class="quiz-workspace" id="obj-workspace">
       <aside class="passage-card" id="obj-passage-panel" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);">
-          <h3 style="font-size:15px;color:var(--primary);">阅读原文（划词可收入默写本）</h3>
+          <h3 style="font-size:15px;color:var(--primary);">阅读原文（划词查 Naver 自动收入默写本）</h3>
           <button class="btn" onclick="document.getElementById('obj-trans-box').classList.toggle('show')">显示/隐藏译文</button>
         </div>
         <div id="obj-passage-body" class="scalable-text"></div>
@@ -636,7 +518,7 @@
 
     <div class="card" id="obj-sheet-card" style="display:none;">
       <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-sub);flex-wrap:wrap;gap:6px;">
-        <span>答题卡（支持 A/B/C/D 键盘作答，←/→ 切题；鼠标划词可一键收入默写本）</span>
+        <span>答题卡（A/B/C/D 作答，←/→ 切题；划词点 Naver 自动收录，所有选项词已开启自动收录）</span>
         <span id="obj-sheet-progress"></span>
       </div>
       <div class="sheet-grid" id="obj-sheet-grid"></div>
@@ -653,9 +535,11 @@
           <button class="pill" id="vmode-flash" onclick="setVocabMode('flashcard')">🃏 翻面闪卡快刷</button>
         </div>
         <div class="btn-row">
-          <button class="btn purple" onclick="openEditWordModal(null)">+ 新建词条与搭配</button>
-          <button class="btn soft-purple" onclick="openModal('batch-vocab-modal')">📥 批量导入词条</button>
-          <button class="btn" onclick="batchExtractFromWrongObj()" title="自动扫描你的错题和已做题解析，提取词条和搭配">⚡ 从错题解析批量提取</button>
+          <button class="btn" id="auto-opt-btn" onclick="toggleAutoCollectOptions()">自动收录选项词：开</button>
+          <button class="btn soft-purple" onclick="syncAllOptionWordsFromBank(true)">⚡ 同步全部题库选项词</button>
+          <button class="btn soft-gemini" onclick="aiBatchEnrichPendingWords()">✨ AI补全待填释义/搭配</button>
+          <button class="btn purple" onclick="openEditWordModal(null)">+ 新建词条</button>
+          <button class="btn" onclick="openModal('batch-vocab-modal')">📥 批量导入</button>
         </div>
       </div>
 
@@ -664,7 +548,7 @@
         <div class="pill-bar" id="vocab-tag-bar"></div>
         <div class="btn-row">
           <input id="vocab-search-input" placeholder="🔍 搜索韩语词 / 中文 / 搭配..." oninput="setVocabSearch(this.value)"
-            style="padding:5px 11px;border:1px solid var(--border);border-radius:99px;font-size:12.5px;background:var(--card-sub);color:var(--text);width:200px;" />
+            style="padding:5px 11px;border:1px solid var(--border);border-radius:99px;font-size:12.5px;background:var(--card-sub);color:var(--text);width:190px;" />
           <button class="btn" id="vfilter-unmastered-btn" onclick="toggleVocabUnmastered()">仅看未牢记：关</button>
         </div>
       </div>
@@ -699,81 +583,148 @@
 
 </main>
 
+<!-- Right Sliding AI Assistant Drawer -->
+<div class="ai-drawer-backdrop" id="ai-drawer-backdrop" onclick="toggleAiDrawer(false)"></div>
+<aside class="ai-drawer" id="ai-drawer">
+  <div class="ai-drawer-head">
+    <h3>✨ AI 笔译私教 <span id="ai-drawer-model-badge" style="font-size:11px;font-weight:500;color:var(--text-sub);"></span></h3>
+    <div class="btn-row" style="gap:5px;">
+      <button class="btn" style="padding:3px 8px;font-size:11.5px;" onclick="openAiConfigModal()">⚙️ 配置API</button>
+      <button class="btn" style="padding:3px 8px;font-size:11.5px;" onclick="clearAiChat()">清空</button>
+      <button class="btn" style="padding:3px 8px;font-size:12px;" onclick="toggleAiDrawer(false)">✕</button>
+    </div>
+  </div>
+  <div class="ai-chat-body" id="ai-chat-body"></div>
+  <div class="ai-drawer-foot">
+    <div class="btn-row" style="justify-content:space-between;">
+      <span style="font-size:11.5px;color:var(--text-sub);">支持继续追问当前题目、词义辨析或造句</span>
+      <button class="btn" style="padding:2px 8px;font-size:11.5px;" onclick="copyLastAiReply()">复制回复</button>
+    </div>
+    <div class="ai-input-row">
+      <textarea id="ai-chat-input" placeholder="输入追问内容（Enter 发送，Shift+Enter 换行）..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendCustomAiChat();}"></textarea>
+      <button class="btn gemini-solid" id="ai-send-btn" onclick="sendCustomAiChat()">发送</button>
+    </div>
+  </div>
+</aside>
+
 <!-- Floating Selection Popover -->
 <div class="sel-popover" id="sel-popover">
-  <button class="sel-pop-btn primary" onmousedown="openQuickAddSelectedWord()">📌 收入默写本</button>
-  <button class="sel-pop-btn" onmousedown="openNaverDict()">📖 Naver 词典</button>
-  <button class="sel-pop-btn" onmousedown="copySelAskGemini()">✨ 问 Gemini</button>
+  <button class="sel-pop-btn naver" onmousedown="lookupSelectedInNaver()">📖 Naver查词(自动收录)</button>
+  <button class="sel-pop-btn primary" onmousedown="aiExplainSelectedText()">✨ AI 精讲</button>
+  <button class="sel-pop-btn" onmousedown="openQuickAddSelectedWord()">📌 手动建卡</button>
 </div>
 
-<!-- Modal: Master Backup / Restore (ALL Data in One File) -->
+<!-- Modal: AI API Configuration -->
+<div class="modal-backdrop" id="ai-config-modal">
+  <div class="modal">
+    <h3>⚙️ 配置 AI API（支持页内直接精讲本题 / 划词解析 / 批改翻译 / 补全默写本）</h3>
+    <p>你的 API Key <strong>仅保存在当前浏览器本地</strong>（永久存档键中），绝不会上传到任何服务器或 GitHub。不填 Key 也能继续使用「复制跳转网页版 Gemini」。</p>
+    <label class="field-label">快捷选择服务商</label>
+    <div class="btn-row" style="margin-bottom:8px;">
+      <button class="btn" onclick="applyAiPreset('gemini')">Google Gemini</button>
+      <button class="btn" onclick="applyAiPreset('deepseek')">DeepSeek</button>
+      <button class="btn" onclick="applyAiPreset('kimi')">Kimi (Moonshot)</button>
+      <button class="btn" onclick="applyAiPreset('openai')">OpenAI / 自定义兼容</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div>
+        <label class="field-label">接口协议类型</label>
+        <select id="ai-provider">
+          <option value="gemini">Google Gemini 原生协议</option>
+          <option value="openai">OpenAI 兼容协议 (DeepSeek / Kimi / OpenAI / 中转)</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">模型名称 (Model)</label>
+        <input id="ai-model" placeholder="例如：gemini-2.5-flash / deepseek-chat / moonshot-v1-8k" />
+      </div>
+    </div>
+    <label class="field-label">接口地址 (Base URL，Gemini 原生协议可留空)</label>
+    <input id="ai-base-url" placeholder="例如：https://api.deepseek.com/v1/chat/completions" />
+    <label class="field-label">API Key</label>
+    <div style="display:flex;gap:6px;">
+      <input id="ai-api-key" type="password" placeholder="粘贴你的 API Key (如 AIza... 或 sk-...)" style="flex:1;" />
+      <button class="btn" onclick="const el=document.getElementById('ai-api-key');el.type=el.type==='password'?'text':'password';">显示/隐藏</button>
+    </div>
+    <div id="ai-test-result" style="font-size:12.5px;margin-top:8px;color:var(--text-sub);"></div>
+    <div class="btn-row" style="justify-content:space-between;margin-top:14px;">
+      <button class="btn soft-teal" onclick="testAiConnection()">🧪 测试连接</button>
+      <div class="btn-row">
+        <button class="btn" onclick="closeModal('ai-config-modal')">取消</button>
+        <button class="btn gemini-solid" onclick="saveAiConfig()">保存配置</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Master Backup / Restore -->
 <div class="modal-backdrop" id="master-backup-modal">
   <div class="modal">
     <h3>💾 全站永久存档 / 跨设备恢复中心</h3>
-    <p>你的所有数据均已锁定在永久缓存键 <code>CATTI_KR2_PERMANENT_DB</code> 中：<strong>以后每次更新 index.html 都不会丢失记录</strong>。如需换电脑/手机或防误清缓存，可一键下载全站 `.json` 备份文件。</p>
+    <p>所有数据统一锁定在永久键 <code>CATTI_KR2_PERMANENT_DB</code> 中，<strong>以后更新网页不再丢记录</strong>。注意：下载的备份默认不包含你的 API Key，保障密钥安全。</p>
     <div class="btn-row" style="margin-bottom:12px;">
       <button class="btn primary" onclick="downloadMasterBackup()">⬇️ 下载全站完整备份 (.json)</button>
       <button class="btn soft-teal" onclick="mergeAllLegacyStorages(true)">🔄 再次扫描并合并旧版缓存</button>
     </div>
-    <label class="field-label">从本地备份文件恢复（选择之前下载的 .json 文件或粘贴内容）</label>
+    <label class="field-label">从本地备份文件恢复</label>
     <input type="file" accept=".json" onchange="handleJsonFileUpload(event, 'master-backup-text')" style="margin-bottom:8px;" />
-    <textarea id="master-backup-text" style="min-height:140px;font-family:monospace;font-size:12px;" placeholder="选择 .json 备份文件或粘贴 JSON 后点击下方「合并恢复」..."></textarea>
+    <textarea id="master-backup-text" style="min-height:135px;font-family:monospace;font-size:12px;" placeholder="选择 .json 备份文件或粘贴 JSON 后点击「合并恢复」..."></textarea>
     <div class="btn-row" style="justify-content:flex-end;margin-top:12px;">
-      <button class="btn" onclick="showMasterJsonInBox()">预览当前全部数据</button>
-      <button class="btn teal" onclick="restoreMasterBackup()">合并恢复数据</button>
+      <button class="btn" onclick="showMasterJsonInBox()">预览数据</button>
+      <button class="btn teal" onclick="restoreMasterBackup()">合并恢复</button>
       <button class="btn" onclick="closeModal('master-backup-modal')">关闭</button>
     </div>
   </div>
 </div>
 
-<!-- Modal: Add / Edit Word & Collocations Card -->
+<!-- Modal: Add / Edit Word Card -->
 <div class="modal-backdrop" id="edit-word-modal">
   <div class="modal">
-    <h3 id="ew-modal-title">📌 收入单词与搭配默写本</h3>
-    <p>把题干生词、选项词汇、固定搭配以及延伸易混词统一记在一张卡片上，背诵和默写时可直接连带抽查。</p>
+    <h3 id="ew-modal-title">📌 编辑单词与搭配词卡</h3>
     <input type="hidden" id="ew-id" />
     <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;">
       <div>
         <label class="field-label">核心韩语词 / 表达（必填）</label>
-        <input id="ew-kr" placeholder="例如：간파하다 / 베일을 벗다" />
+        <input id="ew-kr" placeholder="例如：간파하다" />
       </div>
       <div>
         <label class="field-label">分类标签</label>
         <select id="ew-tag">
-          <option value="stem">题干生词与搭配</option>
-          <option value="option">选项核心词汇</option>
-          <option value="extension">选项延伸/易混搭配</option>
-          <option value="idiom">惯用语 / 成语 / 谚语</option>
-          <option value="grammar">助词 / 接续语法</option>
+          <option value="naver">Naver查词</option>
+          <option value="option">选项正解词</option>
+          <option value="extension">选项延伸/干扰词</option>
+          <option value="stem">题干生词</option>
+          <option value="idiom">惯用语/成语</option>
+          <option value="grammar">助词/语法</option>
         </select>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;">
       <div>
         <label class="field-label">中文释义</label>
-        <input id="ew-zh" placeholder="例如：看破，看透，识穿" />
+        <input id="ew-zh" placeholder="例如：看破，识穿" />
       </div>
       <div>
         <label class="field-label">词源 / 汉字（选填）</label>
-        <input id="ew-hanja" placeholder="例如：看破 / 固有词 / 外来词" />
+        <input id="ew-hanja" placeholder="例如：看破 / 固有词" />
       </div>
     </div>
-    <label class="field-label">🔗 高频搭配 / 固定句式（每行一条，格式：韩语搭配 = 中文意思）</label>
-    <textarea id="ew-collocs" style="min-height:76px;" placeholder="의도를 간파하다 = 看穿意图&#10;본질을 간파하다 = 看透本质"></textarea>
-    <label class="field-label">🌿 选项延伸词 / 易混辨析（每行一条，格式：韩语词 = 中文意思 | 延伸搭配备注）</label>
-    <textarea id="ew-exts" style="min-height:76px;" placeholder="간과하다 = 忽视，无视（看過） | 문제를 간과하다&#10;감시하다 = 监视（監視） | 동향을 감시하다"></textarea>
+    <label class="field-label">🔗 高频搭配（每行一条：韩语搭配 = 中文意思）</label>
+    <textarea id="ew-collocs" style="min-height:72px;" placeholder="의도를 간파하다 = 看穿意图"></textarea>
+    <label class="field-label">🌿 延伸/易混词（每行一条：韩语词 = 中文意思 | 备注）</label>
+    <textarea id="ew-exts" style="min-height:72px;" placeholder="간과하다 = 忽视（看過） | 문제를 간과하다"></textarea>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div>
-        <label class="field-label">韩语例句（选填）</label>
-        <input id="ew-ex-kr" placeholder="可粘贴原题句子..." />
+        <label class="field-label">韩语例句</label>
+        <input id="ew-ex-kr" />
       </div>
       <div>
-        <label class="field-label">中文译句（选填）</label>
-        <input id="ew-ex-zh" placeholder="例句中文翻译..." />
+        <label class="field-label">中文译句</label>
+        <input id="ew-ex-zh" />
       </div>
     </div>
-    <label class="field-label">来源题目备注</label>
-    <input id="ew-source" placeholder="例如：词汇篇·第1单元 第1题" />
+    <label class="field-label">来源备注</label>
+    <input id="ew-source" />
     <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
       <button class="btn" onclick="closeModal('edit-word-modal')">取消</button>
       <button class="btn purple" onclick="saveWordCard()">保存到默写本</button>
@@ -781,29 +732,13 @@
   </div>
 </div>
 
-<!-- Modal: Auto-Extract Preview from Question Explanation -->
-<div class="modal-backdrop" id="extract-modal">
-  <div class="modal">
-    <h3>⚡ 从题目选项与解析自动提取词条</h3>
-    <p>已自动识别本题的核心选项、词源汉字、中文释义及常见搭配。勾选你想加入默写本的词条，点击确认即可一键收录：</p>
-    <div id="extract-list" style="max-height:360px;overflow-y:auto;margin-bottom:12px;"></div>
-    <div class="btn-row" style="justify-content:space-between;">
-      <button class="btn soft-gemini" id="extract-ask-gemini-btn">✨ 让 Gemini 补充更多延伸搭配</button>
-      <div class="btn-row">
-        <button class="btn" onclick="closeModal('extract-modal')">取消</button>
-        <button class="btn purple" onclick="confirmExtractedWords()">收入默写本</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal: Batch Import Vocab & Collocations -->
+<!-- Modal: Batch Import Vocab -->
 <div class="modal-backdrop" id="batch-vocab-modal">
   <div class="modal">
     <h3>📥 批量导入单词、搭配与延伸辨析</h3>
-    <p>支持直接粘贴 Gemini 生成的整理结果，或从 Excel/TXT 粘贴。每行一条，用 <code>|</code> 分隔（后几项选填）：<br>
-    <code>韩语核心词 | 中文释义 | 词源汉字 | 分类(题干/选项/延伸/惯用语/语法) | 搭配1=中文; 搭配2=中文 | 延伸1=中文; 延伸2=中文 | 韩语例句</code></p>
-    <textarea id="batch-vocab-text" style="min-height:175px;" placeholder="서슴지 않다 | 毫不犹豫，不迟疑 | 固有词 | 选项 | 비판을 서슴지 않다=毫不犹豫地批评; 행동을 서슴지 않다=毫不迟疑地行动 | 망설이다=犹豫; 주저하다=踌躇 | 그들은 거친 발언을 서슴지 않았다."></textarea>
+    <p>每行一条，用 <code>|</code> 分隔（后几项选填）：<br>
+    <code>韩语核心词 | 中文释义 | 词源汉字 | 分类(Naver/题干/选项/延伸/惯用语/语法) | 搭配1=中文; 搭配2=中文 | 延伸1=中文; 延伸2=中文 | 韩语例句</code></p>
+    <textarea id="batch-vocab-text" style="min-height:170px;" placeholder="서슴지 않다 | 毫不犹豫，不迟疑 | 固有词 | 选项 | 비판을 서슴지 않다=毫不犹豫地批评 | 망설이다=犹豫 | 그들은 비판을 서슴지 않았다."></textarea>
     <div class="btn-row" style="justify-content:flex-end;margin-top:12px;">
       <button class="btn" onclick="closeModal('batch-vocab-modal')">取消</button>
       <button class="btn purple" onclick="importBatchVocab()">确认批量导入</button>
@@ -815,7 +750,7 @@
 <div class="modal-backdrop" id="obj-import-modal">
   <div class="modal">
     <h3>📦 导入笔译综合题库 (JSON)</h3>
-    <p>支持导入旧版导出的题库 JSON 数组或完整备份文件（不会覆盖你已有的做题记录）。</p>
+    <p>导入后会保留已有做题进度，并在「自动收录选项词」开启时自动把新题选项同步进默写本。</p>
     <input type="file" accept=".json" onchange="handleJsonFileUpload(event, 'obj-import-text')" style="margin-bottom:8px;" />
     <textarea id="obj-import-text" style="min-height:160px;font-family:monospace;font-size:12px;"></textarea>
     <div class="btn-row" style="justify-content:flex-end;margin-top:12px;">
@@ -829,7 +764,6 @@
 <div class="modal-backdrop" id="add-trans-modal">
   <div class="modal">
     <h3>✍️ 录入新的《笔译实务》篇章</h3>
-    <p>每段一行粘贴即可自动生成“左原文、右逐段精翻 + 差异高亮”训练卡，永久保存在本地。</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div>
         <label class="field-label">翻译方向</label>
@@ -844,13 +778,13 @@
       </div>
     </div>
     <label class="field-label">篇章标题</label>
-    <input id="new-t-title" placeholder="例如：练习 1 · 中韩经贸合作" />
+    <input id="new-t-title" />
     <label class="field-label">原文内容（按回车分段）</label>
-    <textarea id="new-t-source" placeholder="粘贴原文，每段一行..."></textarea>
+    <textarea id="new-t-source"></textarea>
     <label class="field-label">参考译文（可选，按对应段落换行）</label>
-    <textarea id="new-t-ref" placeholder="粘贴参考译文，每段一行..."></textarea>
+    <textarea id="new-t-ref"></textarea>
     <label class="field-label">难点提示 / 笔记（可选）</label>
-    <textarea id="new-t-notes" style="min-height:60px;" placeholder="重点句型、专有名词或译评..."></textarea>
+    <textarea id="new-t-notes" style="min-height:60px;"></textarea>
     <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
       <button class="btn" onclick="closeModal('add-trans-modal')">取消</button>
       <button class="btn teal" onclick="saveNewTransTask()">保存到本地</button>
@@ -861,26 +795,32 @@
 <script>
 const SAMPLE_OBJ = [{"id": "orig-v-1", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab", "unitTitle": "词汇示例 · 汉字词与固有词", "instruction": "【原创示例】请选出填入空格最恰当的选项。", "stem": "1. 회의 도중 상대방의 숨은 의도를 단번에 (　　) 그는 침착하게 대안을 제시했다.", "options": ["A. 간과한", "B. 간파한", "C. 감수한", "D. 가담한"], "answer": 1, "explanation": "【答案】B（原创示例题）\n【句意】在会议中途一眼看穿对方隐藏意图后，他沉着地提出了替代方案。\n【解析】“간파(看破)하다”意为“看破，识穿”，常用搭配“의도를 간파하다”。A项“간과(看過)하다”意为“忽视，无视”；C项“감수(甘受)하다”意为“承受，忍受”；D项“가담(加擔)하다”意为“参与，加入”，常用“~에 가담하다”。"}, {"id": "orig-v-2", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab", "unitTitle": "词汇示例 · 汉字词与固有词", "instruction": "【原创示例】请选出与画线部分意思最相近的选项。", "stem": "2. 오랜 준비 끝에 신규 프로젝트가 드디어 <u>베일을 벗고</u> 시장에 공개되었다.", "options": ["A. 막을 내리고", "B. 정체를 드러내고", "C. 발을 빼고", "D. 벽에 부딪히고"], "answer": 1, "explanation": "【答案】B（原创示例题）\n【句意】经过长期筹备，新项目终于揭开神秘面纱向市场公开。\n【解析】“베일을 벗다”意为“揭开神秘面纱、正式亮相”，与“정체를 드러내다（显露真容）”最接近。A项“막을 내리다”意为“落幕、结束”；C项“발을 빼다”意为“抽身退出”；D项“벽에 부딪히다”意为“碰壁、遇到瓶颈”。"}, {"id": "orig-g-1", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar", "unitTitle": "语法示例 · 助词与接续表达", "instruction": "【原创示例】画线部分为错误表达，请选择可以替换的正确选项。", "stem": "1. 겉으로 보기에 화려한 기획이라도 현장 검증을 거치지 않으면 실효성을 기대하기는 <u>물론이고</u> 오히려 혼란만 키울 수 있다.", "options": ["A. 커녕", "B. 나마", "C. 마저", "D. 치고"], "answer": 0, "explanation": "【答案】A（原创示例题）\n【句意】表面再华丽的策划，如果不经过现场验证，别说期待实效了，反而可能加剧混乱。\n【解析】“-기는커녕”表示强烈否定前项并引出更糟的后项（“别说……反而……”）。B项“-(이)나마”表示勉强让步；C项“-마저”表示“连……也”；D项“-치고”表示“凡是……无一例外”。"}, {"id": "orig-g-2", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar", "unitTitle": "语法示例 · 助词与接续表达", "instruction": "【原创示例】画线部分为错误表达，请选择可以替换的正确选项。", "stem": "2. 오랜만에 선배님과 식사 자리를 마련했으니, 먼저 어른께 인사를 <u>드려야 하시겠습니다</u>.", "options": ["A. 드려야 하겠습니다", "B. 주셔야 하겠습니다", "C. 드려야 하시겠다", "D. 주어야 하시겠습니다"], "answer": 0, "explanation": "【答案】A（原创示例题）\n【句意】难得和前辈安排了聚餐，理应先向长辈问好。\n【解析】动作发出者是说话人自己（不可用主体敬语“-시-”），问候对象是长辈（用客体敬语“인사를 드리다”），故应为“드려야 하겠습니다”。"}, {"id": "orig-r-1", "category": "reading", "categoryTitle": "第三部分 · 阅读理解篇", "unit": "orig_reading", "unitTitle": "阅读示例 · 翻译行业与技术", "instruction": "【原创示例】阅读短文后选择最恰当的选项。", "passage": "<p>① 최근 생성형 인공지능의 확산과 함께 번역 업계에서도 초벌 번역에 도구를 활용하는 사례가 빠르게 늘고 있다. 단순 정보 전달 문서에서는 작업 속도가 크게 향상되었으나, 맥락과 문화적 함의가 중요한 외교·문학 분야에서는 여전히 인간 번역사의 판단력이 핵심 역할을 한다.</p><p>② 전문가들은 향후 번역사의 경쟁력이 단순한 어휘 암기에서 벗어나, 원문의 논리 구조를 정확히 <u>파악</u>하고 목표 언어의 독자에게 자연스럽게 재구성하는 편집·검수 역량으로 이동할 것이라고 전망한다.</p>", "translation": "<p>① 随着近期生成式人工智能的普及，翻译行业在初译阶段使用辅助工具的案例迅速增多。虽然在单纯的信息传递类文本中工作效率大幅提升，但在注重语境与文化内涵的外交、文学领域，人工译员的判断力依然发挥着核心作用。</p><p>② 专家预测，未来译员的核心竞争力将不再局限于单纯的词汇记忆，而是转向准确把握原文逻辑结构、并面向目标语读者进行地道重构的编辑与审校能力。</p>", "stem": "1. 위 글의 핵심 내용과 일치하는 것은 무엇입니까?", "options": ["A. 인공지능의 등장으로 외교·문학 분야의 인간 번역사가 완전히 대체되었다.", "B. 향후 번역사에게는 단순 어휘 암기보다 문맥 파악과 재구성 역량이 더욱 중요해진다.", "C. 단순 정보 전달 문서에서는 번역 도구를 활용해도 속도 향상이 거의 없다.", "D. 전문가들은 번역 업계에서 인공지능 도구 사용이 점차 줄어들 것으로 본다."], "answer": 1, "explanation": "【答案】B（原创示例题）\n【解析】第二段明确指出，译员未来的核心竞争力将从单纯背词转向准确把握逻辑结构与重构审校能力，与B项完全一致。"}];
 const SAMPLE_TRANS = [{"id": "trans-demo-k2c", "direction": "k2c", "directionLabel": "朝/韩译汉", "topic": "经贸科技（原创示例）", "title": "示例 1：东亚供应链协作与绿色转型", "sourceParagraphs": ["글로벌 공급망의 불확실성이 장기화되는 가운데, 동북아 주요 제조 기업들은 핵심 부품의 안정적 조달과 친환경 공정 전환이라는 두 가지 과제를 동시에 마주하고 있다.", "특히 반도체와 차세대 통신 부품 분야에서는 단기적인 원가 절감보다 기술 신뢰성과 장기 협력 네트워크 구축이 경쟁력을 좌우하는 핵심 요소로 부상하고 있다.", "이에 따라 양국 기업들은 공동 연구개발과 품질 검증 체계를 한층 정교화하며, 변화하는 국제 통상 환경 속에서도 지속 가능한 상생 모델을 모색하고 있다."], "referenceParagraphs": ["在全球供应链不确定性长期持续的背景下，东北亚主要制造企业正同时面临核心零部件稳定供应与绿色低碳工艺转型这两大课题。", "尤其是在半导体和新一代通信器件领域，相较于短期的成本压缩，技术可靠性与长期协作网络的构建正日益成为决定竞争力的核心要素。", "为此，两国企业正进一步完善联合研发与质量认证体系，力求在不断变化的国际经贸环境中探索可持续的互利共赢模式。"], "notes": "【审题与笔译技巧提示】\n1. 长定语拆译：“핵심 부품의 안정적 조달과 친환경 공정 전환이라는 두 가지 과제”可译为“核心零部件稳定供应与绿色低碳工艺转型这两大课题”。\n2. 四字格润色：“상생 모델”可译为“互利共赢模式”；“한층 정교화하며”可译为“进一步完善”。\n3. 考场建议配速：韩译汉每小时 800～900 韩语字符。"}, {"id": "trans-demo-c2k", "direction": "c2k", "directionLabel": "汉译朝/韩", "topic": "城市文化（原创示例）", "title": "示例 2：数字时代下的城市公共阅读空间", "sourceParagraphs": ["近年来，随着人们阅读习惯的数字化转型，许多城市的传统书店和公共图书馆并未走向衰落，而是通过空间改造焕发出新的活力。", "这些新型阅读空间不仅提供纸质图书借阅与电子资源检索服务，还定期举办文化沙龙和青年交流活动，逐渐成为市民日常休憩与思想碰撞的“城市客厅”。"], "referenceParagraphs": ["최근 몇 년간 사람들의 독서 습관이 디지털화됨에 따라 많은 도시의 전통 서점과 공공도서관은 쇠퇴하기는커녕 공간 리모델링을 통해 새로운 활력을 되찾고 있다.", "이러한 신형 독서 공간은 종이책 대출과 전자 자료 검색 서비스를 제공할 뿐만 아니라 문화 살롱과 청년 교류 행사도 정기적으로 개최하며, 시민들이 일상 속에서 휴식을 취하고 사상을 교류하는 '도시의 거실'로 자리매김하고 있다."], "notes": "【审题与笔译技巧提示】\n1. 否定转折增色：“并未走向衰落，而是……”在韩语书面语中用“-기는커녕（别说衰落，反而……）”更具二级笔译质感。\n2. 惯用搭配：“焕发新活力”→“새로운 활력을 되찾다”；“逐渐成为……”→“……(으)로 자리매김하다”。\n3. 考场建议配速：汉译韩每小时 500～600 汉字。"}];
-const SAMPLE_VOCAB = [{"id": "vb-demo-1", "kr": "간파하다", "zh": "看破，看透，识穿", "hanja": "看破", "tag": "option", "collocations": [{"kr": "의도를 간파하다", "zh": "看穿意图"}, {"kr": "본질을 간파하다", "zh": "看透本质"}, {"kr": "속셈을 단번에 간파하다", "zh": "一眼看穿企图"}], "extensions": [{"kr": "간과하다", "zh": "忽视，无视（看過）", "note": "搭配：문제를 간과하다（忽视问题）"}, {"kr": "감시하다", "zh": "监视（監視）", "note": "搭配：동향을 감시하다（监视动向）"}, {"kr": "가담하다", "zh": "参与，加入（加擔）", "note": "搭配：사건에 가담하다（参与事件）"}], "exampleKr": "회의 도중 상대방의 숨은 의도를 단번에 간파했다.", "exampleZh": "在会议中途一眼看穿了对方隐藏的意图。", "sourceQ": "词汇示例 · 第1题", "mastered": false, "wrongCount": 0}, {"id": "vb-demo-2", "kr": "베일을 벗다", "zh": "揭开神秘面纱，正式亮相", "hanja": "外来词+固有词", "tag": "idiom", "collocations": [{"kr": "신제품이 베일을 벗다", "zh": "新产品揭开面纱"}, {"kr": "사건의 베일을 벗기다", "zh": "揭开事件真相（使动）"}], "extensions": [{"kr": "막을 내리다", "zh": "落幕，画上句号", "note": "搭配：축제가 막을 내리다"}, {"kr": "발을 빼다", "zh": "抽身退出，洗手不干", "note": "搭配：사업에서 발을 빼다"}, {"kr": "벽에 부딪히다", "zh": "碰壁，遇到瓶颈", "note": "搭配：현실의 벽에 부딪히다"}], "exampleKr": "오랜 준비 끝에 신규 프로젝트가 드디어 베일을 벗고 공개되었다.", "exampleZh": "经过长期筹备，新项目终于揭开面纱向外界公开。", "sourceQ": "词汇示例 · 第2题", "mastered": false, "wrongCount": 0}, {"id": "vb-demo-3", "kr": "-기는커녕", "zh": "别说……反而……；非但不……反而……", "hanja": "语法接续", "tag": "grammar", "collocations": [{"kr": "도움이 되기는커녕 방해만 된다", "zh": "别说帮忙了，反而净添乱"}, {"kr": "칭찬은커녕 꾸지람만 들었다", "zh": "别说表扬了，反倒挨了批（名词+-은/는커녕）"}], "extensions": [{"kr": "-(이)나마", "zh": "虽然不满意但聊胜于无", "note": "搭配：조금이나마 도움이 되다"}, {"kr": "-마저", "zh": "连最后的……也……", "note": "搭配：희망마저 사라지다"}, {"kr": "-치고", "zh": "凡是……无一例外", "note": "搭配：그의 작품치고 훌륭하지 않은 게 없다"}], "exampleKr": "현장 검증을 거치지 않으면 실효성을 기대하기는커녕 혼란만 키울 수 있다.", "exampleZh": "如果不经过现场验证，别说期待实效了，反而可能加剧混乱。", "sourceQ": "语法示例 · 第1题", "mastered": false, "wrongCount": 0}, {"id": "vb-demo-4", "kr": "자리매김하다", "zh": "确立地位，成为……（书面高频）", "hanja": "固有词合成", "tag": "extension", "collocations": [{"kr": "핵심 거점으로 자리매김하다", "zh": "确立核心枢纽地位"}, {"kr": "대표 브랜드로 자리매김하다", "zh": "成长为代表性品牌"}], "extensions": [{"kr": "활력을 되찾다", "zh": "焕发新活力", "note": "搭配：지역 경제가 활력을 되찾다"}, {"kr": "상생 모델을 모색하다", "zh": "探索互利共赢模式", "note": "搭配：지속 가능한 상생 모델"}], "exampleKr": "신형 독서 공간은 시민들이 소통하는 '도시의 거실'로 자리매김하고 있다.", "exampleZh": "新型阅读空间正逐渐成为市民交流休憩的“城市客厅”。", "sourceQ": "笔译实务 · 示例2", "mastered": false, "wrongCount": 0}, {"id": "vb-demo-5", "kr": "공급망", "zh": "供应链", "hanja": "供給網", "tag": "stem", "collocations": [{"kr": "글로벌 공급망 재편", "zh": "全球供应链重构"}, {"kr": "공급망 불확실성 장기화", "zh": "供应链不确定性长期化"}, {"kr": "핵심 부품의 안정적 조달", "zh": "核心零部件稳定供应"}], "extensions": [{"kr": "원가 절감", "zh": "降低成本（原價節減）", "note": "搭配：단기적인 원가 절감"}, {"kr": "품질 검증 체계", "zh": "质量认证/验证体系", "note": "搭配：품질 검증 체계를 정교화하다"}], "exampleKr": "글로벌 공급망의 불확실성이 장기화되고 있다.", "exampleZh": "全球供应链的不确定性正在长期持续。", "sourceQ": "笔译实务 · 示例1", "mastered": false, "wrongCount": 0}];
+const SAMPLE_VOCAB = [{"id": "vb-demo-1", "kr": "간파하다", "zh": "看破，看透，识穿", "hanja": "看破", "tag": "option", "collocations": [{"kr": "의도를 간파하다", "zh": "看穿意图"}, {"kr": "본질을 간파하다", "zh": "看透本质"}], "extensions": [{"kr": "간과하다", "zh": "忽视，无视（看過）", "note": "搭配：문제를 간과하다"}, {"kr": "감수하다", "zh": "承受，忍受（甘受）", "note": "搭配：손실을 감수하다"}, {"kr": "가담하다", "zh": "参与，加入（加擔）", "note": "搭配：사건에 가담하다"}], "exampleKr": "회의 도중 상대방의 숨은 의도를 단번에 간파했다.", "exampleZh": "在会议中途一眼看穿了对方隐藏的意图。", "sourceQ": "词汇示例 · 第1题", "mastered": false, "wrongCount": 0}, {"id": "vb-demo-2", "kr": "베일을 벗다", "zh": "揭开神秘面纱，正式亮相", "hanja": "外来词+固有词", "tag": "idiom", "collocations": [{"kr": "신제품이 베일을 벗다", "zh": "新产品揭开面纱"}, {"kr": "사건의 베일을 벗기다", "zh": "揭开事件真相（使动）"}], "extensions": [{"kr": "막을 내리다", "zh": "落幕，画上句号", "note": "搭配：축제가 막을 내리다"}, {"kr": "발을 빼다", "zh": "抽身退出", "note": "搭配：사업에서 발을 빼다"}, {"kr": "벽에 부딪히다", "zh": "碰壁，遇瓶颈", "note": "搭配：현실의 벽에 부딪히다"}], "exampleKr": "오랜 준비 끝에 신규 프로젝트가 드디어 베일을 벗고 공개되었다.", "exampleZh": "经过长期筹备，新项目终于揭开面纱向外界公开。", "sourceQ": "词汇示例 · 第2题", "mastered": false, "wrongCount": 0}];
 
-// ================= PERMANENT STORAGE KEY (NEVER CHANGE IN FUTURE UPDATES!) =================
+// PERMANENT STORAGE KEY — DO NOT CHANGE IN FUTURE UPDATES!
 const MASTER_KEY = 'CATTI_KR2_PERMANENT_DB';
 
 const TAG_META = {
+  naver: { label: 'Naver查词', cls: 'tag-naver' },
+  option: { label: '选项正解词', cls: 'tag-option' },
+  extension: { label: '选项/延伸词', cls: 'tag-extension' },
   stem: { label: '题干生词', cls: 'tag-stem' },
-  option: { label: '选项词汇', cls: 'tag-option' },
-  extension: { label: '延伸/易混搭配', cls: 'tag-extension' },
   idiom: { label: '惯用语/成语', cls: 'tag-idiom' },
   grammar: { label: '助词/语法', cls: 'tag-grammar' }
 };
 
 let db = {
-  schemaVersion: 3,
-  mergedLegacyKeys: [],
+  schemaVersion: 3.2,
   ui: {
     activeModule: 'comprehensive',
     theme: 'light',
     fontScale: 1.0
+  },
+  ai: {
+    provider: 'gemini',
+    apiKey: '',
+    baseUrl: '',
+    model: 'gemini-2.5-flash'
   },
   obj: {
     category: 'all',
@@ -896,13 +836,15 @@ let db = {
     bookmarks: []
   },
   vocab: {
-    mode: 'cards',      // 'cards' | 'dictation' | 'flashcard'
-    tagFilter: 'all',   // 'all' | 'stem' | 'option' | 'extension' | 'idiom' | 'grammar' | 'wrong'
+    mode: 'cards',
+    tagFilter: 'all',
     search: '',
     unmasteredOnly: false,
-    maskMode: 'none',   // 'none' | 'kr' | 'zh' | 'colloc'
-    dictScope: 'mixed', // 'core' | 'colloc' | 'ext' | 'mixed'
-    dictDir: 'zh2kr',   // 'zh2kr' | 'kr2zh'
+    maskMode: 'none',
+    dictScope: 'mixed',
+    dictDir: 'zh2kr',
+    autoCollectOptions: true,
+    ignoredWords: [],
     words: SAMPLE_VOCAB
   },
   trans: {
@@ -920,31 +862,22 @@ let db = {
 };
 
 let selectedSnippet = '';
-let pendingExtractCandidates = [];
-let pendingExtractQuestionId = null;
-
-// Dictation / Flashcard runtime queues
-let dictQueue = [];
-let dictPos = 0;
-let dictChecked = false;
-let dictLastOk = false;
-let dictShowHint = false;
-let flashIdx = 0;
-let flashFlipped = false;
-
-// Timer
+let dictQueue = [], dictPos = 0, dictChecked = false, dictLastOk = false, dictShowHint = false;
+let flashIdx = 0, flashFlipped = false;
 let timerSec = 0, timerRunning = false, timerHandle = null;
 
+// AI Drawer session state
+let aiChatHistory = [];
+let aiIsBusy = false;
+let aiCurrentContextLabel = '';
+let aiLastWebPrompt = '';
+
 function saveDB() {
-  try {
-    localStorage.setItem(MASTER_KEY, JSON.stringify(db));
-  } catch (e) {
-    console.warn('localStorage save failed:', e);
-  }
+  try { localStorage.setItem(MASTER_KEY, JSON.stringify(db)); } catch (e) { console.warn(e); }
 }
 
 function inferCategory(q) {
-  if (q.category && ['vocab','grammar','reading'].includes(q.category)) return q.category;
+  if (q.category && ['vocab', 'grammar', 'reading'].includes(q.category)) return q.category;
   const u = (q.unit || '').toLowerCase();
   const id = (q.id || '').toLowerCase();
   if (u.startsWith('vocab') || id.startsWith('v')) return 'vocab';
@@ -966,8 +899,13 @@ function normalizeVocabItem(w) {
     exampleZh: w.exampleZh || '',
     sourceQ: w.sourceQ || w.source || '',
     mastered: !!w.mastered,
-    wrongCount: Number(w.wrongCount || 0)
+    wrongCount: Number(w.wrongCount || 0),
+    lookupCount: Number(w.lookupCount || 0)
   };
+}
+
+function isPlaceholderZh(zh) {
+  return !zh || zh === '待补充' || zh.includes('待补释义') || zh.includes('待补充');
 }
 
 function mergeAllLegacyStorages(manual = false) {
@@ -984,8 +922,6 @@ function mergeAllLegacyStorages(manual = false) {
 
   let foundCount = 0;
   let newAnsCount = 0;
-  let newQCount = 0;
-
   const qMap = new Map(db.obj.questions.map(q => [q.id, q]));
   const wrongSet = new Set(db.obj.wrongIds || []);
   const bmSet = new Set(db.obj.bookmarks || []);
@@ -997,15 +933,11 @@ function mergeAllLegacyStorages(manual = false) {
       const data = JSON.parse(raw);
       if (!data || typeof data !== 'object') return;
       foundCount++;
-
       const qs = data.customQuestions || data.questions || [];
       if (Array.isArray(qs)) {
         qs.forEach(item => {
-          if (item && item.id && item.stem && Array.isArray(item.options)) {
-            if (!qMap.has(item.id)) {
-              qMap.set(item.id, { ...item, category: inferCategory(item) });
-              newQCount++;
-            }
+          if (item && item.id && item.stem && Array.isArray(item.options) && !qMap.has(item.id)) {
+            qMap.set(item.id, { ...item, category: inferCategory(item) });
           }
         });
       }
@@ -1022,18 +954,12 @@ function mergeAllLegacyStorages(manual = false) {
     } catch (e) {}
   });
 
-  // Replace demo questions automatically if real questions exist from legacy cache
   const allQs = Array.from(qMap.values());
   const hasReal = allQs.some(q => !String(q.id).startsWith('orig-') && !String(q.id).startsWith('demo-'));
-  if (hasReal) {
-    db.obj.questions = allQs.filter(q => !String(q.id).startsWith('orig-') && !String(q.id).startsWith('demo-'));
-  } else {
-    db.obj.questions = allQs;
-  }
+  db.obj.questions = hasReal ? allQs.filter(q => !String(q.id).startsWith('orig-') && !String(q.id).startsWith('demo-')) : allQs;
   db.obj.wrongIds = Array.from(wrongSet);
   db.obj.bookmarks = Array.from(bmSet);
 
-  // Merge legacy translation studio
   const existingTaskIds = new Set(db.trans.tasks.map(t => t.id));
   const existingKr = new Set(db.vocab.words.map(w => w.kr));
   legacyTransKeys.forEach(key => {
@@ -1052,20 +978,9 @@ function mergeAllLegacyStorages(manual = false) {
       if (tData.drafts) db.trans.drafts = { ...tData.drafts, ...db.trans.drafts };
       if (tData.myNotes) db.trans.myNotes = { ...tData.myNotes, ...db.trans.myNotes };
       if (tData.statuses) db.trans.statuses = { ...tData.statuses, ...db.trans.statuses };
-      if (tData.glossary && typeof tData.glossary === 'object') {
-        Object.values(tData.glossary).forEach(arr => {
-          (arr || []).forEach(g => {
-            if (g.src && !existingKr.has(g.src)) {
-              db.vocab.words.unshift(normalizeVocabItem({ kr: g.src, zh: g.tgt, tag: 'stem', sourceQ: '实务旧术语' }));
-              existingKr.add(g.src);
-            }
-          });
-        });
-      }
     } catch (e) {}
   });
 
-  // Merge legacy vocab studio
   legacyVocabKeys.forEach(key => {
     try {
       const raw = localStorage.getItem(key);
@@ -1083,60 +998,660 @@ function mergeAllLegacyStorages(manual = false) {
     } catch (e) {}
   });
 
-  // Merge UI prefs
-  try {
-    const p = JSON.parse(localStorage.getItem('catti_l2_ui_prefs_v2'));
-    if (p) db.ui = { ...db.ui, ...p };
-  } catch (e) {}
-
   saveDB();
   if (manual) {
-    const totalAns = Object.keys(db.obj.answers).length;
     showToast(foundCount
-      ? `✓ 扫描完成！当前已保留 ${db.obj.questions.length} 道题、${totalAns} 条作答、${db.obj.wrongIds.length} 道错题、${db.vocab.words.length} 条默写词`
-      : '未在当前浏览器检测到其他旧版缓存（如需从旧文件导入，请上传 .json 备份）');
+      ? `✓ 已同步旧记录：${db.obj.questions.length} 题、${Object.keys(db.obj.answers).length} 条作答、${db.vocab.words.length} 条默写词`
+      : '当前浏览器未发现其他旧版缓存');
     renderAllModules();
-  } else if (newAnsCount > 0 || newQCount > 0) {
-    showToast(`✓ 已自动继承旧版做题进度（共 ${Object.keys(db.obj.answers).length} 条作答记录，永久存档不丢失）`);
+  } else if (newAnsCount > 0) {
+    showToast(`✓ 已自动继承 ${Object.keys(db.obj.answers).length} 条做题记录`);
   }
 }
 
+/* ================= REQUIREMENT 2: Auto-Collect ALL Option Words ================= */
+function extractOptionEntriesFromQuestion(q, includeLongReading = false) {
+  const cat = inferCategory(q);
+  const exp = q.explanation || '';
+  const stemPlain = stripHtml(q.stem || '');
+  const srcLabel = q.unitTitle || '笔译综合';
+  const sentMatch = exp.match(/【句意】[“"]?([^”"\n]+)[”"]?/);
+  const exampleZh = sentMatch ? sentMatch[1].trim() : '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  // Parse all quoted Korean definitions from explanation
+  // Matches: “한글(漢字)하다”意为/指/表示“中文” OR “한글”表示中文
+  const defList = [];
+  const defRegex = /[“"']([가-힣\s\-\(\)（）~·]+)[”"']\s*(?:意为|指|表示|为|相当于|是)\s*[“"']?([^”"'\n。；;]+)[”"']?/g;
+  let m;
+  while ((m = defRegex.exec(exp)) !== null) {
+    let rawKr = m[1].trim();
+    const zh = m[2].replace(/[”"']$/, '').trim();
+    let hanja = '';
+    const hj = rawKr.match(/[\(（]([\u4e00-\u9fff]+)[\)）]/);
+    if (hj) {
+      hanja = hj[1];
+      rawKr = rawKr.replace(/[\(（][^\)）]+[\)）]/g, '').trim();
+    }
+    if (/[가-힣]/.test(rawKr) && rawKr.length <= 32) {
+      defList.push({ kr: rawKr, zh, hanja });
+    }
+  }
+
+  // Parse letter-based explanations: A项“...”意为/指/表示...
+  const letterMap = {};
+  letters.forEach(L => {
+    const lr = new RegExp(L + '项\\s*(?:[“"\']([^”"\'\\n]+)[”"\'])?\\s*(?:意为|指|表示|为|是)?\\s*[“"\']?([^”"\'\\n。；;]+)[”"\']?');
+    const lm = exp.match(lr);
+    if (lm) {
+      let kPart = (lm[1] || '').trim();
+      let zPart = (lm[2] || '').trim();
+      let hj = '';
+      // Case like A项“改过迁善” (kPart is Chinese, zPart empty or punctuation)
+      if (kPart && !/[가-힣]/.test(kPart)) {
+        zPart = kPart;
+        kPart = '';
+      } else if (kPart) {
+        const hjm = kPart.match(/[\(（]([\u4e00-\u9fff]+)[\)）]/);
+        if (hjm) {
+          hj = hjm[1];
+          kPart = kPart.replace(/[\(（][^\)）]+[\)）]/g, '').trim();
+        }
+      }
+      letterMap[L] = { kr: kPart, zh: zPart, hanja: hj };
+    }
+  });
+
+  // Parse collocations mentioned in explanation
+  const collocList = [];
+  const colRegex = /(?:搭配|句式|常用|用作|也可说)[^“"'\n]{0,10}[“"']([가-힣\s\-\~·]+)[”"'](?:\s*[\(（]([^\)）]+)[\)）])?/g;
+  while ((m = colRegex.exec(exp)) !== null) {
+    const cKr = m[1].trim();
+    if (/[가-힣]/.test(cKr) && cKr.length >= 3) {
+      collocList.push({ kr: cKr, zh: (m[2] || '高频搭配').trim() });
+    }
+  }
+
+  const entries = [];
+  (q.options || []).forEach((optRaw, idx) => {
+    let clean = optRaw.replace(/^[A-D]\.\s*/, '').trim();
+    if (!clean) return;
+    // Skip purely numeric/year options like "2018년", "5분", "94.7%"
+    if (/^[\d\.\-~\s%,]+(?:년|월|일|분|시간|명|배|만\s*원|원)?$/.test(clean)) return;
+    // For reading comprehension, skip full long sentences unless explicitly requested
+    const isLongSentence = cat === 'reading' && (clean.length > 22 || /[다요까]\.$/.test(clean));
+    if (isLongSentence && !includeLongReading) return;
+
+    let optHanja = '';
+    const optHjMatch = clean.match(/[\(（]([\u4e00-\u9fff]+)[\)）]/);
+    if (optHjMatch) {
+      optHanja = optHjMatch[1];
+      clean = clean.replace(/[\(（][^\)）]+[\)）]/g, '').trim();
+    }
+
+    const L = letters[idx];
+    const lInfo = letterMap[L];
+    const prefix2 = clean.slice(0, Math.min(2, clean.length));
+    const matchedDef = defList.find(d => d.kr === clean || (prefix2.length >= 2 && (d.kr.startsWith(prefix2) || clean.startsWith(d.kr.slice(0, 2)))));
+
+    // Prefer dictionary base form if parsed from explanation (e.g. 간파하다 instead of 간파하고)
+    let finalKr = clean;
+    let finalZh = '待补充（可点✨AI补全）';
+    let finalHanja = optHanja;
+
+    if (lInfo && lInfo.kr && /[가-힣]/.test(lInfo.kr)) {
+      finalKr = lInfo.kr;
+      if (lInfo.zh) finalZh = lInfo.zh;
+      if (lInfo.hanja) finalHanja = lInfo.hanja;
+    } else if (matchedDef) {
+      finalKr = matchedDef.kr;
+      if (matchedDef.zh) finalZh = matchedDef.zh;
+      if (matchedDef.hanja) finalHanja = matchedDef.hanja;
+    } else if (lInfo && lInfo.zh) {
+      finalZh = lInfo.zh;
+    }
+
+    const isAnswer = idx === q.answer;
+    let tag = isAnswer ? (cat === 'grammar' ? 'grammar' : 'option') : 'extension';
+    if (cat === 'vocab' && (q.unit || '') === 'vocab5') tag = 'idiom';
+
+    entries.push({
+      kr: finalKr,
+      zh: finalZh,
+      hanja: finalHanja,
+      tag,
+      isAnswer,
+      collocations: isAnswer ? collocList.slice(0, 3) : [],
+      extensions: [],
+      exampleKr: isAnswer ? stemPlain : '',
+      exampleZh: isAnswer ? exampleZh : '',
+      sourceQ: `${srcLabel} · ${L}选项${isAnswer ? '(正解)' : '(干扰项)'}`
+    });
+  });
+
+  // Link the other 3 options as extensions onto the answer entry so user sees all 4 together!
+  const ansEntry = entries.find(e => e.isAnswer);
+  if (ansEntry) {
+    ansEntry.extensions = entries.filter(e => !e.isAnswer).map(e => ({
+      kr: e.kr,
+      zh: e.zh + (e.hanja ? `（${e.hanja}）` : ''),
+      note: '同题选项对比'
+    }));
+  }
+  return entries;
+}
+
+function upsertWordToNotebook(entry, respectIgnored = true) {
+  if (!entry || !entry.kr) return false;
+  const kr = entry.kr.trim();
+  if (!kr) return false;
+  if (respectIgnored && (db.vocab.ignoredWords || []).includes(kr)) return false;
+
+  const existing = db.vocab.words.find(w => w.kr === kr);
+  if (!existing) {
+    db.vocab.words.unshift(normalizeVocabItem(entry));
+    return true;
+  } else {
+    // Upgrade existing entry if it had placeholder meaning or lacked collocations/extensions
+    let changed = false;
+    if (isPlaceholderZh(existing.zh) && !isPlaceholderZh(entry.zh)) {
+      existing.zh = entry.zh; changed = true;
+    }
+    if (!existing.hanja && entry.hanja) { existing.hanja = entry.hanja; changed = true; }
+    if ((!existing.collocations || !existing.collocations.length) && entry.collocations && entry.collocations.length) {
+      existing.collocations = entry.collocations; changed = true;
+    }
+    if ((!existing.extensions || !existing.extensions.length) && entry.extensions && entry.extensions.length) {
+      existing.extensions = entry.extensions; changed = true;
+    }
+    if (!existing.exampleKr && entry.exampleKr) { existing.exampleKr = entry.exampleKr; changed = true; }
+    if (!existing.exampleZh && entry.exampleZh) { existing.exampleZh = entry.exampleZh; changed = true; }
+    return changed;
+  }
+}
+
+function collectQuestionOptions(q, notify = false, includeLongReading = false) {
+  const entries = extractOptionEntriesFromQuestion(q, includeLongReading);
+  let added = 0;
+  entries.forEach(e => {
+    if (upsertWordToNotebook(e, !notify)) added++;
+  });
+  if (added > 0) saveDB();
+  if (notify) {
+    showToast(added > 0 ? `✓ 已把本题 ${entries.length} 个选项词全部收入默写本（新增/更新 ${added} 条）` : '本题所有选项词已在默写本中');
+    if (db.ui.activeModule === 'vocab') renderVocabStudio();
+  }
+  return added;
+}
+
+function syncAllOptionWordsFromBank(showFeedback = false) {
+  let totalAdded = 0;
+  db.obj.questions.forEach(q => {
+    const entries = extractOptionEntriesFromQuestion(q, false);
+    entries.forEach(e => {
+      if (upsertWordToNotebook(e, true)) totalAdded++;
+    });
+  });
+  saveDB();
+  if (showFeedback) {
+    renderVocabStudio();
+    showToast(totalAdded > 0
+      ? `⚡ 同步完成！新增/更新了 ${totalAdded} 条选项词汇（默写本现共 ${db.vocab.words.length} 词）`
+      : `全部题库选项词均已在默写本中（共 ${db.vocab.words.length} 词）`);
+  }
+  return totalAdded;
+}
+
+function toggleAutoCollectOptions() {
+  db.vocab.autoCollectOptions = !db.vocab.autoCollectOptions;
+  saveDB();
+  if (db.vocab.autoCollectOptions) syncAllOptionWordsFromBank(true);
+  else {
+    renderVocabStudio();
+    showToast('已关闭自动收录选项词（仍可手动收录）');
+  }
+}
+
+/* ================= REQUIREMENT 1: Naver Lookup Auto-Save ================= */
+function saveNaverWordAndOpen(word, sourceLabel = 'Naver 词典查询') {
+  const clean = (word || '').trim();
+  if (!clean) return;
+  // Remove from ignored list if user intentionally looks it up
+  db.vocab.ignoredWords = (db.vocab.ignoredWords || []).filter(k => k !== clean);
+
+  const existing = db.vocab.words.find(w => w.kr === clean);
+  if (!existing) {
+    db.vocab.words.unshift(normalizeVocabItem({
+      kr: clean,
+      zh: '（Naver 查词待补释义，可点✨AI补全）',
+      hanja: '',
+      tag: 'naver',
+      sourceQ: sourceLabel,
+      lookupCount: 1
+    }));
+    saveDB();
+    showToast(`📖 已打开 Naver 词典，并将「${clean}」自动收入默写本！`);
+  } else {
+    existing.lookupCount = (existing.lookupCount || 0) + 1;
+    saveDB();
+    showToast(`📖 已打开 Naver 词典（「${clean}」已在默写本中，累计查词 ${existing.lookupCount} 次）`);
+  }
+  if (db.ui.activeModule === 'vocab') renderVocabStudio();
+  window.open('https://zh.dict.naver.com/#/search?query=' + encodeURIComponent(clean), 'naverDict', 'width=480,height=700,top=60,left=60,scrollbars=yes');
+}
+
+function quickNaverLookup() {
+  const inp = document.getElementById('top-naver-input');
+  const w = (inp.value || '').trim();
+  if (!w) return inp.focus();
+  saveNaverWordAndOpen(w, '顶部 Naver 查词栏');
+  inp.value = '';
+}
+
+function lookupSelectedInNaver() {
+  hidePopover();
+  if (!selectedSnippet) return;
+  let src = 'Naver 划词查询';
+  if (db.ui.activeModule === 'comprehensive') {
+    const list = getFilteredObj();
+    const q = list[db.obj.currentIndex];
+    if (q) src = (q.unitTitle || '笔译综合') + ' · Naver查词';
+  } else if (db.ui.activeModule === 'practice') {
+    const t = db.trans.tasks.find(i => i.id === db.trans.activeTaskId);
+    if (t) src = t.title + ' · Naver查词';
+  }
+  saveNaverWordAndOpen(selectedSnippet, src);
+}
+
+/* ================= REQUIREMENT 3: AI API Configuration & In-Page Drawer ================= */
+function updateAiStatusUi() {
+  const hasKey = !!(db.ai && db.ai.apiKey && db.ai.apiKey.trim());
+  const dot = document.getElementById('ai-status-dot');
+  const txt = document.getElementById('ai-config-btn-text');
+  const badge = document.getElementById('ai-drawer-model-badge');
+  if (dot) dot.classList.toggle('ready', hasKey);
+  if (txt) txt.textContent = hasKey ? '🤖 AI已连' : '⚙️ 配置AI';
+  if (badge) badge.textContent = hasKey ? `(${db.ai.model})` : '(未配置Key)';
+}
+
+function openAiConfigModal() {
+  document.getElementById('ai-provider').value = db.ai.provider || 'gemini';
+  document.getElementById('ai-model').value = db.ai.model || 'gemini-2.5-flash';
+  document.getElementById('ai-base-url').value = db.ai.baseUrl || '';
+  document.getElementById('ai-api-key').value = db.ai.apiKey || '';
+  document.getElementById('ai-test-result').textContent = '';
+  openModal('ai-config-modal');
+}
+
+function applyAiPreset(preset) {
+  if (preset === 'gemini') {
+    document.getElementById('ai-provider').value = 'gemini';
+    document.getElementById('ai-model').value = 'gemini-2.5-flash';
+    document.getElementById('ai-base-url').value = '';
+  } else if (preset === 'deepseek') {
+    document.getElementById('ai-provider').value = 'openai';
+    document.getElementById('ai-model').value = 'deepseek-chat';
+    document.getElementById('ai-base-url').value = 'https://api.deepseek.com/v1/chat/completions';
+  } else if (preset === 'kimi') {
+    document.getElementById('ai-provider').value = 'openai';
+    document.getElementById('ai-model').value = 'moonshot-v1-8k';
+    document.getElementById('ai-base-url').value = 'https://api.moonshot.cn/v1/chat/completions';
+  } else {
+    document.getElementById('ai-provider').value = 'openai';
+    document.getElementById('ai-model').value = 'gpt-4o-mini';
+    document.getElementById('ai-base-url').value = 'https://api.openai.com/v1/chat/completions';
+  }
+}
+
+function saveAiConfig() {
+  db.ai.provider = document.getElementById('ai-provider').value;
+  db.ai.model = document.getElementById('ai-model').value.trim() || 'gemini-2.5-flash';
+  db.ai.baseUrl = document.getElementById('ai-base-url').value.trim();
+  db.ai.apiKey = document.getElementById('ai-api-key').value.trim();
+  saveDB();
+  updateAiStatusUi();
+  closeModal('ai-config-modal');
+  showToast(db.ai.apiKey ? `✓ AI API 配置已保存（模型：${db.ai.model}）` : '已清空 API Key');
+}
+
+async function callConfiguredAI(messages, customConfig = null) {
+  const cfg = customConfig || db.ai;
+  if (!cfg || !cfg.apiKey) throw new Error('NO_API_KEY');
+
+  if (cfg.provider === 'gemini') {
+    const model = cfg.model || 'gemini-2.5-flash';
+    const endpoint = cfg.baseUrl
+      ? cfg.baseUrl
+      : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+    const contents = messages
+      .filter(m => m.role !== 'system')
+      .map(m => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content }]
+      }));
+    const sysMsg = messages.find(m => m.role === 'system');
+    const body = { contents };
+    if (sysMsg) body.systemInstruction = { parts: [{ text: sysMsg.content }] };
+
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error?.message || `HTTP ${resp.status}`);
+    const text = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('');
+    if (!text) throw new Error('Gemini 返回为空');
+    return text;
+  } else {
+    const endpoint = cfg.baseUrl || 'https://api.deepseek.com/v1/chat/completions';
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + cfg.apiKey
+      },
+      body: JSON.stringify({
+        model: cfg.model || 'deepseek-chat',
+        messages,
+        temperature: 0.3
+      })
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error?.message || `HTTP ${resp.status}`);
+    const text = data.choices?.[0]?.message?.content;
+    if (!text) throw new Error('接口返回内容为空');
+    return text;
+  }
+}
+
+async function testAiConnection() {
+  const resEl = document.getElementById('ai-test-result');
+  const tmpCfg = {
+    provider: document.getElementById('ai-provider').value,
+    model: document.getElementById('ai-model').value.trim(),
+    baseUrl: document.getElementById('ai-base-url').value.trim(),
+    apiKey: document.getElementById('ai-api-key').value.trim()
+  };
+  if (!tmpCfg.apiKey) { resEl.style.color = 'var(--danger)'; resEl.textContent = '请先填写 API Key'; return; }
+  resEl.style.color = 'var(--text-sub)';
+  resEl.textContent = '正在测试连接...';
+  try {
+    const reply = await callConfiguredAI([{ role: 'user', content: '请只回复两个字：成功' }], tmpCfg);
+    resEl.style.color = 'var(--success)';
+    resEl.textContent = `✓ 连接成功！模型回复：${reply.slice(0, 30)}`;
+  } catch (e) {
+    resEl.style.color = 'var(--danger)';
+    resEl.textContent = `✗ 连接失败：${e.message}（若在大陆直连 Gemini 需开启代理，或切换 DeepSeek/Kimi）`;
+  }
+}
+
+function toggleAiDrawer(open) {
+  const drawer = document.getElementById('ai-drawer');
+  const bg = document.getElementById('ai-drawer-backdrop');
+  if (open) {
+    drawer.classList.add('open');
+    bg.classList.add('show');
+    renderAiChat();
+  } else {
+    drawer.classList.remove('open');
+    bg.classList.remove('show');
+  }
+}
+
+function clearAiChat() {
+  aiChatHistory = [];
+  renderAiChat();
+}
+
+function renderSimpleMarkdown(md) {
+  let s = escapeHtml(md || '');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/^###\s+(.+)$/gm, '<h4>$1</h4>');
+  s = s.replace(/^##\s+(.+)$/gm, '<h3>$1</h3>');
+  s = s.replace(/\n/g, '<br>');
+  return s;
+}
+
+function renderAiChat() {
+  const body = document.getElementById('ai-chat-body');
+  if (!aiChatHistory.length) {
+    body.innerHTML = `
+      <div class="ai-msg system-tip">
+        <strong>👋 CATTI 二级韩语笔译 AI 私教已就绪</strong><br>
+        • 在题目上点 <strong>「✨ AI 精讲本题」</strong> 获取逐项精讲与搭配延伸<br>
+        • 划选任意韩文词句点 <strong>「✨ AI 精讲」</strong> 页内秒解析<br>
+        • 在笔译实务点 <strong>「✨ AI 批改打分」</strong> 获取阅卷级点评<br>
+        ${!db.ai.apiKey ? '<br><button class="btn gemini-solid" style="font-size:12px;" onclick="openAiConfigModal()">⚙️ 先去配置 API Key</button>' : ''}
+      </div>
+    `;
+    return;
+  }
+  body.innerHTML = aiChatHistory.map(m => {
+    if (m.role === 'system-tip') return `<div class="ai-msg system-tip">${m.html}</div>`;
+    if (m.role === 'user') return `<div class="ai-msg user">${escapeHtml(m.display || m.content).replace(/\n/g, '<br>')}</div>`;
+    return `<div class="ai-msg assistant">${renderSimpleMarkdown(m.content)}</div>`;
+  }).join('');
+  body.scrollTop = body.scrollHeight;
+}
+
+async function askAiInDrawer(displayTitle, fullPrompt, webFallbackPrompt = null) {
+  aiLastWebPrompt = webFallbackPrompt || fullPrompt;
+  toggleAiDrawer(true);
+
+  if (!db.ai.apiKey) {
+    aiChatHistory.push({
+      role: 'system-tip',
+      html: `<strong>尚未配置 API Key</strong><br>你可以二选一：<br><div class="btn-row" style="margin-top:8px;">
+        <button class="btn gemini-solid" style="font-size:12px;" onclick="openAiConfigModal()">⚙️ 配置 API Key（页内直出）</button>
+        <button class="btn soft-gemini" style="font-size:12px;" onclick="fallbackToWebGemini()">🌐 免配置：复制并打开网页版 Gemini</button>
+      </div>`
+    });
+    renderAiChat();
+    return;
+  }
+
+  if (aiIsBusy) return;
+  aiIsBusy = true;
+  aiChatHistory.push({ role: 'user', display: displayTitle, content: fullPrompt });
+  aiChatHistory.push({ role: 'assistant', content: '正在思考并整理 CATTI 二级精讲解析...' });
+  renderAiChat();
+
+  const apiMsgs = [
+    { role: 'system', content: '你是专业的 CATTI 韩国语二级笔译辅导名师，精通韩汉互译、汉字词词源、固有词辨析、助词与敬语语法。请用清晰、结构化的中文作答，重点给出高频搭配与易混辨析。' },
+    ...aiChatHistory.filter(m => m.role === 'user' || (m.role === 'assistant' && !m.content.startsWith('正在思考'))).slice(-8).map(m => ({ role: m.role, content: m.content }))
+  ];
+
+  try {
+    const reply = await callConfiguredAI(apiMsgs);
+    aiChatHistory[aiChatHistory.length - 1].content = reply;
+  } catch (e) {
+    aiChatHistory[aiChatHistory.length - 1].content = `⚠️ 调用 AI 接口失败：${e.message}\n\n请点右上角「⚙️ 配置API」检查 Key、模型名或网络代理，或者直接点下方复制跳转网页版 Gemini。`;
+    aiChatHistory.push({
+      role: 'system-tip',
+      html: `<button class="btn soft-gemini" style="font-size:12px;" onclick="fallbackToWebGemini()">🌐 复制本题并跳转网页版 Gemini</button>`
+    });
+  } finally {
+    aiIsBusy = false;
+    renderAiChat();
+  }
+}
+
+function fallbackToWebGemini() {
+  if (aiLastWebPrompt) navigator.clipboard?.writeText(aiLastWebPrompt);
+  showToast('✓ 已复制提问词！打开网页版 Gemini 按 Ctrl+V 粘贴即可');
+  window.open('https://gemini.google.com/app', 'geminiTab');
+}
+
+function sendCustomAiChat() {
+  const inp = document.getElementById('ai-chat-input');
+  const txt = (inp.value || '').trim();
+  if (!txt) return;
+  inp.value = '';
+  askAiInDrawer(txt, txt);
+}
+
+function copyLastAiReply() {
+  const last = [...aiChatHistory].reverse().find(m => m.role === 'assistant');
+  if (!last) return showToast('暂无可复制的 AI 回复');
+  navigator.clipboard?.writeText(last.content);
+  showToast('✓ 已复制最新 AI 解析');
+}
+
+function aiExplainQuestion(qId) {
+  const q = db.obj.questions.find(i => i.id === qId);
+  if (!q) return;
+  const userAns = db.obj.answers[q.id];
+  const userNote = userAns !== undefined ? `\n我的选择：${q.options[userAns]}` : '';
+  const prompt = `请精讲下面这道 CATTI 韩国语二级笔译综合题：
+【题干】${stripHtml(q.stem)}
+【选项】${q.options.join(' | ')}
+【参考答案】${q.options[q.answer]}${userNote}
+
+请按以下结构精讲：
+1. **题干核心句意与考点定位**（拆解题干里容易不认识的生词和搭配）
+2. **四个选项逐一精讲**（每个选项给出原形、汉字词源、中文释义、常见固定搭配）
+3. **延伸易混词/近反义搭配**（列出考场高频延伸搭配，便于背诵默写）`;
+  askAiInDrawer(`✨ AI 精讲本题：${stripHtml(q.stem).slice(0, 42)}...`, prompt);
+}
+
+function webGeminiExplainQuestion(qId) {
+  const q = db.obj.questions.find(i => i.id === qId);
+  if (!q) return;
+  const prompt = `请作为 CATTI 韩国语二级笔译辅导老师精讲下面这道题（给出题干生词搭配、4个选项的汉字词源和固定搭配、以及延伸易混词对比）：\n题干：${stripHtml(q.stem)}\n选项：${q.options.join(' | ')}\n参考答案：${q.options[q.answer]}`;
+  navigator.clipboard?.writeText(prompt);
+  showToast('✓ 已复制本题精讲提示词，正在打开网页版 Gemini（Ctrl+V 粘贴）');
+  window.open('https://gemini.google.com/app', 'geminiTab');
+}
+
+function aiExplainSelectedText() {
+  hidePopover();
+  if (!selectedSnippet) return;
+  const prompt = `请精讲下面这个韩语表达（用于 CATTI 二级笔译备考）：「${selectedSnippet}」\n请给出：1) 准确中文释义与词源汉字；2) 2-3个高频书面语搭配；3) 易混近义词/反义词对比；4) 1个双语例句。`;
+  askAiInDrawer(`✨ 划词精讲：「${selectedSnippet}」`, prompt);
+}
+
+function aiGradeTranslation(tid) {
+  const task = db.trans.tasks.find(t => t.id === tid);
+  if (!task) return;
+  const d = db.trans.drafts[tid] || { paras: [], full: '' };
+  const myDraft = db.trans.layoutMode === 'full' ? (d.full || '') : task.sourceParagraphs.map((_, i) => d.paras?.[i] || '').filter(Boolean).join('\n\n');
+  const ref = (task.referenceParagraphs || []).length ? `\n【参考译文】\n${task.referenceParagraphs.join('\n')}` : '';
+  const prompt = `请你担任 CATTI 韩国语二级笔译阅卷专家，批改我的【${task.directionLabel}】练习（满分50分，按忠实度、通顺度、术语规范度打分，并给出逐句修改润色建议与可积累的高分双语搭配）：\n\n【原文】\n${task.sourceParagraphs.join('\n')}\n\n【我的译文】\n${myDraft || '（我尚未写完，请先分析原文翻译难点并给出示范译法）'}${ref}`;
+  askAiInDrawer(`✨ AI 批改实务：《${task.title}》`, prompt);
+}
+
+/* ---- AI Auto-Enrich Word Card (Meaning + Hanja + Collocations + Extensions) ---- */
+async function aiEnrichSingleWord(wordId) {
+  const w = db.vocab.words.find(i => i.id === wordId);
+  if (!w) return;
+  if (!db.ai.apiKey) {
+    openAiConfigModal();
+    showToast('请先配置 API Key，即可一键 AI 自动补全词条释义与搭配');
+    return;
+  }
+  showToast(`✨ 正在用 AI 补全「${w.kr}」的释义、搭配与延伸词...`);
+  const prompt = `请为 CATTI 二级韩语笔译默写本补全韩语词「${w.kr}」的完整信息。
+只输出严格合法的 JSON 对象（不要加 markdown 代码块或多余解释），字段如下：
+{"zh":"简洁准确中文释义","hanja":"对应汉字词根或固有词/外来词","collocations":[{"kr":"高频搭配1","zh":"中文"},{"kr":"高频搭配2","zh":"中文"}],"extensions":[{"kr":"延伸/易混词1","zh":"中文","note":"简短对比或搭配"},{"kr":"延伸/易混词2","zh":"中文","note":"简短对比或搭配"}],"exampleKr":"地道韩语例句","exampleZh":"对应中文翻译"}`;
+  try {
+    const raw = await callConfiguredAI([{ role: 'user', content: prompt }]);
+    const jsonMatch = raw.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error('返回格式无法解析');
+    const info = JSON.parse(jsonMatch[0]);
+    if (info.zh) w.zh = info.zh;
+    if (info.hanja) w.hanja = info.hanja;
+    if (Array.isArray(info.collocations) && info.collocations.length) w.collocations = info.collocations;
+    if (Array.isArray(info.extensions) && info.extensions.length) w.extensions = info.extensions;
+    if (info.exampleKr && !w.exampleKr) w.exampleKr = info.exampleKr;
+    if (info.exampleZh && !w.exampleZh) w.exampleZh = info.exampleZh;
+    saveDB();
+    renderVocabStudio();
+    showToast(`✓ 已用 AI 自动补全「${w.kr}」的释义与延伸搭配！`);
+  } catch (e) {
+    showToast(`AI 补全失败：${e.message}`);
+  }
+}
+
+async function aiBatchEnrichPendingWords() {
+  const pending = db.vocab.words.filter(w => isPlaceholderZh(w.zh) || !(w.collocations && w.collocations.length)).slice(0, 8);
+  if (!pending.length) return showToast('目前所有词条均已有释义和搭配！');
+  if (!db.ai.apiKey) {
+    openAiConfigModal();
+    return showToast('请先配置 API Key，再一键批量补全待填词条');
+  }
+  showToast(`✨ 正在批量补全 ${pending.length} 条待填词条的释义与搭配，请稍候...`);
+  const krList = pending.map(w => w.kr);
+  const prompt = `请为以下韩语词（CATTI 二级笔译备考）批量生成词条释义、汉字词源、高频搭配和延伸易混词。
+词汇列表：${JSON.stringify(krList)}
+严格只输出一个 JSON 数组（不要 markdown 围栏），每项格式：
+{"kr":"原词","zh":"中文释义","hanja":"汉字或词性","collocations":[{"kr":"搭配1","zh":"中文"},{"kr":"搭配2","zh":"中文"}],"extensions":[{"kr":"易混或延伸词","zh":"中文","note":"简短搭配"}]}`;
+  try {
+    const raw = await callConfiguredAI([{ role: 'user', content: prompt }]);
+    const arrMatch = raw.match(/\[[\s\S]*\]/);
+    if (!arrMatch) throw new Error('未能解析 JSON 数组');
+    const arr = JSON.parse(arrMatch[0]);
+    let updated = 0;
+    arr.forEach(info => {
+      const target = db.vocab.words.find(w => w.kr === info.kr);
+      if (!target) return;
+      if (info.zh && isPlaceholderZh(target.zh)) target.zh = info.zh;
+      if (info.hanja && !target.hanja) target.hanja = info.hanja;
+      if (Array.isArray(info.collocations) && info.collocations.length && !target.collocations.length) target.collocations = info.collocations;
+      if (Array.isArray(info.extensions) && info.extensions.length && !target.extensions.length) target.extensions = info.extensions;
+      updated++;
+    });
+    saveDB();
+    renderVocabStudio();
+    showToast(`✓ 已批量 AI 补全 ${updated} 条词卡！`);
+  } catch (e) {
+    showToast(`批量补全失败：${e.message}`);
+  }
+}
+
+/* ================= Load & UI Controls ================= */
 function loadDB() {
   try {
     const saved = JSON.parse(localStorage.getItem(MASTER_KEY));
     if (saved && typeof saved === 'object') {
       db.ui = { ...db.ui, ...(saved.ui || {}) };
+      db.ai = { ...db.ai, ...(saved.ai || {}) };
       db.obj = { ...db.obj, ...(saved.obj || {}) };
       db.vocab = { ...db.vocab, ...(saved.vocab || {}) };
       db.trans = { ...db.trans, ...(saved.trans || {}) };
-      if (Array.isArray(db.vocab.words)) {
-        db.vocab.words = db.vocab.words.map(normalizeVocabItem);
-      }
+      if (Array.isArray(db.vocab.words)) db.vocab.words = db.vocab.words.map(normalizeVocabItem);
+      if (db.vocab.autoCollectOptions === undefined) db.vocab.autoCollectOptions = true;
+      if (!Array.isArray(db.vocab.ignoredWords)) db.vocab.ignoredWords = [];
     }
   } catch (e) {}
-  // Always safely merge any unmerged legacy data without overwriting newer entries
+
   mergeAllLegacyStorages(false);
+
+  // Requirement 2: Auto-collect all option words into the notebook whenever enabled!
+  if (db.vocab.autoCollectOptions) {
+    syncAllOptionWordsFromBank(false);
+  }
+
+  updateAiStatusUi();
   applyUiPrefs();
 }
 
-/* ================= UI Prefs & Navigation ================= */
 function applyUiPrefs() {
   document.documentElement.setAttribute('data-theme', db.ui.theme || 'light');
   document.documentElement.style.setProperty('--font-scale', db.ui.fontScale || 1);
-  const labels = { light: '☀️ 亮色', sepia: '🌿 护眼', dark: '🌙 暗色' };
-  document.getElementById('theme-toggle-btn').textContent = labels[db.ui.theme] || '☀️ 亮色';
+  const labels = { light: '☀️', sepia: '🌿', dark: '🌙' };
+  document.getElementById('theme-toggle-btn').textContent = labels[db.ui.theme] || '☀️';
   switchModule(db.ui.activeModule || 'comprehensive', false);
 }
 function cycleTheme() {
   const order = ['light', 'sepia', 'dark'];
   db.ui.theme = order[(order.indexOf(db.ui.theme) + 1) % order.length];
-  saveDB();
-  applyUiPrefs();
+  saveDB(); applyUiPrefs();
 }
 function adjustFont(delta) {
   db.ui.fontScale = Math.round(Math.max(0.85, Math.min(1.4, (db.ui.fontScale || 1) + delta)) * 100) / 100;
-  saveDB();
-  applyUiPrefs();
+  saveDB(); applyUiPrefs();
   showToast(`字号：${Math.round(db.ui.fontScale * 100)}%`);
 }
 function switchModule(mod, shouldSave = true) {
@@ -1150,12 +1665,7 @@ function switchModule(mod, shouldSave = true) {
   else if (mod === 'vocab') renderVocabStudio();
   else renderTransStudio();
 }
-function renderAllModules() {
-  renderObjStudio();
-  renderVocabStudio();
-  renderTransStudio();
-}
-
+function renderAllModules() { renderObjStudio(); renderVocabStudio(); renderTransStudio(); }
 function openModal(id) { document.getElementById(id).classList.add('show'); }
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
 function showToast(msg) {
@@ -1169,69 +1679,52 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.opacity = '1';
   clearTimeout(window._tTimer);
-  window._tTimer = setTimeout(() => { el.style.opacity = '0'; }, 3200);
+  window._tTimer = setTimeout(() => { el.style.opacity = '0'; }, 3400);
 }
-
 function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function escapeAttr(s) { return String(s || '').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
 function stripHtml(html) { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent || ''; }
-
 function handleJsonFileUpload(evt, textareaId) {
   const file = evt.target.files?.[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = (e) => {
-    document.getElementById(textareaId).value = e.target.result || '';
-    showToast(`已读取文件：${file.name}`);
-  };
+  reader.onload = (e) => { document.getElementById(textareaId).value = e.target.result || ''; showToast(`已读取：${file.name}`); };
   reader.readAsText(file, 'utf-8');
 }
 function downloadJsonFile(filename, dataObj) {
   const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename; a.click();
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
   URL.revokeObjectURL(url);
 }
 
 /* ================= Master Backup / Restore ================= */
-function openMasterBackupModal() {
-  document.getElementById('master-backup-text').value = '';
-  openModal('master-backup-modal');
+function openMasterBackupModal() { document.getElementById('master-backup-text').value = ''; openModal('master-backup-modal'); }
+function getSafeBackupCopy() {
+  const clone = JSON.parse(JSON.stringify(db));
+  if (clone.ai) clone.ai.apiKey = '';
+  return clone;
 }
 function downloadMasterBackup() {
   const stamp = new Date().toISOString().slice(0, 10);
-  downloadJsonFile(`CATTI-KR2-全站备份-${stamp}.json`, db);
-  showToast('✓ 已下载全站完整备份（含所有刷题记录、默写本与翻译草稿）');
+  downloadJsonFile(`CATTI-KR2-全站备份-${stamp}.json`, getSafeBackupCopy());
+  showToast('✓ 已下载全站备份（含进度、默写本与草稿，已自动隐藏API Key）');
 }
-function showMasterJsonInBox() {
-  document.getElementById('master-backup-text').value = JSON.stringify(db, null, 2);
-}
+function showMasterJsonInBox() { document.getElementById('master-backup-text').value = JSON.stringify(getSafeBackupCopy(), null, 2); }
 function restoreMasterBackup() {
   try {
     const raw = document.getElementById('master-backup-text').value.trim();
     if (!raw) return alert('请先选择备份文件或粘贴 JSON');
     const data = JSON.parse(raw);
-
-    // Case 1: Full v3 Master DB
     if (data.schemaVersion && data.obj) {
-      // Merge questions
-      const qMap = new Map(db.obj.questions.map(q => [q.id, q]));
-      (data.obj.questions || []).forEach(q => { if (q.id) qMap.set(q.id, { ...q, category: inferCategory(q) }); });
-      const allQs = Array.from(qMap.values());
-      const hasReal = allQs.some(q => !String(q.id).startsWith('orig-'));
-      db.obj.questions = hasReal ? allQs.filter(q => !String(q.id).startsWith('orig-')) : allQs;
+      mergeQuestionsArray(data.obj.questions || []);
       db.obj.answers = { ...db.obj.answers, ...(data.obj.answers || {}) };
       db.obj.wrongIds = Array.from(new Set([...db.obj.wrongIds, ...(data.obj.wrongIds || [])]));
       db.obj.bookmarks = Array.from(new Set([...db.obj.bookmarks, ...(data.obj.bookmarks || [])]));
-
-      // Merge vocab
       if (data.vocab && Array.isArray(data.vocab.words)) {
         const vMap = new Map(db.vocab.words.map(w => [w.kr, w]));
         data.vocab.words.forEach(w => { const nw = normalizeVocabItem(w); if (nw.kr) vMap.set(nw.kr, nw); });
         db.vocab.words = Array.from(vMap.values());
       }
-      // Merge trans
       if (data.trans) {
         const tMap = new Map(db.trans.tasks.map(t => [t.id, t]));
         (data.trans.tasks || []).forEach(t => { if (t.id) tMap.set(t.id, t); });
@@ -1241,7 +1734,6 @@ function restoreMasterBackup() {
         db.trans.statuses = { ...db.trans.statuses, ...(data.trans.statuses || {}) };
       }
     } else if (Array.isArray(data)) {
-      // Pure question array
       mergeQuestionsArray(data);
     } else if (data.questions || data.customQuestions) {
       mergeQuestionsArray(data.questions || data.customQuestions);
@@ -1251,11 +1743,9 @@ function restoreMasterBackup() {
     } else {
       throw new Error('无法识别的 JSON 结构');
     }
-
-    saveDB();
-    renderAllModules();
-    closeModal('master-backup-modal');
-    showToast('✓ 数据已成功合并恢复并永久保存！');
+    if (db.vocab.autoCollectOptions) syncAllOptionWordsFromBank(false);
+    saveDB(); renderAllModules(); closeModal('master-backup-modal');
+    showToast('✓ 数据已合并恢复并永久保存！');
   } catch (e) {
     alert('恢复失败：' + e.message);
   }
@@ -1264,25 +1754,19 @@ function restoreMasterBackup() {
 /* ================= 模块一：笔译综合刷题 ================= */
 function mergeQuestionsArray(arr) {
   const hasOnlyDemo = db.obj.questions.every(q => String(q.id).startsWith('orig-'));
-  if (hasOnlyDemo && arr.some(item => !String(item.id).startsWith('orig-'))) {
-    db.obj.questions = [];
-  }
+  if (hasOnlyDemo && arr.some(item => !String(item.id).startsWith('orig-'))) db.obj.questions = [];
   const ids = new Set(db.obj.questions.map(q => q.id));
   let added = 0;
   arr.forEach(item => {
     if (item && item.id && item.stem && Array.isArray(item.options) && typeof item.answer === 'number' && !ids.has(item.id)) {
       db.obj.questions.push({ ...item, category: inferCategory(item) });
-      ids.add(item.id);
-      added++;
+      ids.add(item.id); added++;
     }
   });
   return added;
 }
 
-function openObjImportModal() {
-  document.getElementById('obj-import-text').value = '';
-  openModal('obj-import-modal');
-}
+function openObjImportModal() { document.getElementById('obj-import-text').value = ''; openModal('obj-import-modal'); }
 function importObjJson() {
   try {
     const parsed = JSON.parse(document.getElementById('obj-import-text').value.trim());
@@ -1294,10 +1778,10 @@ function importObjJson() {
       if (Array.isArray(parsed.wrongIds)) db.obj.wrongIds = Array.from(new Set([...db.obj.wrongIds, ...parsed.wrongIds]));
       if (Array.isArray(parsed.bookmarks)) db.obj.bookmarks = Array.from(new Set([...db.obj.bookmarks, ...parsed.bookmarks]));
     }
-    saveDB();
-    renderObjStudio();
-    closeModal('obj-import-modal');
-    showToast(`✓ 成功导入 ${added} 道题，原有做题记录已保留`);
+    let optSynced = 0;
+    if (db.vocab.autoCollectOptions) optSynced = syncAllOptionWordsFromBank(false);
+    saveDB(); renderObjStudio(); closeModal('obj-import-modal');
+    showToast(`✓ 导入 ${added} 道题，已自动收录 ${optSynced} 条新选项词进默写本`);
   } catch (e) {
     alert('导入失败：' + e.message);
   }
@@ -1335,10 +1819,7 @@ function toggleObjShuffle() {
   if (db.obj.shuffledIds) db.obj.shuffledIds = null;
   else {
     const ids = db.obj.questions.map(q => q.id);
-    for (let i = ids.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [ids[i], ids[j]] = [ids[j], ids[i]];
-    }
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
     db.obj.shuffledIds = ids;
   }
   db.obj.currentIndex = 0; saveDB(); renderObjStudio();
@@ -1350,6 +1831,7 @@ function handleObjSelect(qId, idx) {
     if (db.obj.answers[qId] !== undefined) return;
     db.obj.answers[qId] = idx;
     if (idx !== q.answer && !db.obj.wrongIds.includes(qId)) db.obj.wrongIds.push(qId);
+    if (db.vocab.autoCollectOptions) collectQuestionOptions(q, false, false);
   } else {
     if (db.obj.examSubmitted) return;
     db.obj.answers[qId] = idx;
@@ -1368,227 +1850,6 @@ function goObjStep(delta) {
   if (next >= 0 && next < list.length) { db.obj.currentIndex = next; saveDB(); renderObjStudio(); }
 }
 function jumpObjTo(i) { db.obj.currentIndex = i; saveDB(); renderObjStudio(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-
-/* ---- Smart Extractor: Pull stem/option words & collocations from Question + Explanation ---- */
-function parseWordsFromQuestion(q) {
-  const results = [];
-  const seen = new Set();
-  const exp = q.explanation || '';
-  const stemPlain = stripHtml(q.stem || '');
-  const srcLabel = q.unitTitle || '笔译综合';
-
-  // Extract sentence translation from explanation if present
-  const sentMatch = exp.match(/【句意】[“"]?([^”"\n]+)[”"]?/);
-  const exampleZh = sentMatch ? sentMatch[1].trim() : '';
-
-  // Helper to extract Korean-Chinese definitions from explanation text
-  // Pattern: “한글(漢字)词”意为/指/表示“中文”
-  const defRegex = /[“"']([가-힣\s\-\(\)（）~·]+)[”"']\s*(?:意为|指|表示|是|为|相当于)\s*[“"']([^”"'\n。；;]+)[”"']/g;
-  const parsedDefs = [];
-  let m;
-  while ((m = defRegex.exec(exp)) !== null) {
-    let rawKr = m[1].trim();
-    const zh = m[2].trim();
-    let hanja = '';
-    const hjMatch = rawKr.match(/[\(（]([一-鿿]+)[\)）]/);
-    if (hjMatch) {
-      hanja = hjMatch[1];
-      rawKr = rawKr.replace(/[\(（][^\)）]+[\)）]/g, '').trim();
-    }
-    if (/[가-힣]/.test(rawKr) && rawKr.length <= 30) {
-      parsedDefs.push({ kr: rawKr, zh, hanja });
-    }
-  }
-
-  // Extract collocations mentioned like 常用搭配/固定搭配/常用“...”
-  const collocMatches = [];
-  const colRegex = /(?:搭配|句式|常用|用作|也可说)[^“"'\n]{0,10}[“"']([가-힣\s\-\~·]+)[”"'](?:\s*[\(（]([^\)）]+)[\)）])?/g;
-  while ((m = colRegex.exec(exp)) !== null) {
-    const cKr = m[1].trim();
-    const cZh = (m[2] || '').trim();
-    if (/[가-힣]/.test(cKr) && cKr.length >= 3) {
-      collocMatches.push({ kr: cKr, zh: cZh || '高频搭配' });
-    }
-  }
-
-  // 1. Check underlined phrase in stem
-  const uMatch = (q.stem || '').match(/<u>([^<]+)<\/u>/);
-  if (uMatch) {
-    const uWord = uMatch[1].trim();
-    const def = parsedDefs.find(d => d.kr.includes(uWord.slice(0, 2)) || uWord.includes(d.kr.slice(0, 2)));
-    seen.add(uWord);
-    results.push({
-      kr: uWord,
-      zh: def ? def.zh : '（请补充题干画线词义）',
-      hanja: def ? def.hanja : '',
-      tag: 'stem',
-      collocations: collocMatches.slice(0, 2),
-      extensions: [],
-      exampleKr: stemPlain,
-      exampleZh,
-      sourceQ: srcLabel
-    });
-  }
-
-  // 2. Add parsed definitions from explanation (marking correct answer option vs other options)
-  const correctOptClean = (q.options[q.answer] || '').replace(/^[A-D]\.\s*/, '').trim();
-  const otherDefs = [];
-
-  parsedDefs.forEach(d => {
-    if (seen.has(d.kr)) return;
-    seen.add(d.kr);
-    const isCorrect = correctOptClean && (d.kr.startsWith(correctOptClean.slice(0, 2)) || correctOptClean.startsWith(d.kr.slice(0, 2)));
-    if (isCorrect) {
-      results.unshift({
-        kr: d.kr,
-        zh: d.zh,
-        hanja: d.hanja,
-        tag: inferCategory(q) === 'grammar' ? 'grammar' : 'option',
-        collocations: collocMatches.slice(0, 3),
-        extensions: [],
-        exampleKr: stemPlain,
-        exampleZh,
-        sourceQ: srcLabel
-      });
-    } else {
-      otherDefs.push(d);
-    }
-  });
-
-  // Attach other option words as extensions to the main answer card AND also offer them as standalone option cards
-  if (results.length > 0 && otherDefs.length > 0) {
-    results[0].extensions = otherDefs.map(od => ({
-      kr: od.kr,
-      zh: od.zh + (od.hanja ? `（${od.hanja}）` : ''),
-      note: '同题干扰项对比'
-    }));
-  }
-
-  otherDefs.forEach(od => {
-    results.push({
-      kr: od.kr,
-      zh: od.zh,
-      hanja: od.hanja,
-      tag: 'extension',
-      collocations: [],
-      extensions: [],
-      exampleKr: '',
-      exampleZh: '',
-      sourceQ: srcLabel + ' · 干扰项延伸'
-    });
-  });
-
-  // Fallback: if explanation didn't match regex, offer the 4 options directly
-  if (results.length === 0) {
-    q.options.forEach((opt, idx) => {
-      const clean = opt.replace(/^[A-D]\.\s*/, '').trim();
-      if (!clean) return;
-      results.push({
-        kr: clean,
-        zh: idx === q.answer ? '（本题正确答案，点击编辑补充释义）' : '（选项词汇，点击编辑补充释义）',
-        hanja: '',
-        tag: idx === q.answer ? 'option' : 'extension',
-        collocations: [],
-        extensions: [],
-        exampleKr: idx === q.answer ? stemPlain : '',
-        exampleZh,
-        sourceQ: srcLabel
-      });
-    });
-  }
-
-  return results;
-}
-
-function openExtractFromQuestion(qId) {
-  const q = db.obj.questions.find(i => i.id === qId);
-  if (!q) return;
-  pendingExtractQuestionId = qId;
-  pendingExtractCandidates = parseWordsFromQuestion(q);
-
-  const listEl = document.getElementById('extract-list');
-  listEl.innerHTML = pendingExtractCandidates.map((item, idx) => {
-    const meta = TAG_META[item.tag] || TAG_META.option;
-    const colTxt = item.collocations.length ? `<div style="font-size:12px;color:var(--accent);margin-top:3px;">🔗 搭配：${item.collocations.map(c => c.kr).join(' / ')}</div>` : '';
-    const extTxt = item.extensions.length ? `<div style="font-size:12px;color:var(--purple);margin-top:2px;">🌿 含 ${item.extensions.length} 条选项对比延伸：${item.extensions.map(e => e.kr).join(', ')}</div>` : '';
-    return `
-      <label class="extract-row">
-        <input type="checkbox" class="ext-chk" data-idx="${idx}" checked />
-        <div style="flex:1;">
-          <div>
-            <strong>${escapeHtml(item.kr)}</strong>
-            ${item.hanja ? `<span style="font-size:12px;color:var(--text-sub);">(${escapeHtml(item.hanja)})</span>` : ''}
-            <span class="tag-badge ${meta.cls}" style="margin-left:6px;">${meta.label}</span>
-          </div>
-          <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">${escapeHtml(item.zh)}</div>
-          ${colTxt}${extTxt}
-        </div>
-      </label>
-    `;
-  }).join('');
-
-  document.getElementById('extract-ask-gemini-btn').onclick = () => copyGeminiVocabPromptForQ(qId);
-  openModal('extract-modal');
-}
-
-function confirmExtractedWords() {
-  const checks = document.querySelectorAll('.ext-chk:checked');
-  const existingMap = new Map(db.vocab.words.map(w => [w.kr, w]));
-  let added = 0;
-  checks.forEach(chk => {
-    const item = pendingExtractCandidates[Number(chk.dataset.idx)];
-    if (!item || !item.kr) return;
-    if (!existingMap.has(item.kr)) {
-      db.vocab.words.unshift(normalizeVocabItem(item));
-      existingMap.set(item.kr, true);
-      added++;
-    }
-  });
-  saveDB();
-  closeModal('extract-modal');
-  showToast(`✓ 已收入 ${added} 条词条与搭配到「📖 单词与搭配默写本」！`);
-}
-
-function batchExtractFromWrongObj() {
-  const targetIds = db.obj.wrongIds.length ? db.obj.wrongIds : Object.keys(db.obj.answers);
-  if (!targetIds.length) {
-    showToast('目前还没有错题或已做题，先在「📝 笔译综合刷题」做几道题再来批量提取吧！');
-    return;
-  }
-  const existingKr = new Set(db.vocab.words.map(w => w.kr));
-  let added = 0;
-  targetIds.forEach(qid => {
-    const q = db.obj.questions.find(i => i.id === qid);
-    if (!q) return;
-    const extracted = parseWordsFromQuestion(q);
-    extracted.forEach(item => {
-      if (item.kr && !existingKr.has(item.kr)) {
-        db.vocab.words.unshift(normalizeVocabItem(item));
-        existingKr.add(item.kr);
-        added++;
-      }
-    });
-  });
-  saveDB();
-  renderVocabStudio();
-  showToast(`⚡ 已从 ${targetIds.length} 道错题/已做题中批量提取 ${added} 条新词条与延伸搭配！`);
-}
-
-function copyGeminiVocabPromptForQ(qId) {
-  const q = db.obj.questions.find(i => i.id === qId);
-  if (!q) return;
-  const prompt = `我在备考 CATTI 韩国语二级笔译，请帮我把下面这道题里的【题干生词/搭配】、【4个选项核心词及高频搭配】以及【由选项延伸出来的易混词/近反义搭配】全部整理出来，方便我直接导入默写本。
-
-请严格按以下单行格式输出（每条一行，用 | 分隔，不要加序号或多余说明）：
-韩语核心词 | 中文释义 | 词源汉字或词性 | 分类(填:题干/选项/延伸/惯用语/语法) | 常见搭配1=中文; 常见搭配2=中文 | 延伸辨析1=中文; 延伸辨析2=中文 | 韩语例句
-
-【题目】
-${stripHtml(q.stem)}
-选项：${q.options.join(' / ')}`;
-  navigator.clipboard?.writeText(prompt);
-  showToast('✓ 已复制整理指令！粘贴到 Gemini 后，把结果贴进「📥 批量导入词条」即可一键成卡片');
-  window.open('https://gemini.google.com/app', 'geminiTab');
-}
 
 function renderObjStudio() {
   const cats = [
@@ -1623,9 +1884,7 @@ function renderObjStudio() {
         <button class="btn ${db.obj.unit === u.id ? 'active' : ''}" style="padding:4px 10px;font-size:12px;border-radius:99px;"
           onclick="selectObjUnit('${u.id}')">${u.label}</button>
       `).join('');
-    } else {
-      unitBar.style.display = 'none';
-    }
+    } else unitBar.style.display = 'none';
   }
 
   const unansBtn = document.getElementById('obj-unans-btn');
@@ -1657,9 +1916,7 @@ function renderObjStudio() {
   const sheetCard = document.getElementById('obj-sheet-card');
 
   if (!list.length) {
-    ws.classList.remove('has-passage');
-    pPanel.style.display = 'none';
-    sheetCard.style.display = 'none';
+    ws.classList.remove('has-passage'); pPanel.style.display = 'none'; sheetCard.style.display = 'none';
     area.innerHTML = `<div class="card" style="text-align:center;padding:40px;color:var(--text-sub);">当前筛选下暂无题目。<br><br><button class="btn primary" onclick="db.obj.category='all';db.obj.unit='all';db.obj.unansweredOnly=false;saveDB();renderObjStudio();">查看全部题目</button></div>`;
     return;
   }
@@ -1667,27 +1924,22 @@ function renderObjStudio() {
   if (db.obj.currentIndex >= list.length) db.obj.currentIndex = 0;
   const q = list[db.obj.currentIndex];
   if (q.passage) {
-    ws.classList.add('has-passage');
-    pPanel.style.display = 'block';
+    ws.classList.add('has-passage'); pPanel.style.display = 'block';
     document.getElementById('obj-passage-body').innerHTML = q.passage;
     document.getElementById('obj-trans-box').innerHTML = q.translation || '';
   } else {
-    ws.classList.remove('has-passage');
-    pPanel.style.display = 'none';
+    ws.classList.remove('has-passage'); pPanel.style.display = 'none';
   }
 
   const userAns = db.obj.answers[q.id];
   const answered = userAns !== undefined;
   const reveal = (!db.obj.examMode && answered) || (db.obj.examMode && db.obj.examSubmitted);
   const optsHtml = q.options.map((opt, i) => {
-    let cls = 'opt-btn scalable-opt';
-    let badge = '';
+    let cls = 'opt-btn scalable-opt', badge = '';
     if (reveal) {
       if (i === q.answer) { cls += ' correct'; badge = '✓ 正确答案'; }
       else if (i === userAns) { cls += ' wrong'; badge = '✗ 你的选择'; }
-    } else if (userAns === i) {
-      cls += ' selected'; badge = '已选';
-    }
+    } else if (userAns === i) { cls += ' selected'; badge = '已选'; }
     const disabled = (!db.obj.examMode && answered) || (db.obj.examMode && db.obj.examSubmitted);
     return `<button class="${cls}" ${disabled ? 'disabled' : ''} onclick="handleObjSelect('${q.id}', ${i})">
       <span>${opt}</span><span style="font-size:12px;">${badge}</span>
@@ -1699,10 +1951,11 @@ function renderObjStudio() {
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <span style="font-size:12px;color:var(--primary);background:var(--primary-soft);padding:3px 10px;border-radius:6px;font-weight:600;">${q.unitTitle || '笔译综合'} · ${db.obj.currentIndex + 1}/${list.length}</span>
         <div class="btn-row">
-          <button class="btn soft-purple" style="padding:4px 10px;font-size:12px;" onclick="openExtractFromQuestion('${q.id}')">⚡ 提取本题词条/搭配</button>
-          <button class="btn soft-gemini" style="padding:4px 10px;font-size:12px;" onclick="copyGeminiVocabPromptForQ('${q.id}')">✨ Gemini延伸搭配</button>
-          ${answered && !db.obj.examMode ? `<button class="btn" style="padding:4px 10px;font-size:12px;" onclick="redoObj('${q.id}')">重做</button>` : ''}
-          <button class="btn ${db.obj.bookmarks.includes(q.id) ? 'active' : ''}" style="padding:4px 10px;font-size:12px;" onclick="toggleObjBookmark('${q.id}')">${db.obj.bookmarks.includes(q.id) ? '★ 已收藏' : '☆ 收藏'}</button>
+          <button class="btn soft-gemini" style="padding:4px 10px;font-size:12px;" onclick="aiExplainQuestion('${q.id}')">✨ AI 精讲本题</button>
+          <button class="btn" style="padding:4px 9px;font-size:12px;" onclick="webGeminiExplainQuestion('${q.id}')" title="免API配置，复制本题跳转网页版Gemini">🌐 网页Gemini</button>
+          <button class="btn soft-purple" style="padding:4px 9px;font-size:12px;" onclick="collectQuestionOptions(db.obj.questions.find(i=>i.id==='${q.id}'), true, true)">📌 收录本题选项</button>
+          ${answered && !db.obj.examMode ? `<button class="btn" style="padding:4px 9px;font-size:12px;" onclick="redoObj('${q.id}')">重做</button>` : ''}
+          <button class="btn ${db.obj.bookmarks.includes(q.id) ? 'active' : ''}" style="padding:4px 9px;font-size:12px;" onclick="toggleObjBookmark('${q.id}')">${db.obj.bookmarks.includes(q.id) ? '★' : '☆'}</button>
         </div>
       </div>
       <div style="font-size:12.5px;color:var(--text-sub);margin-top:8px;">${q.instruction || ''}</div>
@@ -1738,14 +1991,11 @@ function getFilteredVocab() {
   if (db.vocab.unmasteredOnly) list = list.filter(w => !w.mastered);
   if (db.vocab.search && db.vocab.search.trim()) {
     const kw = db.vocab.search.trim().toLowerCase();
-    list = list.filter(w => {
-      const blob = [
-        w.kr, w.zh, w.hanja, w.sourceQ, w.exampleKr, w.exampleZh,
-        ...(w.collocations || []).map(c => c.kr + ' ' + c.zh),
-        ...(w.extensions || []).map(e => e.kr + ' ' + e.zh + ' ' + (e.note || ''))
-      ].join(' ').toLowerCase();
-      return blob.includes(kw);
-    });
+    list = list.filter(w => [
+      w.kr, w.zh, w.hanja, w.sourceQ, w.exampleKr, w.exampleZh,
+      ...(w.collocations || []).map(c => c.kr + ' ' + c.zh),
+      ...(w.extensions || []).map(e => e.kr + ' ' + e.zh + ' ' + (e.note || ''))
+    ].join(' ').toLowerCase().includes(kw));
   }
   return list;
 }
@@ -1754,37 +2004,23 @@ function setVocabMode(m) {
   db.vocab.mode = m;
   if (m === 'dictation') buildDictationQueue();
   if (m === 'flashcard') { flashIdx = 0; flashFlipped = false; }
-  saveDB();
-  renderVocabStudio();
-}
-function setVocabTag(t) {
-  db.vocab.tagFilter = t;
-  if (db.vocab.mode === 'dictation') buildDictationQueue();
-  flashIdx = 0; flashFlipped = false;
   saveDB(); renderVocabStudio();
 }
-function setVocabSearch(val) {
-  db.vocab.search = val;
-  if (db.vocab.mode === 'dictation') buildDictationQueue();
-  renderVocabStudio();
-}
-function toggleVocabUnmastered() {
-  db.vocab.unmasteredOnly = !db.vocab.unmasteredOnly;
-  if (db.vocab.mode === 'dictation') buildDictationQueue();
-  saveDB(); renderVocabStudio();
-}
+function setVocabTag(t) { db.vocab.tagFilter = t; if (db.vocab.mode === 'dictation') buildDictationQueue(); flashIdx = 0; flashFlipped = false; saveDB(); renderVocabStudio(); }
+function setVocabSearch(val) { db.vocab.search = val; if (db.vocab.mode === 'dictation') buildDictationQueue(); renderVocabStudio(); }
+function toggleVocabUnmastered() { db.vocab.unmasteredOnly = !db.vocab.unmasteredOnly; if (db.vocab.mode === 'dictation') buildDictationQueue(); saveDB(); renderVocabStudio(); }
 function setVocabMaskMode(mode) { db.vocab.maskMode = mode; saveDB(); renderVocabStudio(); }
 function setDictScope(s) { db.vocab.dictScope = s; buildDictationQueue(); saveDB(); renderVocabStudio(); }
 function setDictDir(d) { db.vocab.dictDir = d; buildDictationQueue(); saveDB(); renderVocabStudio(); }
-
-function toggleWordMastered(id) {
-  const w = db.vocab.words.find(i => i.id === id);
-  if (w) { w.mastered = !w.mastered; saveDB(); renderVocabStudio(); }
-}
+function toggleWordMastered(id) { const w = db.vocab.words.find(i => i.id === id); if (w) { w.mastered = !w.mastered; saveDB(); renderVocabStudio(); } }
 function deleteWordCard(id) {
-  if (!confirm('确定从默写本删除这条词卡吗？')) return;
+  const target = db.vocab.words.find(i => i.id === id);
+  if (!target) return;
+  if (!db.vocab.ignoredWords) db.vocab.ignoredWords = [];
+  if (!db.vocab.ignoredWords.includes(target.kr)) db.vocab.ignoredWords.push(target.kr);
   db.vocab.words = db.vocab.words.filter(i => i.id !== id);
   saveDB(); renderVocabStudio();
+  showToast(`已移除「${target.kr}」（自动收录不会再重复添加此词）`);
 }
 
 function openEditWordModal(id, prefillKr = '', prefillSource = '') {
@@ -1792,15 +2028,11 @@ function openEditWordModal(id, prefillKr = '', prefillSource = '') {
   document.getElementById('ew-modal-title').textContent = item ? '✏️ 编辑词条与搭配' : '📌 新建词条与搭配';
   document.getElementById('ew-id').value = item ? item.id : '';
   document.getElementById('ew-kr').value = item ? item.kr : prefillKr;
-  document.getElementById('ew-zh').value = item ? (item.zh === '待补充' ? '' : item.zh) : '';
+  document.getElementById('ew-zh').value = item ? (isPlaceholderZh(item.zh) ? '' : item.zh) : '';
   document.getElementById('ew-hanja').value = item ? (item.hanja || '') : '';
-  document.getElementById('ew-tag').value = item ? item.tag : 'stem';
-  document.getElementById('ew-collocs').value = item
-    ? (item.collocations || []).map(c => `${c.kr} = ${c.zh}`).join('\n')
-    : '';
-  document.getElementById('ew-exts').value = item
-    ? (item.extensions || []).map(e => `${e.kr} = ${e.zh}${e.note ? ' | ' + e.note : ''}`).join('\n')
-    : '';
+  document.getElementById('ew-tag').value = item ? item.tag : 'naver';
+  document.getElementById('ew-collocs').value = item ? (item.collocations || []).map(c => `${c.kr} = ${c.zh}`).join('\n') : '';
+  document.getElementById('ew-exts').value = item ? (item.extensions || []).map(e => `${e.kr} = ${e.zh}${e.note ? ' | ' + e.note : ''}`).join('\n') : '';
   document.getElementById('ew-ex-kr').value = item ? (item.exampleKr || '') : '';
   document.getElementById('ew-ex-zh').value = item ? (item.exampleZh || '') : '';
   document.getElementById('ew-source').value = item ? (item.sourceQ || '') : prefillSource;
@@ -1816,13 +2048,12 @@ function saveWordCard() {
   const exKr = document.getElementById('ew-ex-kr').value.trim();
   const exZh = document.getElementById('ew-ex-zh').value.trim();
   const sourceQ = document.getElementById('ew-source').value.trim();
-  if (!kr) return alert('请填写核心韩语词或表达');
+  if (!kr) return alert('请填写核心韩语词');
 
   const collocations = document.getElementById('ew-collocs').value.split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => {
     const [k, z] = l.split(/=|＝/);
     return { kr: (k || '').trim(), zh: (z || '').trim() };
   }).filter(c => c.kr);
-
   const extensions = document.getElementById('ew-exts').value.split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => {
     const [main, note] = l.split('|');
     const [k, z] = (main || '').split(/=|＝/);
@@ -1831,27 +2062,21 @@ function saveWordCard() {
 
   if (id) {
     const idx = db.vocab.words.findIndex(w => w.id === id);
-    if (idx !== -1) {
-      db.vocab.words[idx] = { ...db.vocab.words[idx], kr, zh, hanja, tag, collocations, extensions, exampleKr: exKr, exampleZh: exZh, sourceQ };
-    }
+    if (idx !== -1) db.vocab.words[idx] = { ...db.vocab.words[idx], kr, zh, hanja, tag, collocations, extensions, exampleKr: exKr, exampleZh: exZh, sourceQ };
   } else {
-    db.vocab.words.unshift(normalizeVocabItem({
-      kr, zh, hanja, tag, collocations, extensions, exampleKr: exKr, exampleZh: exZh, sourceQ
-    }));
+    db.vocab.ignoredWords = (db.vocab.ignoredWords || []).filter(k => k !== kr);
+    db.vocab.words.unshift(normalizeVocabItem({ kr, zh, hanja, tag, collocations, extensions, exampleKr: exKr, exampleZh: exZh, sourceQ }));
   }
-  saveDB();
-  closeModal('edit-word-modal');
-  renderVocabStudio();
-  showToast(`✓ 已保存「${kr}」到单词与搭配默写本`);
+  saveDB(); closeModal('edit-word-modal'); renderVocabStudio();
+  showToast(`✓ 已保存「${kr}」到默写本`);
 }
 
 function importBatchVocab() {
   const raw = document.getElementById('batch-vocab-text').value.trim();
   if (!raw) return;
-  const tagMap = { '题干': 'stem', '题干生词': 'stem', '选项': 'option', '选项词汇': 'option', '延伸': 'extension', '延伸搭配': 'extension', '惯用语': 'idiom', '成语': 'idiom', '语法': 'grammar', '助词': 'grammar' };
+  const tagMap = { 'Naver': 'naver', 'naver': 'naver', '题干': 'stem', '选项': 'option', '延伸': 'extension', '惯用语': 'idiom', '成语': 'idiom', '语法': 'grammar' };
   const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
   let added = 0;
-
   lines.forEach(line => {
     const parts = line.includes('|') ? line.split('|').map(p => p.trim()) : line.split('\t').map(p => p.trim());
     const kr = parts[0] || '';
@@ -1859,87 +2084,38 @@ function importBatchVocab() {
     const zh = parts[1] || '待补充';
     const hanja = parts[2] || '';
     const tag = (tagMap[parts[3]] || TAG_META[parts[3]]) ? (tagMap[parts[3]] || parts[3]) : 'option';
-    const collocations = (parts[4] || '').split(/[;；]/).map(s => s.trim()).filter(Boolean).map(s => {
-      const [k, z] = s.split(/=|＝/);
-      return { kr: (k || '').trim(), zh: (z || '').trim() };
-    }).filter(c => c.kr);
-    const extensions = (parts[5] || '').split(/[;；]/).map(s => s.trim()).filter(Boolean).map(s => {
-      const [k, z] = s.split(/=|＝/);
-      return { kr: (k || '').trim(), zh: (z || '').trim(), note: '' };
-    }).filter(e => e.kr);
+    const collocations = (parts[4] || '').split(/[;；]/).map(s => s.trim()).filter(Boolean).map(s => { const [k, z] = s.split(/=|＝/); return { kr: (k || '').trim(), zh: (z || '').trim() }; }).filter(c => c.kr);
+    const extensions = (parts[5] || '').split(/[;；]/).map(s => s.trim()).filter(Boolean).map(s => { const [k, z] = s.split(/=|＝/); return { kr: (k || '').trim(), zh: (z || '').trim(), note: '' }; }).filter(e => e.kr);
     const exampleKr = parts[6] || '';
-
-    db.vocab.words.unshift(normalizeVocabItem({
-      kr, zh, hanja, tag, collocations, extensions, exampleKr, sourceQ: '批量导入'
-    }));
-    added++;
+    if (upsertWordToNotebook({ kr, zh, hanja, tag, collocations, extensions, exampleKr, sourceQ: '批量导入' }, false)) added++;
   });
-
-  saveDB();
-  closeModal('batch-vocab-modal');
-  document.getElementById('batch-vocab-text').value = '';
+  saveDB(); closeModal('batch-vocab-modal'); document.getElementById('batch-vocab-text').value = '';
   if (db.vocab.mode === 'dictation') buildDictationQueue();
   renderVocabStudio();
-  showToast(`✓ 成功导入 ${added} 条词条与搭配！`);
+  showToast(`✓ 批量导入/更新 ${added} 条词条`);
 }
 
-/* ---- Dictation Engine (Core words + Collocations + Extensions!) ---- */
 function buildDictationQueue() {
   const pool = getFilteredVocab();
   const scope = db.vocab.dictScope || 'mixed';
   const items = [];
-
   pool.forEach(w => {
     if (scope === 'core' || scope === 'mixed') {
-      items.push({
-        parentId: w.id,
-        kindLabel: '核心词默写',
-        kr: w.kr,
-        zh: w.zh,
-        hint: w.hanja ? `词源/汉字：${w.hanja}` : (w.sourceQ || ''),
-        extra: w.exampleKr ? `例句：${w.exampleKr}` : ''
-      });
+      items.push({ parentId: w.id, kindLabel: '核心词默写', kr: w.kr, zh: w.zh, hint: w.hanja ? `词源：${w.hanja}` : (w.sourceQ || ''), extra: w.exampleKr ? `例句：${w.exampleKr}` : '' });
     }
     if (scope === 'colloc' || scope === 'mixed') {
       (w.collocations || []).forEach(c => {
-        if (c.kr && c.zh) {
-          items.push({
-            parentId: w.id,
-            kindLabel: `搭配默写（核心词：${w.kr}）`,
-            kr: c.kr,
-            zh: c.zh,
-            hint: `所属核心词：${w.zh}`,
-            extra: w.exampleKr || ''
-          });
-        }
+        if (c.kr && c.zh) items.push({ parentId: w.id, kindLabel: `搭配默写（${w.kr}）`, kr: c.kr, zh: c.zh, hint: `核心词：${w.zh}`, extra: w.exampleKr || '' });
       });
     }
     if (scope === 'ext' || scope === 'mixed') {
       (w.extensions || []).forEach(e => {
-        if (e.kr && e.zh) {
-          items.push({
-            parentId: w.id,
-            kindLabel: `延伸/易混词（由 ${w.kr} 延伸）`,
-            kr: e.kr,
-            zh: e.zh,
-            hint: e.note || `对比词：${w.kr} (${w.zh})`,
-            extra: ''
-          });
-        }
+        if (e.kr && e.zh) items.push({ parentId: w.id, kindLabel: `延伸/易混词（由 ${w.kr} 延伸）`, kr: e.kr, zh: e.zh, hint: e.note || `对比：${w.kr}`, extra: '' });
       });
     }
   });
-
-  // Shuffle (Fisher-Yates)
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  dictQueue = items;
-  dictPos = 0;
-  dictChecked = false;
-  dictLastOk = false;
-  dictShowHint = false;
+  for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+  dictQueue = items; dictPos = 0; dictChecked = false; dictLastOk = false; dictShowHint = false;
 }
 
 function checkVocabDictation() {
@@ -1949,17 +2125,13 @@ function checkVocabDictation() {
   const userNorm = inputVal.replace(/\s+/g, '').toLowerCase();
   const expectedRaw = db.vocab.dictDir === 'zh2kr' ? cur.kr : cur.zh;
   const expectedNorm = expectedRaw.replace(/\s+/g, '').toLowerCase();
-
   let ok = false;
-  if (db.vocab.dictDir === 'zh2kr') {
-    ok = userNorm.length > 0 && userNorm === expectedNorm;
-  } else {
+  if (db.vocab.dictDir === 'zh2kr') ok = userNorm.length > 0 && userNorm === expectedNorm;
+  else {
     const variants = expectedRaw.replace(/[（\(][^）\)]+[）\)]/g, '').split(/[；;，,、/]/).map(s => s.trim().replace(/\s+/g, '').toLowerCase()).filter(Boolean);
     ok = userNorm.length > 0 && (userNorm === expectedNorm || variants.some(v => v === userNorm));
   }
-
-  dictChecked = true;
-  dictLastOk = ok;
+  dictChecked = true; dictLastOk = ok;
   if (!ok) {
     const parent = db.vocab.words.find(w => w.id === cur.parentId);
     if (parent) { parent.wrongCount = (parent.wrongCount || 0) + 1; saveDB(); }
@@ -1967,26 +2139,13 @@ function checkVocabDictation() {
   }
   renderVocabStudio();
 }
-
 function nextVocabDictation() {
   if (dictPos < dictQueue.length - 1) {
-    dictPos++;
-    dictChecked = false;
-    dictShowHint = false;
-    renderVocabStudio();
+    dictPos++; dictChecked = false; dictShowHint = false; renderVocabStudio();
     setTimeout(() => document.getElementById('v-dict-input')?.focus(), 30);
   } else {
-    showToast('🎉 本轮所有核心词与搭配默写完成！已为你重新洗牌');
-    buildDictationQueue();
-    renderVocabStudio();
-  }
-}
-
-function handleVocabDictKey(e) {
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    if (!dictChecked) checkVocabDictation();
-    else nextVocabDictation();
+    showToast('🎉 本轮全部默写完成！已为你重新洗牌');
+    buildDictationQueue(); renderVocabStudio();
   }
 }
 
@@ -1995,22 +2154,25 @@ function renderVocabStudio() {
     const map = { cards: 'cards', dict: 'dictation', flash: 'flashcard' };
     document.getElementById('vmode-' + k).classList.toggle('purple-active', db.vocab.mode === map[k]);
   });
+  const autoBtn = document.getElementById('auto-opt-btn');
+  autoBtn.classList.toggle('soft-teal', !!db.vocab.autoCollectOptions);
+  autoBtn.textContent = db.vocab.autoCollectOptions ? '自动收录选项词：开' : '自动收录选项词：关';
 
   const fBtn = document.getElementById('vfilter-unmastered-btn');
   fBtn.classList.toggle('active', db.vocab.unmasteredOnly);
   fBtn.textContent = db.vocab.unmasteredOnly ? '仅看未牢记：开' : '仅看未牢记：关';
 
-  // Tag filter pills
-  const tagCounts = { all: db.vocab.words.length, wrong: db.vocab.words.filter(w => (w.wrongCount||0) > 0).length };
-  Object.keys(TAG_META).forEach(k => tagCounts[k] = db.vocab.words.filter(w => w.tag === k).length);
+  const counts = { all: db.vocab.words.length, wrong: db.vocab.words.filter(w => (w.wrongCount || 0) > 0).length };
+  Object.keys(TAG_META).forEach(k => counts[k] = db.vocab.words.filter(w => w.tag === k).length);
   const tagPills = [
-    { id: 'all', label: `全部 (${tagCounts.all})` },
-    { id: 'stem', label: `题干生词 (${tagCounts.stem})` },
-    { id: 'option', label: `选项词汇 (${tagCounts.option})` },
-    { id: 'extension', label: `延伸搭配 (${tagCounts.extension})` },
-    { id: 'idiom', label: `惯用语/成语 (${tagCounts.idiom})` },
-    { id: 'grammar', label: `助词/语法 (${tagCounts.grammar})` },
-    { id: 'wrong', label: `默写错词 (${tagCounts.wrong})`, wrong: true }
+    { id: 'all', label: `全部 (${counts.all})` },
+    { id: 'naver', label: `📖 Naver查词 (${counts.naver})` },
+    { id: 'option', label: `选项正解 (${counts.option})` },
+    { id: 'extension', label: `选项/延伸 (${counts.extension})` },
+    { id: 'stem', label: `题干生词 (${counts.stem})` },
+    { id: 'idiom', label: `惯用语/成语 (${counts.idiom})` },
+    { id: 'grammar', label: `助词/语法 (${counts.grammar})` },
+    { id: 'wrong', label: `默写错词 (${counts.wrong})`, wrong: true }
   ];
   document.getElementById('vocab-tag-bar').innerHTML = tagPills.map(p => `
     <button class="pill ${p.wrong ? 'wrong-pill' : ''} ${db.vocab.tagFilter === p.id ? (p.wrong ? 'active' : 'purple-active') : ''}"
@@ -2019,74 +2181,40 @@ function renderVocabStudio() {
 
   const pool = getFilteredVocab();
   const ws = document.getElementById('vocab-workspace');
-
   if (!pool.length) {
-    ws.innerHTML = `<div class="card" style="text-align:center;padding:44px;color:var(--text-sub);">当前筛选下暂无词条。<br><br><button class="btn purple" onclick="openEditWordModal(null)">+ 添加一条词条与搭配</button></div>`;
+    ws.innerHTML = `<div class="card" style="text-align:center;padding:42px;color:var(--text-sub);">当前筛选下暂无词条。</div>`;
     return;
   }
 
   if (db.vocab.mode === 'cards') {
+    const mKr = db.vocab.maskMode === 'kr', mZh = db.vocab.maskMode === 'zh', mCol = db.vocab.maskMode === 'colloc';
     const maskBar = `
       <div class="card" style="padding:12px 16px;">
         <div class="studio-header">
           <div class="btn-row">
-            <span style="font-size:12.5px;color:var(--text-sub);">遮盖背诵模式：</span>
+            <span style="font-size:12.5px;color:var(--text-sub);">遮盖背诵：</span>
             <button class="btn ${db.vocab.maskMode === 'none' ? 'soft-purple' : ''}" style="padding:4px 10px;font-size:12px;" onclick="setVocabMaskMode('none')">完整精背</button>
-            <button class="btn ${db.vocab.maskMode === 'kr' ? 'soft-purple' : ''}" style="padding:4px 10px;font-size:12px;" onclick="setVocabMaskMode('kr')">遮盖韩语（看中想韩）</button>
-            <button class="btn ${db.vocab.maskMode === 'zh' ? 'soft-purple' : ''}" style="padding:4px 10px;font-size:12px;" onclick="setVocabMaskMode('zh')">遮盖中文（看韩想中）</button>
-            <button class="btn ${db.vocab.maskMode === 'colloc' ? 'soft-purple' : ''}" style="padding:4px 10px;font-size:12px;" onclick="setVocabMaskMode('colloc')">只遮盖搭配与延伸</button>
-            <button class="btn" style="padding:4px 10px;font-size:12px;" onclick="document.querySelectorAll('.mask-chip').forEach(el=>el.classList.toggle('revealed'))">一键揭晓/遮盖</button>
+            <button class="btn ${db.vocab.maskMode === 'kr' ? 'soft-purple' : ''}" style="padding:4px 10px;font-size:12px;" onclick="setVocabMaskMode('kr')">遮盖韩语</button>
+            <button class="btn ${db.vocab.maskMode === 'zh' ? 'soft-purple' : ''}" style="padding:4px 10px;font-size:12px;" onclick="setVocabMaskMode('zh')">遮盖中文</button>
+            <button class="btn ${db.vocab.maskMode === 'colloc' ? 'soft-purple' : ''}" style="padding:4px 10px;font-size:12px;" onclick="setVocabMaskMode('colloc')">只遮搭配与延伸</button>
+            <button class="btn" style="padding:4px 10px;font-size:12px;" onclick="document.querySelectorAll('.mask-chip').forEach(el=>el.classList.toggle('revealed'))">一键揭晓</button>
           </div>
-          <span style="font-size:12.5px;color:var(--text-sub);">共 ${pool.length} 张词卡（点灰块单独揭示）</span>
+          <span style="font-size:12.5px;color:var(--text-sub);">显示 ${Math.min(pool.length, 120)} / 共 ${pool.length} 词（可用搜索或标签筛选）</span>
         </div>
       </div>
     `;
-
-    const mKr = db.vocab.maskMode === 'kr';
-    const mZh = db.vocab.maskMode === 'zh';
-    const mCol = db.vocab.maskMode === 'colloc';
-
-    const cardsHtml = pool.map(w => {
+    const cardsHtml = pool.slice(0, 120).map(w => {
       const meta = TAG_META[w.tag] || TAG_META.option;
       const krDisp = mKr ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(w.kr)}</span>` : escapeHtml(w.kr);
       const zhDisp = mZh ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(w.zh)}</span>` : escapeHtml(w.zh);
-
       const collocsHtml = (w.collocations && w.collocations.length) ? `
-        <div class="wc-section">
-          <div class="wc-sec-title">🔗 高频搭配 / 固定句式</div>
-          <div class="colloc-list">
-            ${w.collocations.map(c => `
-              <div class="colloc-row">
-                <strong>${(mKr || mCol) ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(c.kr)}</span>` : escapeHtml(c.kr)}</strong>
-                <span style="color:var(--text-sub);">${mZh ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(c.zh)}</span>` : escapeHtml(c.zh)}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      ` : '';
-
+        <div class="wc-section"><div class="wc-sec-title">🔗 高频搭配</div><div class="colloc-list">
+          ${w.collocations.map(c => `<div class="colloc-row"><strong>${(mKr || mCol) ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(c.kr)}</span>` : escapeHtml(c.kr)}</strong><span style="color:var(--text-sub);">${mZh ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(c.zh)}</span>` : escapeHtml(c.zh)}</span></div>`).join('')}
+        </div></div>` : '';
       const extsHtml = (w.extensions && w.extensions.length) ? `
-        <div class="wc-section">
-          <div class="wc-sec-title">🌿 选项延伸词 / 易混辨析</div>
-          <div class="colloc-list">
-            ${w.extensions.map(e => `
-              <div class="colloc-row">
-                <strong>${(mKr || mCol) ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(e.kr)}</span>` : escapeHtml(e.kr)}</strong>
-                <span style="color:var(--text-sub);">${mZh ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(e.zh)}</span>` : escapeHtml(e.zh)}</span>
-                ${e.note ? `<div class="ext-note">${escapeHtml(e.note)}</div>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      ` : '';
-
-      const exHtml = (w.exampleKr || w.exampleZh) ? `
-        <div style="font-size:13px;color:var(--text-sub);border-left:3px solid var(--border);padding-left:10px;">
-          ${w.exampleKr ? `<div style="color:var(--text);">${escapeHtml(w.exampleKr)}</div>` : ''}
-          ${w.exampleZh ? `<div>${escapeHtml(w.exampleZh)}</div>` : ''}
-        </div>
-      ` : '';
-
+        <div class="wc-section"><div class="wc-sec-title">🌿 选项延伸 / 易混辨析</div><div class="colloc-list">
+          ${w.extensions.map(e => `<div class="colloc-row"><strong>${(mKr || mCol) ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(e.kr)}</span>` : escapeHtml(e.kr)}</strong><span style="color:var(--text-sub);">${mZh ? `<span class="mask-chip" onclick="this.classList.toggle('revealed')">${escapeHtml(e.zh)}</span>` : escapeHtml(e.zh)}</span>${e.note ? `<div class="ext-note">${escapeHtml(e.note)}</div>` : ''}</div>`).join('')}
+        </div></div>` : '';
       return `
         <article class="word-card ${w.mastered ? 'is-mastered' : ''}">
           <div class="wc-top">
@@ -2096,88 +2224,72 @@ function renderVocabStudio() {
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
               <span class="tag-badge ${meta.cls}">${meta.label}</span>
-              ${(w.wrongCount||0) > 0 ? `<span style="font-size:11px;color:var(--danger);font-weight:600;">默错 ${w.wrongCount} 次</span>` : ''}
+              ${(w.wrongCount || 0) > 0 ? `<span style="font-size:11px;color:var(--danger);font-weight:600;">默错 ${w.wrongCount} 次</span>` : ''}
             </div>
           </div>
-          ${collocsHtml}
-          ${extsHtml}
-          ${exHtml}
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--border);">
+          ${collocsHtml}${extsHtml}
+          ${w.exampleKr ? `<div style="font-size:12.8px;color:var(--text-sub);border-left:3px solid var(--border);padding-left:9px;"><div style="color:var(--text);">${escapeHtml(w.exampleKr)}</div><div>${escapeHtml(w.exampleZh || '')}</div></div>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--border);gap:6px;flex-wrap:wrap;">
             <span style="font-size:11.5px;color:var(--text-sub);">${escapeHtml(w.sourceQ || '我的默写本')}</span>
-            <div class="btn-row" style="gap:5px;">
-              <button class="btn" style="padding:3px 8px;font-size:11.5px;" onclick="openEditWordModal('${w.id}')">编辑/加搭配</button>
-              <button class="btn ${w.mastered ? 'soft-teal' : ''}" style="padding:3px 8px;font-size:11.5px;" onclick="toggleWordMastered('${w.id}')">${w.mastered ? '✓ 已牢记' : '标牢记'}</button>
-              <button class="btn" style="padding:3px 7px;font-size:11.5px;color:var(--danger);" onclick="deleteWordCard('${w.id}')">删</button>
+            <div class="btn-row" style="gap:4px;">
+              <button class="btn soft-gemini" style="padding:3px 7px;font-size:11px;" onclick="aiEnrichSingleWord('${w.id}')" title="调用AI自动补全释义、搭配与延伸词">✨ AI补全</button>
+              <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="openEditWordModal('${w.id}')">编辑</button>
+              <button class="btn ${w.mastered ? 'soft-teal' : ''}" style="padding:3px 7px;font-size:11px;" onclick="toggleWordMastered('${w.id}')">${w.mastered ? '✓ 已记' : '牢记'}</button>
+              <button class="btn" style="padding:3px 6px;font-size:11px;color:var(--danger);" onclick="deleteWordCard('${w.id}')">删</button>
             </div>
           </div>
         </article>
       `;
     }).join('');
-
     ws.innerHTML = maskBar + `<div class="nb-grid">${cardsHtml}</div>`;
   } else if (db.vocab.mode === 'dictation') {
     if (!dictQueue.length) buildDictationQueue();
     const cur = dictQueue[dictPos];
-    if (!cur) {
-      ws.innerHTML = `<div class="card" style="text-align:center;padding:40px;color:var(--text-sub);">当前范围下没有可默写的搭配或延伸项，可切换「默写范围」为全项混合或先给词条添加搭配。</div>`;
-      return;
-    }
+    if (!cur) { ws.innerHTML = `<div class="card" style="text-align:center;padding:40px;color:var(--text-sub);">当前默写范围暂无条目，可切换为「全项混合」。</div>`; return; }
     const promptTxt = db.vocab.dictDir === 'zh2kr' ? cur.zh : cur.kr;
     const expectedTxt = db.vocab.dictDir === 'zh2kr' ? cur.kr : cur.zh;
-    const hintReveal = dictShowHint
-      ? `<div style="margin-top:8px;font-size:13.5px;color:var(--purple);font-weight:600;">首字提示：${escapeHtml(expectedTxt.slice(0, 2))}…（共 ${expectedTxt.replace(/\s+/g,'').length} 字）</div>`
-      : '';
-
+    const hintReveal = dictShowHint ? `<div style="margin-top:8px;font-size:13.5px;color:var(--purple);font-weight:600;">首字提示：${escapeHtml(expectedTxt.slice(0, 2))}…（共 ${expectedTxt.replace(/\s+/g, '').length} 字）</div>` : '';
     let fbHtml = '';
     if (dictChecked) {
       const parentW = db.vocab.words.find(w => w.id === cur.parentId);
-      fbHtml = `
-        <div class="dict-fb ${dictLastOk ? 'ok' : 'bad'}">
-          <div><strong>${dictLastOk ? '✓ 拼写完全正确！' : '✗ 拼写有出入（已自动加入本轮末尾重练）'}</strong></div>
-          <div style="margin-top:4px;">标准答案：<strong>${escapeHtml(expectedTxt)}</strong></div>
-          ${cur.extra ? `<div style="font-size:13px;color:var(--text-sub);margin-top:4px;">${escapeHtml(cur.extra)}</div>` : ''}
-          ${parentW && parentW.collocations.length ? `<div style="font-size:13px;margin-top:4px;">🔗 关联搭配：${parentW.collocations.map(c => c.kr + '(' + c.zh + ')').join(' · ')}</div>` : ''}
-        </div>
-      `;
+      fbHtml = `<div class="dict-fb ${dictLastOk ? 'ok' : 'bad'}">
+        <div><strong>${dictLastOk ? '✓ 拼写完全正确！' : '✗ 拼写有出入（已追加到本轮末尾重练）'}</strong></div>
+        <div style="margin-top:4px;">标准答案：<strong>${escapeHtml(expectedTxt)}</strong></div>
+        ${cur.extra ? `<div style="font-size:13px;color:var(--text-sub);margin-top:4px;">${escapeHtml(cur.extra)}</div>` : ''}
+        ${parentW && parentW.collocations.length ? `<div style="font-size:13px;margin-top:4px;">🔗 搭配：${parentW.collocations.map(c => c.kr + '(' + c.zh + ')').join(' · ')}</div>` : ''}
+      </div>`;
     }
-
     ws.innerHTML = `
       <div class="card dict-box">
-        <div class="btn-row" style="justify-content:center;margin-bottom:12px;">
+        <div class="btn-row" style="justify-content:center;margin-bottom:10px;">
           <button class="btn ${db.vocab.dictScope==='mixed'?'soft-purple':''}" style="font-size:12px;" onclick="setDictScope('mixed')">全项混合（词+搭配+延伸）</button>
           <button class="btn ${db.vocab.dictScope==='core'?'soft-purple':''}" style="font-size:12px;" onclick="setDictScope('core')">只默核心词</button>
           <button class="btn ${db.vocab.dictScope==='colloc'?'soft-purple':''}" style="font-size:12px;" onclick="setDictScope('colloc')">只默高频搭配</button>
           <button class="btn ${db.vocab.dictScope==='ext'?'soft-purple':''}" style="font-size:12px;" onclick="setDictScope('ext')">只默延伸易混词</button>
         </div>
-        <div class="btn-row" style="justify-content:center;margin-bottom:16px;">
+        <div class="btn-row" style="justify-content:center;margin-bottom:14px;">
           <button class="btn ${db.vocab.dictDir==='zh2kr'?'active':''}" style="font-size:12px;" onclick="setDictDir('zh2kr')">看中文 → 手打韩语</button>
           <button class="btn ${db.vocab.dictDir==='kr2zh'?'active':''}" style="font-size:12px;" onclick="setDictDir('kr2zh')">看韩语 → 手打中文</button>
           <button class="btn" style="font-size:12px;" onclick="buildDictationQueue();renderVocabStudio();">🔀 重新乱序</button>
         </div>
-
         <div class="dict-type-pill">${escapeHtml(cur.kindLabel)} · 第 ${dictPos + 1} / ${dictQueue.length} 题</div>
         <div class="dict-prompt">${escapeHtml(promptTxt)}</div>
-        <div class="dict-sub">${escapeHtml(cur.hint || '拼写时空格可省略，按 Enter 提交核对')}</div>
-
+        <div class="dict-sub">${escapeHtml(cur.hint || '按 Enter 提交核对')}</div>
         <input class="dict-input" id="v-dict-input" autocomplete="off"
           placeholder="${db.vocab.dictDir==='zh2kr' ? '请输入对应韩语表达（Enter 核对）' : '请输入对应中文释义（Enter 核对）'}"
-          onkeydown="handleVocabDictKey(event)" ${dictChecked ? 'disabled' : ''} />
-        ${hintReveal}
-        ${fbHtml}
-
-        <div class="btn-row" style="justify-content:center;margin-top:18px;">
+          onkeydown="if(event.key==='Enter'){event.preventDefault();if(!dictChecked)checkVocabDictation();else nextVocabDictation();}" ${dictChecked ? 'disabled' : ''} />
+        ${hintReveal}${fbHtml}
+        <div class="btn-row" style="justify-content:center;margin-top:16px;">
           ${!dictChecked
             ? `<button class="btn" onclick="dictShowHint=true;renderVocabStudio();">💡 提示首字</button>
                <button class="btn purple" onclick="checkVocabDictation()">核对答案 (Enter)</button>`
-            : `<button class="btn soft-teal" onclick="toggleWordMastered('${cur.parentId}')">标记母词牢记</button>
-               <button class="btn purple" onclick="nextVocabDictation()">下一题 (Enter) →</button>`
-          }
+            : `<button class="btn soft-teal" onclick="toggleWordMastered('${cur.parentId}')">标为牢记</button>
+               <button class="btn purple" onclick="nextVocabDictation()">下一题 (Enter) →</button>`}
         </div>
       </div>
     `;
     if (!dictChecked) setTimeout(() => document.getElementById('v-dict-input')?.focus(), 20);
   } else {
-    // Flashcard mode
     if (flashIdx >= pool.length) flashIdx = 0;
     const w = pool[flashIdx];
     const meta = TAG_META[w.tag] || TAG_META.option;
@@ -2185,27 +2297,19 @@ function renderVocabStudio() {
       <div class="card flashcard" onclick="flashFlipped=!flashFlipped;renderVocabStudio();">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <span class="tag-badge ${meta.cls}">${meta.label} · ${flashIdx + 1} / ${pool.length}</span>
-          <span style="font-size:12px;color:var(--text-sub);">${flashFlipped ? '背面（再次点击翻回）' : '正面（点击卡片翻看答案与搭配）'}</span>
+          <span style="font-size:12px;color:var(--text-sub);">${flashFlipped ? '背面（点此翻回）' : '正面（点击翻看释义与搭配）'}</span>
         </div>
-        ${!flashFlipped ? `
-          <div style="text-align:center;padding:34px 0;">
-            <div style="font-size:calc(30px * var(--font-scale));font-weight:800;">${escapeHtml(w.kr)}</div>
-            ${w.hanja ? `<div style="color:var(--text-sub);margin-top:6px;">词源提示：${escapeHtml(w.hanja)}</div>` : ''}
-            <div style="font-size:13px;color:var(--text-sub);margin-top:20px;">想想它的中文意思、常见搭配和易混延伸词，然后点击卡片翻面</div>
-          </div>
-        ` : `
+        ${!flashFlipped ? `<div style="text-align:center;padding:34px 0;"><div style="font-size:calc(30px * var(--font-scale));font-weight:800;">${escapeHtml(w.kr)}</div>${w.hanja ? `<div style="color:var(--text-sub);margin-top:6px;">词源：${escapeHtml(w.hanja)}</div>` : ''}</div>` : `
           <div>
             <div style="font-size:20px;font-weight:800;">${escapeHtml(w.kr)} <span style="color:var(--primary);font-size:16px;margin-left:8px;">${escapeHtml(w.zh)}</span></div>
             ${(w.collocations||[]).length ? `<div class="wc-section" style="margin-top:12px;"><div class="wc-sec-title">🔗 高频搭配</div>${w.collocations.map(c => `<div class="colloc-row"><strong>${escapeHtml(c.kr)}</strong><span>${escapeHtml(c.zh)}</span></div>`).join('')}</div>` : ''}
             ${(w.extensions||[]).length ? `<div class="wc-section" style="margin-top:10px;"><div class="wc-sec-title">🌿 延伸辨析</div>${w.extensions.map(e => `<div class="colloc-row"><strong>${escapeHtml(e.kr)}</strong><span>${escapeHtml(e.zh)}</span></div>`).join('')}</div>` : ''}
-            ${w.exampleKr ? `<div style="margin-top:10px;font-size:13.5px;color:var(--text-sub);">${escapeHtml(w.exampleKr)}<br>${escapeHtml(w.exampleZh||'')}</div>` : ''}
-          </div>
-        `}
+          </div>`}
       </div>
       <div class="btn-row" style="justify-content:center;margin-top:12px;">
         <button class="btn" onclick="flashIdx=(flashIdx-1+${pool.length})%${pool.length};flashFlipped=false;renderVocabStudio();">← 上一张</button>
-        <button class="btn" style="color:var(--danger);" onclick="const w=db.vocab.words.find(i=>i.id==='${w.id}');if(w){w.wrongCount=(w.wrongCount||0)+1;w.mastered=false;saveDB();}flashIdx=(flashIdx+1)%${pool.length};flashFlipped=false;renderVocabStudio();">忘了（记入错词）</button>
-        <button class="btn teal" onclick="const w=db.vocab.words.find(i=>i.id==='${w.id}');if(w){w.mastered=true;saveDB();}flashIdx=(flashIdx+1)%${pool.length};flashFlipped=false;renderVocabStudio();">✓ 秒会（标牢记）</button>
+        <button class="btn" style="color:var(--danger);" onclick="const x=db.vocab.words.find(i=>i.id==='${w.id}');if(x){x.wrongCount=(x.wrongCount||0)+1;x.mastered=false;saveDB();}flashIdx=(flashIdx+1)%${pool.length};flashFlipped=false;renderVocabStudio();">忘了</button>
+        <button class="btn teal" onclick="const x=db.vocab.words.find(i=>i.id==='${w.id}');if(x){x.mastered=true;saveDB();}flashIdx=(flashIdx+1)%${pool.length};flashFlipped=false;renderVocabStudio();">✓ 秒会</button>
         <button class="btn primary" onclick="flashIdx=(flashIdx+1)%${pool.length};flashFlipped=false;renderVocabStudio();">下一张 →</button>
       </div>
     `;
@@ -2213,19 +2317,13 @@ function renderVocabStudio() {
 }
 
 /* ================= 模块三：笔译实务训练台 ================= */
-function formatTime(s) {
-  return [Math.floor(s/3600), Math.floor((s%3600)/60), s%60].map(n => String(n).padStart(2,'0')).join(':');
-}
+function formatTime(s) { return [Math.floor(s/3600), Math.floor((s%3600)/60), s%60].map(n => String(n).padStart(2,'0')).join(':'); }
 function toggleTimer() {
   const btn = document.getElementById('timer-toggle-btn');
   if (timerRunning) { clearInterval(timerHandle); timerRunning = false; btn.textContent = '继续'; }
-  else {
-    timerRunning = true; btn.textContent = '暂停';
-    timerHandle = setInterval(() => { timerSec++; document.getElementById('timer-display').textContent = formatTime(timerSec); }, 1000);
-  }
+  else { timerRunning = true; btn.textContent = '暂停'; timerHandle = setInterval(() => { timerSec++; document.getElementById('timer-display').textContent = formatTime(timerSec); }, 1000); }
 }
 function resetTimer() { clearInterval(timerHandle); timerRunning = false; timerSec = 0; document.getElementById('timer-display').textContent = '00:00:00'; document.getElementById('timer-toggle-btn').textContent = '开始'; }
-
 function tokenizeForDiff(text, isKorean) {
   const clean = (text || '').trim();
   if (!clean) return [];
@@ -2242,13 +2340,13 @@ function computeDiffHtml(userText, refText, isKorean) {
   const out = [];
   while (i < n && j < m) {
     if (A[i] === B[j]) { if (A[i].trim()) matched++; out.push(escapeHtml(A[i])); i++; j++; }
-    else if (dp[i+1][j] >= dp[i][j+1]) { out.push(`<span class="diff-del">${escapeHtml(A[i++])}</span>`); }
-    else { out.push(`<span class="diff-add">${escapeHtml(B[j++])}</span>`); }
+    else if (dp[i+1][j] >= dp[i][j+1]) out.push(`<span class="diff-del">${escapeHtml(A[i++])}</span>`);
+    else out.push(`<span class="diff-add">${escapeHtml(B[j++])}</span>`);
   }
   while (i < n) out.push(`<span class="diff-del">${escapeHtml(A[i++])}</span>`);
   while (j < m) out.push(`<span class="diff-add">${escapeHtml(B[j++])}</span>`);
   const sim = totalRef ? Math.round((matched / totalRef) * 100) : 0;
-  return `<div style="font-size:11.5px;color:var(--text-sub);margin-bottom:6px;">表达重合参考率：<strong>${sim}%</strong> ｜ <span class="diff-add">绿色=参考用词</span> ｜ <span class="diff-del">红线=草稿独有</span></div><div>${out.join('')}</div>`;
+  return `<div style="font-size:11.5px;color:var(--text-sub);margin-bottom:6px;">重合参考率：<strong>${sim}%</strong> ｜ <span class="diff-add">绿色=参考用词</span> ｜ <span class="diff-del">红线=草稿独有</span></div><div>${out.join('')}</div>`;
 }
 
 function setTransDir(d) { db.trans.dirFilter = d; saveDB(); renderTransStudio(); }
@@ -2256,8 +2354,7 @@ function getFilteredTrans() { return db.trans.dirFilter === 'all' ? db.trans.tas
 function selectTransTask(id) { db.trans.activeTaskId = id; db.trans.revealRef = false; db.trans.showDiff = false; saveDB(); renderTransStudio(); }
 function updateParaDraft(tid, idx, val) {
   if (!db.trans.drafts[tid]) db.trans.drafts[tid] = { paras: [], full: '' };
-  db.trans.drafts[tid].paras[idx] = val;
-  saveDB();
+  db.trans.drafts[tid].paras[idx] = val; saveDB();
   if (db.trans.showDiff) {
     const task = db.trans.tasks.find(t => t.id === tid);
     const el = document.getElementById(`diff-p-${idx}`);
@@ -2266,24 +2363,12 @@ function updateParaDraft(tid, idx, val) {
 }
 function updateFullDraft(tid, val) {
   if (!db.trans.drafts[tid]) db.trans.drafts[tid] = { paras: [], full: '' };
-  db.trans.drafts[tid].full = val;
-  saveDB();
+  db.trans.drafts[tid].full = val; saveDB();
   if (db.trans.showDiff) {
     const task = db.trans.tasks.find(t => t.id === tid);
     const el = document.getElementById('diff-full');
     if (task && el) el.innerHTML = computeDiffHtml(val, (task.referenceParagraphs || []).join('\n'), task.direction === 'c2k');
   }
-}
-function copyForGeminiGrade(tid) {
-  const task = db.trans.tasks.find(t => t.id === tid);
-  if (!task) return;
-  const d = db.trans.drafts[tid] || { paras: [], full: '' };
-  const myDraft = db.trans.layoutMode === 'full' ? (d.full || '') : task.sourceParagraphs.map((_,i) => d.paras?.[i] || '').filter(Boolean).join('\n\n');
-  const ref = (task.referenceParagraphs||[]).length ? `\n【参考译文】\n${task.referenceParagraphs.join('\n')}` : '';
-  const prompt = `请你担任 CATTI 韩国语二级笔译阅卷专家，批改我的【${task.directionLabel}】练习并打分（满分50分），给出逐句修改润色建议：\n\n【原文】\n${task.sourceParagraphs.join('\n')}\n\n【我的译文】\n${myDraft || '（尚未写完，请先讲难点）'}${ref}`;
-  navigator.clipboard?.writeText(prompt);
-  showToast('✓ 已复制批改指令！打开 Gemini 按 Ctrl+V 即可');
-  window.open('https://gemini.google.com/app', 'geminiTab');
 }
 function saveNewTransTask() {
   const dir = document.getElementById('new-t-dir').value;
@@ -2300,13 +2385,10 @@ function saveNewTransTask() {
     referenceParagraphs: refRaw ? refRaw.split(/\n+/).map(s=>s.trim()).filter(Boolean) : [],
     notes
   };
-  db.trans.tasks.unshift(item);
-  db.trans.activeTaskId = item.id;
-  saveDB();
+  db.trans.tasks.unshift(item); db.trans.activeTaskId = item.id; saveDB();
   closeModal('add-trans-modal');
   ['new-t-topic','new-t-title','new-t-source','new-t-ref','new-t-notes'].forEach(i => document.getElementById(i).value = '');
-  renderTransStudio();
-  showToast('✓ 新篇章已永久保存');
+  renderTransStudio(); showToast('✓ 新篇章已永久保存');
 }
 
 function renderTransStudio() {
@@ -2324,39 +2406,28 @@ function renderTransStudio() {
   if (!task) { ws.innerHTML = `<div class="card" style="text-align:center;padding:40px;color:var(--text-sub);">暂无篇章</div>`; return; }
   const d = db.trans.drafts[task.id] || { paras: [], full: '' };
   const isKrTgt = task.direction === 'c2k';
-
   let bodyHtml = '';
   if (db.trans.layoutMode === 'aligned') {
     bodyHtml = task.sourceParagraphs.map((p, idx) => {
-      const refP = task.referenceParagraphs?.[idx] || '';
-      const val = d.paras?.[idx] || '';
-      return `
-        <div class="para-pair">
-          <div class="source-col">
-            <span class="para-idx">第 ${idx+1} 段 · 原文</span>
-            <div class="scalable-text" style="word-break:keep-all;">${escapeHtml(p)}</div>
-          </div>
-          <div class="draft-col">
-            <textarea class="draft-textarea" placeholder="在此输入第 ${idx+1} 段译文（永久自动保存）..." oninput="updateParaDraft('${task.id}',${idx},this.value)">${escapeHtml(val)}</textarea>
-            <div class="ref-box ${db.trans.revealRef?'show':''}"><strong>参考译文：</strong>${escapeHtml(refP||'暂无')}</div>
-            ${db.trans.showDiff ? `<div class="diff-box" id="diff-p-${idx}">${computeDiffHtml(val, refP, isKrTgt)}</div>` : ''}
-          </div>
-        </div>
-      `;
+      const refP = task.referenceParagraphs?.[idx] || '', val = d.paras?.[idx] || '';
+      return `<div class="para-pair">
+        <div class="source-col"><span class="para-idx">第 ${idx+1} 段 · 原文</span><div class="scalable-text" style="word-break:keep-all;">${escapeHtml(p)}</div></div>
+        <div class="draft-col">
+          <textarea class="draft-textarea" placeholder="在此输入第 ${idx+1} 段译文（自动保存）..." oninput="updateParaDraft('${task.id}',${idx},this.value)">${escapeHtml(val)}</textarea>
+          <div class="ref-box ${db.trans.revealRef?'show':''}"><strong>参考译文：</strong>${escapeHtml(refP||'暂无')}</div>
+          ${db.trans.showDiff ? `<div class="diff-box" id="diff-p-${idx}">${computeDiffHtml(val, refP, isKrTgt)}</div>` : ''}
+        </div></div>`;
     }).join('');
   } else {
     const fullSrc = task.sourceParagraphs.map((p,i) => `<p style="margin-bottom:10px;"><strong>[${i+1}]</strong> ${escapeHtml(p)}</p>`).join('');
     const fullRef = (task.referenceParagraphs||[]).join('\n');
-    bodyHtml = `
-      <div class="para-pair">
-        <div class="source-col"><span class="para-idx">整篇原文</span><div class="scalable-text">${fullSrc}</div></div>
-        <div class="draft-col">
-          <textarea class="draft-textarea" style="min-height:280px;" placeholder="整篇实战模式..." oninput="updateFullDraft('${task.id}',this.value)">${escapeHtml(d.full||'')}</textarea>
-          <div class="ref-box ${db.trans.revealRef?'show':''}"><strong>整篇参考译文：</strong><br>${escapeHtml(fullRef||'暂无').replace(/\n/g,'<br>')}</div>
-          ${db.trans.showDiff ? `<div class="diff-box" id="diff-full">${computeDiffHtml(d.full||'', fullRef, isKrTgt)}</div>` : ''}
-        </div>
-      </div>
-    `;
+    bodyHtml = `<div class="para-pair">
+      <div class="source-col"><span class="para-idx">整篇原文</span><div class="scalable-text">${fullSrc}</div></div>
+      <div class="draft-col">
+        <textarea class="draft-textarea" style="min-height:280px;" placeholder="整篇实战模式..." oninput="updateFullDraft('${task.id}',this.value)">${escapeHtml(d.full||'')}</textarea>
+        <div class="ref-box ${db.trans.revealRef?'show':''}"><strong>整篇参考译文：</strong><br>${escapeHtml(fullRef||'暂无').replace(/\n/g,'<br>')}</div>
+        ${db.trans.showDiff ? `<div class="diff-box" id="diff-full">${computeDiffHtml(d.full||'', fullRef, isKrTgt)}</div>` : ''}
+      </div></div>`;
   }
 
   ws.innerHTML = `
@@ -2370,26 +2441,26 @@ function renderTransStudio() {
           <button class="btn ${db.trans.layoutMode==='aligned'?'soft-teal':''}" onclick="db.trans.layoutMode='aligned';saveDB();renderTransStudio();">逐段精翻</button>
           <button class="btn ${db.trans.layoutMode==='full'?'soft-teal':''}" onclick="db.trans.layoutMode='full';saveDB();renderTransStudio();">整篇实战</button>
           <button class="btn ${db.trans.revealRef?'teal':''}" onclick="db.trans.revealRef=!db.trans.revealRef;saveDB();renderTransStudio();">👁️ ${db.trans.revealRef?'隐藏参考':'参考译文'}</button>
-          <button class="btn ${db.trans.showDiff?'soft-gemini':''}" onclick="db.trans.showDiff=!db.trans.showDiff;if(db.trans.showDiff)db.trans.revealRef=true;saveDB();renderTransStudio();">🔍 ${db.trans.showDiff?'关闭高亮':'差异高亮'}</button>
-          <button class="btn soft-gemini" onclick="copyForGeminiGrade('${task.id}')">✨ 交 Gemini 批改</button>
+          <button class="btn ${db.trans.showDiff?'soft-gemini':''}" onclick="db.trans.showDiff=!db.trans.showDiff;if(db.trans.showDiff)db.trans.revealRef=true;saveDB();renderTransStudio();">🔍 差异高亮</button>
+          <button class="btn gemini-solid" onclick="aiGradeTranslation('${task.id}')">✨ AI 批改打分</button>
         </div>
       </div>
       ${task.notes ? `<div class="notes-box">${escapeHtml(task.notes)}</div>` : ''}
       ${bodyHtml}
       <div class="divider"></div>
-      <h4 style="font-size:14px;margin-bottom:6px;">📝 翻译复盘笔记（永久自动保存）</h4>
+      <h4 style="font-size:14px;margin-bottom:6px;">📝 翻译复盘笔记</h4>
       <textarea class="draft-textarea" style="min-height:86px;font-size:13.5px;" placeholder="记录漏译、语序调整和地道表达心得..."
         oninput="db.trans.myNotes['${task.id}']=this.value;saveDB();">${escapeHtml(db.trans.myNotes[task.id]||'')}</textarea>
     </div>
   `;
 }
 
-/* ================= Selection Floating Popover ================= */
+/* ================= Selection Popover & Shortcuts ================= */
 function hidePopover() { document.getElementById('sel-popover').classList.remove('show'); }
 function openQuickAddSelectedWord() {
   hidePopover();
   if (!selectedSnippet) return;
-  let src = '划词收藏';
+  let src = '划词建卡';
   if (db.ui.activeModule === 'comprehensive') {
     const list = getFilteredObj();
     const q = list[db.obj.currentIndex];
@@ -2400,22 +2471,9 @@ function openQuickAddSelectedWord() {
   }
   openEditWordModal(null, selectedSnippet, src);
 }
-function openNaverDict() {
-  hidePopover();
-  if (!selectedSnippet) return;
-  window.open('https://zh.dict.naver.com/#/search?query=' + encodeURIComponent(selectedSnippet), 'naverDict', 'width=460,height=680,top=80,left=80,scrollbars=yes');
-}
-function copySelAskGemini() {
-  hidePopover();
-  if (!selectedSnippet) return;
-  const prompt = `我在备考 CATTI 韩国语二级笔译，请解析下面选中的韩语表达（词义、汉字词根、高频搭配、近义/易混词延伸及例句）：\n「${selectedSnippet}」`;
-  navigator.clipboard?.writeText(prompt);
-  showToast('✓ 已复制提问词，正在打开网页版 Gemini');
-  window.open('https://gemini.google.com/app', 'geminiTab');
-}
 
 document.addEventListener('mouseup', (e) => {
-  if (e.target.closest('#sel-popover') || e.target.closest('.modal') || ['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.target.closest('#sel-popover') || e.target.closest('.modal') || e.target.closest('#ai-drawer') || ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
   setTimeout(() => {
     const sel = window.getSelection();
     const text = sel ? sel.toString().trim() : '';
@@ -2424,18 +2482,16 @@ document.addEventListener('mouseup', (e) => {
       const rect = sel.getRangeAt(0).getBoundingClientRect();
       const pop = document.getElementById('sel-popover');
       pop.style.top = `${window.scrollY + rect.bottom + 10}px`;
-      pop.style.left = `${Math.max(12, Math.min(window.innerWidth - 310, window.scrollX + rect.left))}px`;
+      pop.style.left = `${Math.max(12, Math.min(window.innerWidth - 360, window.scrollX + rect.left))}px`;
       pop.classList.add('show');
-    } else {
-      hidePopover();
-    }
+    } else hidePopover();
   }, 10);
 });
 document.addEventListener('mousedown', (e) => { if (!e.target.closest('#sel-popover')) hidePopover(); });
 
 document.addEventListener('keydown', (e) => {
   if (db.ui.activeModule !== 'comprehensive') return;
-  if (document.querySelector('.modal-backdrop.show')) return;
+  if (document.querySelector('.modal-backdrop.show') || document.getElementById('ai-drawer').classList.contains('open')) return;
   if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
   const list = getFilteredObj();
   if (!list.length) return;
