@@ -972,12 +972,12 @@ function normalizeVocabItem(w) {
 
 function mergeAllLegacyStorages(manual = false) {
   const legacyObjKeys = [
-    'catti_kr2_quiz_state_v1',
-    'catti_kr2_quiz_state_v2',
-    'catti_kr2_quiz_state_v3',
-    'catti_kr2_fullbook_state_v1',
+    'catti_l2_obj_studio_v2',
     'catti_l2_obj_studio_v1',
-    'catti_l2_obj_studio_v2'
+    'catti_kr2_fullbook_state_v1',
+    'catti_kr2_quiz_state_v3',
+    'catti_kr2_quiz_state_v2',
+    'catti_kr2_quiz_state_v1'
   ];
   const legacyTransKeys = ['catti_l2_trans_studio_v1', 'catti_l2_trans_studio_v2'];
   const legacyVocabKeys = ['catti_l2_vocab_studio_v2'];
@@ -1378,14 +1378,12 @@ function parseWordsFromQuestion(q) {
   const srcLabel = q.unitTitle || '笔译综合';
 
   // Extract sentence translation from explanation if present
-  const sentMatch = exp.match(/【句意】[“"]?([^”"
-]+)[”"]?/);
+  const sentMatch = exp.match(/【句意】[“"]?([^”"\n]+)[”"]?/);
   const exampleZh = sentMatch ? sentMatch[1].trim() : '';
 
   // Helper to extract Korean-Chinese definitions from explanation text
   // Pattern: “한글(漢字)词”意为/指/表示“中文”
-  const defRegex = /[“"']([가-힣\s\-\(\)（）~·]+)[”"']\s*(?:意为|指|表示|是|为|相当于)\s*[“"']([^”"'
-。；;]+)[”"']/g;
+  const defRegex = /[“"']([가-힣\s\-\(\)（）~·]+)[”"']\s*(?:意为|指|表示|是|为|相当于)\s*[“"']([^”"'\n。；;]+)[”"']/g;
   const parsedDefs = [];
   let m;
   while ((m = defRegex.exec(exp)) !== null) {
@@ -1404,8 +1402,7 @@ function parseWordsFromQuestion(q) {
 
   // Extract collocations mentioned like 常用搭配/固定搭配/常用“...”
   const collocMatches = [];
-  const colRegex = /(?:搭配|句式|常用|用作|也可说)[^“"'
-](0, 10)[“"']([가-힣\s\-\~·]+)[”"'](?:\s*[\(（]([^\)）]+)[\)）])?/g;
+  const colRegex = /(?:搭配|句式|常用|用作|也可说)[^“"'\n]{0,10}[“"']([가-힣\s\-\~·]+)[”"'](?:\s*[\(（]([^\)）]+)[\)）])?/g;
   while ((m = colRegex.exec(exp)) !== null) {
     const cKr = m[1].trim();
     const cZh = (m[2] || '').trim();
@@ -1861,7 +1858,7 @@ function importBatchVocab() {
     if (!kr || kr.startsWith('韩语核心词')) return;
     const zh = parts[1] || '待补充';
     const hanja = parts[2] || '';
-    const tag = tagMap[parts[3]] || TAG_META[parts[3]] ? (tagMap[parts[3]] || parts[3]) : 'option';
+    const tag = (tagMap[parts[3]] || TAG_META[parts[3]]) ? (tagMap[parts[3]] || parts[3]) : 'option';
     const collocations = (parts[4] || '').split(/[;；]/).map(s => s.trim()).filter(Boolean).map(s => {
       const [k, z] = s.split(/=|＝/);
       return { kr: (k || '').trim(), zh: (z || '').trim() };
