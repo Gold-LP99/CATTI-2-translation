@@ -2,7 +2,10 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#2563eb" />
 <title>CATTI 二级韩语笔译 · 全能刷题 + Naver/选项自动默写本 + AI 精讲</title>
 <style>
   :root {
@@ -448,6 +451,47 @@
     border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--card-sub);
   }
   .extract-row input[type="checkbox"] { width: auto; margin-top: 4px; }
+
+  /* Cloud Sync & Mobile Bottom Nav */
+  .cloud-pill-btn {
+    border: 1px solid #93c5fd; background: var(--primary-soft); color: var(--primary);
+    padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .cloud-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+  .cloud-dot.ok { background: #16a34a; box-shadow: 0 0 6px #4ade80; }
+  .cloud-dot.syncing { background: #f59e0b; animation: pulseDot 1s infinite; }
+  .cloud-dot.err { background: #dc2626; }
+  @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .mobile-bottom-nav {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+    background: var(--card); border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+  }
+  .mbn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .mbn-btn {
+    border: none; background: transparent; color: var(--text-sub);
+    padding: 5px 2px; border-radius: 10px; font-size: 11px; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+  }
+  .mbn-btn span.mbn-ic { font-size: 17px; line-height: 1.1; }
+  .mbn-btn.active { background: var(--primary-soft); color: var(--primary); }
+
+  @media (max-width: 760px) {
+    body { padding-bottom: 92px; }
+    .topbar-inner { padding: 8px 12px; }
+    .brand h1 { font-size: 14px; }
+    .module-switch { display: none; }
+    .naver-quick-bar { width: 100%; order: 3; }
+    .naver-quick-bar input { flex: 1; width: auto; }
+    .container { padding: 0 10px; margin-top: 10px; }
+    .card { padding: 14px 13px; border-radius: 12px; }
+    .opt-btn { padding: 13px 12px; font-size: 14.5px; }
+    .mobile-bottom-nav { display: block; }
+  }
 </style>
 </head>
 <body>
@@ -472,12 +516,16 @@
     </div>
 
     <div class="top-actions">
+      <button class="cloud-pill-btn" onclick="openCloudSyncModal()" title="电脑/手机跨设备私密云同步 (GitHub Secret Gist)">
+        <span class="cloud-dot" id="cloud-status-dot"></span>
+        <span id="cloud-btn-text">☁️ 云同步</span>
+      </button>
       <button class="ai-pill-btn" onclick="openAiConfigModal()" title="配置 Gemini / DeepSeek / Kimi / OpenAI API Key">
         <span class="ai-dot" id="ai-status-dot"></span>
         <span id="ai-config-btn-text">⚙️ 配置AI</span>
       </button>
       <button class="ai-pill-btn" onclick="toggleAiDrawer(true)">✨ 问AI</button>
-      <button class="backup-pill-btn" onclick="openMasterBackupModal()" title="永久存档与跨设备恢复">💾 存档</button>
+      <button class="backup-pill-btn" onclick="openMasterBackupModal()" title="本地导出与恢复">💾 存档</button>
       <button class="icon-btn" onclick="adjustFont(-0.1)">A-</button>
       <button class="icon-btn" onclick="adjustFont(0.1)">A+</button>
       <button class="icon-btn" id="theme-toggle-btn" onclick="cycleTheme()">☀️</button>
@@ -498,6 +546,7 @@
           <button class="btn" id="obj-mode-btn" onclick="toggleObjExamMode()">练习模式</button>
           <button class="btn primary" id="obj-submit-btn" style="display:none;" onclick="submitObjExam()">交卷算分</button>
           <button class="btn" id="obj-shuffle-btn" onclick="toggleObjShuffle()">顺序刷题</button>
+          <button class="btn soft-teal" onclick="openModal('add-obj-modal')">+ 录新题</button>
           <button class="btn primary" onclick="openObjImportModal()">+ 导入题库</button>
         </div>
       </div>
@@ -792,9 +841,102 @@
   </div>
 </div>
 
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav">
+  <div class="mbn-grid">
+    <button class="mbn-btn active" id="mbn-comprehensive" onclick="switchModule('comprehensive')"><span class="mbn-ic">📝</span><span>刷题</span></button>
+    <button class="mbn-btn" id="mbn-vocab" onclick="switchModule('vocab')"><span class="mbn-ic">📖</span><span>默写本</span></button>
+    <button class="mbn-btn" id="mbn-practice" onclick="switchModule('practice')"><span class="mbn-ic">✍️</span><span>实务</span></button>
+    <button class="mbn-btn" id="mbn-cloud" onclick="openCloudSyncModal()"><span class="mbn-ic">☁️</span><span>云同步</span></button>
+  </div>
+</nav>
+
+<!-- Modal: GitHub Secret Gist Cloud Sync -->
+<div class="modal-backdrop" id="cloud-sync-modal">
+  <div class="modal">
+    <h3>☁️ 跨设备私密云同步（公司电脑 + 自己电脑 + 手机）</h3>
+    <p>利用你现有 GitHub 账号自带的免费 <strong>Secret Gist（私密云端）</strong> 保存你的全部题库、刷题进度、错题本、默写本与翻译草稿。公开仓库里始终不放任何个人数据，<strong>换任何电脑或手机打开同一个网址、填入你的同步码即可自动同步</strong>。</p>
+    <label class="field-label">GitHub 同步码（Personal Access Token，仅需勾选 <code>gist</code> 权限）</label>
+    <div style="display:flex;gap:6px;">
+      <input id="cloud-token-input" type="password" placeholder="粘贴以 ghp_ 开头的同步码..." style="flex:1;" />
+      <button class="btn" onclick="const el=document.getElementById('cloud-token-input');el.type=el.type==='password'?'text':'password';">显示</button>
+    </div>
+    <label class="field-label">私密云端 ID（Gist ID，首次连接自动创建或自动查找，无需手填）</label>
+    <input id="cloud-gist-input" placeholder="留空即可，点击下方「连接并同步」自动匹配" />
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;cursor:pointer;">
+      <input type="checkbox" id="cloud-auto-chk" style="width:auto;" checked />
+      <span>开启自动同步（每次做题、加词、写译文后自动静默同步到云端）</span>
+    </label>
+    <div id="cloud-sync-log" style="margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--card-sub);border:1px solid var(--border);font-size:12.5px;color:var(--text-sub);line-height:1.6;">
+      状态：等待配置同步码
+    </div>
+    <div class="btn-row" style="justify-content:space-between;margin-top:14px;">
+      <div class="btn-row">
+        <button class="btn primary" onclick="connectAndSyncCloud()">🔗 连接并自动合并同步</button>
+        <button class="btn soft-teal" onclick="pushToCloud(true)">⬆️ 强制上传</button>
+        <button class="btn" onclick="pullFromCloud(true)">⬇️ 拉取合并</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn" style="color:var(--danger);" onclick="disconnectCloud()">断开</button>
+        <button class="btn" onclick="closeModal('cloud-sync-modal')">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Visual Add Objective Question (No JSON needed!) -->
+<div class="modal-backdrop" id="add-obj-modal">
+  <div class="modal">
+    <h3>➕ 傻瓜式录入新选择题（不用写 JSON，自动同步云端）</h3>
+    <p>把你用截图识字或手打的题目填进下面表格，保存后立即可刷，并自动把 4 个选项词同步进默写本。</p>
+    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:10px;">
+      <div>
+        <label class="field-label">题目板块</label>
+        <select id="ao-cat">
+          <option value="vocab">第一部分 · 词汇篇</option>
+          <option value="grammar">第二部分 · 语法篇</option>
+          <option value="reading">第三部分 · 阅读理解篇</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">所属单元名称</label>
+        <input id="ao-unit" placeholder="例如：阅读理解·第3单元：文化艺术" />
+      </div>
+    </div>
+    <label class="field-label">题干内容（必填）</label>
+    <textarea id="ao-stem" style="min-height:68px;" placeholder="粘贴韩语题干..."></textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div><label class="field-label">选项 A</label><input id="ao-a" placeholder="不带A.也可，自动补齐" /></div>
+      <div><label class="field-label">选项 B</label><input id="ao-b" /></div>
+      <div><label class="field-label">选项 C</label><input id="ao-c" /></div>
+      <div><label class="field-label">选项 D</label><input id="ao-d" /></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;">
+      <div>
+        <label class="field-label">正确答案</label>
+        <select id="ao-ans">
+          <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">题目要求（选填）</label>
+        <input id="ao-inst" value="请选出最恰当的选项。" />
+      </div>
+    </div>
+    <label class="field-label">解析与句意（选填）</label>
+    <textarea id="ao-exp" style="min-height:70px;" placeholder="【句意】...&#10;【解析】..."></textarea>
+    <label class="field-label">阅读短文原文（仅阅读理解题填写，每段一行）</label>
+    <textarea id="ao-passage" style="min-height:64px;" placeholder="非阅读题留空即可..."></textarea>
+    <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+      <button class="btn" onclick="closeModal('add-obj-modal')">取消</button>
+      <button class="btn teal" onclick="saveManualObjQuestion()">保存到题库</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const SAMPLE_OBJ = [{"id": "orig-v-1", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab", "unitTitle": "词汇示例 · 汉字词与固有词", "instruction": "【原创示例】请选出填入空格最恰当的选项。", "stem": "1. 회의 도중 상대방의 숨은 의도를 단번에 (　　) 그는 침착하게 대안을 제시했다.", "options": ["A. 간과한", "B. 간파한", "C. 감수한", "D. 가담한"], "answer": 1, "explanation": "【答案】B（原创示例题）\n【句意】在会议中途一眼看穿对方隐藏意图后，他沉着地提出了替代方案。\n【解析】“간파(看破)하다”意为“看破，识穿”，常用搭配“의도를 간파하다”。A项“간과(看過)하다”意为“忽视，无视”；C项“감수(甘受)하다”意为“承受，忍受”；D项“가담(加擔)하다”意为“参与，加入”，常用“~에 가담하다”。"}, {"id": "orig-v-2", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab", "unitTitle": "词汇示例 · 汉字词与固有词", "instruction": "【原创示例】请选出与画线部分意思最相近的选项。", "stem": "2. 오랜 준비 끝에 신규 프로젝트가 드디어 <u>베일을 벗고</u> 시장에 공개되었다.", "options": ["A. 막을 내리고", "B. 정체를 드러내고", "C. 발을 빼고", "D. 벽에 부딪히고"], "answer": 1, "explanation": "【答案】B（原创示例题）\n【句意】经过长期筹备，新项目终于揭开神秘面纱向市场公开。\n【解析】“베일을 벗다”意为“揭开神秘面纱、正式亮相”，与“정체를 드러내다（显露真容）”最接近。A项“막을 내리다”意为“落幕、结束”；C项“발을 빼다”意为“抽身退出”；D项“벽에 부딪히다”意为“碰壁、遇到瓶颈”。"}, {"id": "orig-g-1", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar", "unitTitle": "语法示例 · 助词与接续表达", "instruction": "【原创示例】画线部分为错误表达，请选择可以替换的正确选项。", "stem": "1. 겉으로 보기에 화려한 기획이라도 현장 검증을 거치지 않으면 실효성을 기대하기는 <u>물론이고</u> 오히려 혼란만 키울 수 있다.", "options": ["A. 커녕", "B. 나마", "C. 마저", "D. 치고"], "answer": 0, "explanation": "【答案】A（原创示例题）\n【句意】表面再华丽的策划，如果不经过现场验证，别说期待实效了，反而可能加剧混乱。\n【解析】“-기는커녕”表示强烈否定前项并引出更糟的后项（“别说……反而……”）。B项“-(이)나마”表示勉强让步；C项“-마저”表示“连……也”；D项“-치고”表示“凡是……无一例外”。"}, {"id": "orig-g-2", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar", "unitTitle": "语法示例 · 助词与接续表达", "instruction": "【原创示例】画线部分为错误表达，请选择可以替换的正确选项。", "stem": "2. 오랜만에 선배님과 식사 자리를 마련했으니, 먼저 어른께 인사를 <u>드려야 하시겠습니다</u>.", "options": ["A. 드려야 하겠습니다", "B. 주셔야 하겠습니다", "C. 드려야 하시겠다", "D. 주어야 하시겠습니다"], "answer": 0, "explanation": "【答案】A（原创示例题）\n【句意】难得和前辈安排了聚餐，理应先向长辈问好。\n【解析】动作发出者是说话人自己（不可用主体敬语“-시-”），问候对象是长辈（用客体敬语“인사를 드리다”），故应为“드려야 하겠습니다”。"}, {"id": "orig-r-1", "category": "reading", "categoryTitle": "第三部分 · 阅读理解篇", "unit": "orig_reading", "unitTitle": "阅读示例 · 翻译行业与技术", "instruction": "【原创示例】阅读短文后选择最恰当的选项。", "passage": "<p>① 최근 생성형 인공지능의 확산과 함께 번역 업계에서도 초벌 번역에 도구를 활용하는 사례가 빠르게 늘고 있다. 단순 정보 전달 문서에서는 작업 속도가 크게 향상되었으나, 맥락과 문화적 함의가 중요한 외교·문학 분야에서는 여전히 인간 번역사의 판단력이 핵심 역할을 한다.</p><p>② 전문가들은 향후 번역사의 경쟁력이 단순한 어휘 암기에서 벗어나, 원문의 논리 구조를 정확히 <u>파악</u>하고 목표 언어의 독자에게 자연스럽게 재구성하는 편집·검수 역량으로 이동할 것이라고 전망한다.</p>", "translation": "<p>① 随着近期生成式人工智能的普及，翻译行业在初译阶段使用辅助工具的案例迅速增多。虽然在单纯的信息传递类文本中工作效率大幅提升，但在注重语境与文化内涵的外交、文学领域，人工译员的判断力依然发挥着核心作用。</p><p>② 专家预测，未来译员的核心竞争力将不再局限于单纯的词汇记忆，而是转向准确把握原文逻辑结构、并面向目标语读者进行地道重构的编辑与审校能力。</p>", "stem": "1. 위 글의 핵심 내용과 일치하는 것은 무엇입니까?", "options": ["A. 인공지능의 등장으로 외교·문학 분야의 인간 번역사가 완전히 대체되었다.", "B. 향후 번역사에게는 단순 어휘 암기보다 문맥 파악과 재구성 역량이 더욱 중요해진다.", "C. 단순 정보 전달 문서에서는 번역 도구를 활용해도 속도 향상이 거의 없다.", "D. 전문가들은 번역 업계에서 인공지능 도구 사용이 점차 줄어들 것으로 본다."], "answer": 1, "explanation": "【答案】B（原创示例题）\n【解析】第二段明确指出，译员未来的核心竞争力将从单纯背词转向准确把握逻辑结构与重构审校能力，与B项完全一致。"}];
-const SAMPLE_TRANS = [{"id": "trans-demo-k2c", "direction": "k2c", "directionLabel": "朝/韩译汉", "topic": "经贸科技（原创示例）", "title": "示例 1：东亚供应链协作与绿色转型", "sourceParagraphs": ["글로벌 공급망의 불확실성이 장기화되는 가운데, 동북아 주요 제조 기업들은 핵심 부품의 안정적 조달과 친환경 공정 전환이라는 두 가지 과제를 동시에 마주하고 있다.", "특히 반도체와 차세대 통신 부품 분야에서는 단기적인 원가 절감보다 기술 신뢰성과 장기 협력 네트워크 구축이 경쟁력을 좌우하는 핵심 요소로 부상하고 있다.", "이에 따라 양국 기업들은 공동 연구개발과 품질 검증 체계를 한층 정교화하며, 변화하는 국제 통상 환경 속에서도 지속 가능한 상생 모델을 모색하고 있다."], "referenceParagraphs": ["在全球供应链不确定性长期持续的背景下，东北亚主要制造企业正同时面临核心零部件稳定供应与绿色低碳工艺转型这两大课题。", "尤其是在半导体和新一代通信器件领域，相较于短期的成本压缩，技术可靠性与长期协作网络的构建正日益成为决定竞争力的核心要素。", "为此，两国企业正进一步完善联合研发与质量认证体系，力求在不断变化的国际经贸环境中探索可持续的互利共赢模式。"], "notes": "【审题与笔译技巧提示】\n1. 长定语拆译：“핵심 부품의 안정적 조달과 친환경 공정 전환이라는 두 가지 과제”可译为“核心零部件稳定供应与绿色低碳工艺转型这两大课题”。\n2. 四字格润色：“상생 모델”可译为“互利共赢模式”；“한층 정교화하며”可译为“进一步完善”。\n3. 考场建议配速：韩译汉每小时 800～900 韩语字符。"}, {"id": "trans-demo-c2k", "direction": "c2k", "directionLabel": "汉译朝/韩", "topic": "城市文化（原创示例）", "title": "示例 2：数字时代下的城市公共阅读空间", "sourceParagraphs": ["近年来，随着人们阅读习惯的数字化转型，许多城市的传统书店和公共图书馆并未走向衰落，而是通过空间改造焕发出新的活力。", "这些新型阅读空间不仅提供纸质图书借阅与电子资源检索服务，还定期举办文化沙龙和青年交流活动，逐渐成为市民日常休憩与思想碰撞的“城市客厅”。"], "referenceParagraphs": ["최근 몇 년간 사람들의 독서 습관이 디지털화됨에 따라 많은 도시의 전통 서점과 공공도서관은 쇠퇴하기는커녕 공간 리모델링을 통해 새로운 활력을 되찾고 있다.", "이러한 신형 독서 공간은 종이책 대출과 전자 자료 검색 서비스를 제공할 뿐만 아니라 문화 살롱과 청년 교류 행사도 정기적으로 개최하며, 시민들이 일상 속에서 휴식을 취하고 사상을 교류하는 '도시의 거실'로 자리매김하고 있다."], "notes": "【审题与笔译技巧提示】\n1. 否定转折增色：“并未走向衰落，而是……”在韩语书面语中用“-기는커녕（别说衰落，反而……）”更具二级笔译质感。\n2. 惯用搭配：“焕发新活力”→“새로운 활력을 되찾다”；“逐渐成为……”→“……(으)로 자리매김하다”。\n3. 考场建议配速：汉译韩每小时 500～600 汉字。"}];
+const SAMPLE_OBJ = [{"id": "orig-v1-1", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab1", "unitTitle": "词汇·固有/汉字/外来词(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "1. 회의 도중 상대방의 숨은 의도를 단번에 (　　) 그는 침착하게 대안을 제시했다.", "options": ["A. 간과한", "B. 간파한", "C. 감수한", "D. 가담한"], "answer": 1, "explanation": "【答案】B｜汉字词辨析。\n【句意】在会议中途一眼看穿对方隐藏意图后，他沉着地提出了替代方案。\n【解析】“간파(看破)하다”意为“看破，识穿”，常用搭配“의도를 간파하다”。A项“간과(看過)하다”意为“忽视，无视”；C项“감수(甘受)하다”意为“承受，忍受”；D项“가담(加擔)하다”意为“参与，加入”，常用“~에 가담하다”。"}, {"id": "orig-v1-2", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab1", "unitTitle": "词汇·固有/汉字/外来词(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "2. 오랜 기다림 끝에 소식을 들은 가족들은 서로 부둥켜안고 (　　) 눈물을 쏟았다.", "options": ["A. 느닷없이", "B. 하염없이", "C. 빈틈없이", "D. 거침없이"], "answer": 1, "explanation": "【答案】B｜固有副词辨析。\n【句意】久等之后终于听到消息的家人们相拥而泣，泪流不止。\n【解析】“하염없이”意为“不停地，无止境地”，常与“눈물을 흘리다/기다리다”搭配。A项“느닷없이”意为“突如其来地”；C项“빈틈없이”意为“周密地，毫无破绽地”；D项“거침없이”意为“畅通无阻地，毫不犹豫地”。"}, {"id": "orig-v2-1", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab2", "unitTitle": "词汇·专业与特殊词汇(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "3. 이사회는 장시간 논의 끝에 신규 설비 투자 안건을 찬성 다수로 최종 (　　)했다.", "options": ["A. 기각", "B. 가결", "C. 소환", "D. 송치"], "answer": 1, "explanation": "【答案】B｜政经与法律专业词汇。\n【句意】董事会经过长时间讨论，最终以多数赞成票通过了新设备投资议案。\n【解析】“가결(可決)하다”意为“（议案等）表决通过”，常用搭配“안건을 가결하다”。A项“기각(棄却)”意为“驳回（诉求）”；C项“소환(召喚)”意为“传唤”；D项“송치(送致)”意为“移送（检方）”。"}, {"id": "orig-v2-2", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab2", "unitTitle": "词汇·专业与特殊词汇(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "4. 거래처에 보내기 전에 팀장님의 최종 (　　)을 받아야 공식 계약서를 발송할 수 있다.", "options": ["A. 결제", "B. 결재", "C. 결산", "D. 결손"], "answer": 1, "explanation": "【答案】B｜商务高频易混汉字词。\n【句意】发给合作方之前必须经过组长的最终审批，才能寄出正式合同。\n【解析】“결재(決裁)”意为“上级对下级文件的审批签字”，常用搭配“결재를 받다”。A项“결제(決濟)”意为“付款，结算”；C项“결산(決算)”意为“财务决算”；D项“결손(缺損)”意为“亏损，缺损”。"}, {"id": "orig-v3-1", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab3", "unitTitle": "词汇·新词与古词(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "5. 대도시의 치열한 경쟁에 지친 젊은 세대 사이에서 농촌에 정착해 새로운 삶을 찾는 (　　) 열풍이 불고 있다.", "options": ["A. 귀성", "B. 귀경", "C. 귀농", "D. 귀가"], "answer": 2, "explanation": "【答案】C｜社会热点汉字新词。\n【句意】在厌倦了大城市激烈竞争的年轻一代中，掀起了一股去农村定居、开启新生活的“归农”热潮。\n【解析】“귀농(歸農)”意为“返乡务农，归农”。A项“귀성(歸省)”意为“节假日回乡探亲”；B项“귀경(歸京)”意为“返回首都”；D项“귀가(歸家)”意为“回家”。"}, {"id": "orig-v3-2", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab3", "unitTitle": "词汇·新词与古词(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "6. 조선 시대에는 지방 수령이 백성들의 민원을 직접 듣고 판결을 내리는 일을 (　　)가 맡아 보았다.", "options": ["A. 광대", "B. 사또", "C. 선비", "D. 상궁"], "answer": 1, "explanation": "【答案】B｜传统历史文化词汇。\n【句意】在朝鲜时代，由地方父母官负责直接倾听百姓诉求并作出裁决。\n【解析】“사또”意为“（古代）地方官，大人”。A项“광대”意为“民间艺人”；C项“선비”意为“古代读书人，儒生”；D项“상궁(尙宮)”意为“宫中尚宫”。"}, {"id": "orig-v4-1", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab4", "unitTitle": "词汇·肯定与否定搭配(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "7. 일정이 너무 촉박해서 자료를 처음부터 끝까지 꼼꼼히 검토할 (　　)조차 나지 않았다.", "options": ["A. 염두", "B. 엄두", "C. 몰두", "D. 선두"], "answer": 1, "explanation": "【答案】B｜否定呼应高频搭配。\n【句意】日程实在太紧了，连把资料从头到尾仔细核查一遍的念头都不敢动。\n【解析】“엄두”固定与否定词连用，常用搭配“엄두가 나지 않다 / 엄두를 못 내다（不敢想，没勇气尝试）”。A项“염두(念頭)”常用“염두에 두다（记在心上）”；C项“몰두(沒頭)”意为“埋头，专注”；D项“선두(先頭)”意为“排头，领先”。"}, {"id": "orig-v4-2", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab4", "unitTitle": "词汇·肯定与否定搭配(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "8. 처음에는 사소한 오해라고 생각했는데, 시간이 지날수록 사태가 (　　) 심각한 게 아니었다.", "options": ["A. 결코", "B. 여간", "C. 차마", "D. 도통"], "answer": 1, "explanation": "【答案】B｜否定呼应副词。\n【句意】起初以为只是小误会，没想到越往后事态越是非同小可。\n【解析】“여간(如干)”固定与否定词呼应，表示“非同一般，相当”。A项“결코”意为“绝不”；C项“차마”意为“（实在）不忍心”；D项“도통”意为“怎么也（不），根本（不）”。"}, {"id": "orig-v5-1", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab5", "unitTitle": "词汇·惯用语/成语/谚语(原创)", "instruction": "请选出与画线部分意思最相近的选项。", "stem": "9. 오랜 준비 끝에 신규 프로젝트가 드디어 <u>베일을 벗고</u> 시장에 공개되었다.", "options": ["A. 막을 내리고", "B. 정체를 드러내고", "C. 발을 빼고", "D. 벽에 부딪히고"], "answer": 1, "explanation": "【答案】B｜高频惯用语辨析。\n【句意】经过长期筹备，新项目终于揭开神秘面纱向市场公开。\n【解析】“베일을 벗다”意为“揭开神秘面纱、正式亮相”，与“정체를 드러내다（显露真容）”最接近。A项“막을 내리다”意为“落幕、结束”；C项“발을 빼다”意为“抽身退出”；D项“벽에 부딪히다”意为“碰壁、遇瓶颈”。"}, {"id": "orig-v5-2", "category": "vocab", "categoryTitle": "第一部分 · 词汇篇", "unit": "orig_vocab5", "unitTitle": "词汇·惯用语/成语/谚语(原创)", "instruction": "请选出填入空格最恰当的选项。", "stem": "10. 거창하게 출발했던 지역 개발 사업이 예산 부족으로 결국 (　　)로 끝나고 말았다.", "options": ["A. 금상첨화", "B. 용두사미", "C. 삼고초려", "D. 역지사지"], "answer": 1, "explanation": "【答案】B｜四字成语辨析。\n【句意】轰轰烈烈启动的地方开发项目因为预算不足，最终虎头蛇尾地收场了。\n【解析】“용두사미(龍頭蛇尾)”意为“虎头蛇尾，有始无终”。A项“금상첨화(錦上添花)”意为“锦上添花”；C项“삼고초려(三顧草廬)”意为“三顾茅庐”；D项“역지사지(易地思之)”意为“换位思考”。"}, {"id": "orig-g1-1", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar1", "unitTitle": "语法·助词辨析(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "1. 겉으로 보기에 화려한 기획이라도 현장 검증을 거치지 않으면 실효성을 기대하기는 <u>물론이고</u> 오히려 혼란만 키울 수 있다.", "options": ["A. 커녕", "B. 나마", "C. 마저", "D. 치고"], "answer": 0, "explanation": "【答案】A｜助词改错。\n【句意】表面再华丽的策划，如果不经过现场验证，别说期待实效了，反而可能加剧混乱。\n【解析】“-기는커녕”表示强烈否定前项并引出更糟的后项（“别说……反而……”）。B项“-(이)나마”表示勉强让步；C项“-마저”表示“连……也”；D项“-치고”表示“凡是……无一例外”。"}, {"id": "orig-g1-2", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar1", "unitTitle": "语法·助词辨析(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "2. 이번 국제 포럼은 양국의 학술 자료를 상호 <u>공유함으로서</u> 공동 연구의 토대를 마련했다.", "options": ["A. 공유함으로써", "B. 공유함에서", "C. 공유함마냥", "D. 공유함부터"], "answer": 0, "explanation": "【答案】A｜工具手段助词与身份助词辨析。\n【句意】本次国际论坛通过相互共享两国的学术资料，为联合研究奠定了基础。\n【解析】“-(으)로써”表示手段、方法（“通过……”），常接在名词形“-ㅁ/음”后；原句中的“-(으)로서”仅表示身份、资格。"}, {"id": "orig-g2-1", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar2", "unitTitle": "语法·时体态辨析(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "3. 갑작스러운 시스템 장애가 하루아침에 전국의 물류망을 마비 상태에 <u>빠졌다</u>.", "options": ["A. 빠뜨렸다", "B. 빠져들었다", "C. 빨려들었다", "D. 빠지게 했다"], "answer": 0, "explanation": "【答案】A｜使动词与自动词辨析。\n【句意】突如其来的系统故障一夜之间让全国物流网陷入瘫痪状态。\n【解析】句中有直接宾语“물류망을”，不能用自动词“빠지다”，应改用使动词“빠뜨리다（使……陷入）”的过去式“빠뜨렸다”。"}, {"id": "orig-g2-2", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar2", "unitTitle": "语法·时体态辨析(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "4. 밤새 발표 자료를 <u>수정했느라고</u> 아침 식사도 거른 채 출근길에 올랐다.", "options": ["A. 수정하느라고", "B. 수정하겠느라고", "C. 수정한다라고", "D. 수정했던라고"], "answer": 0, "explanation": "【答案】A｜连接词尾时态限制。\n【句意】因为通宵修改演讲资料，我连早饭都没吃就踏上了上班路。\n【解析】表示原因/目的的连接词尾“-느라고”前面不能加过去时词尾“-았/었-”或推测词尾“-겠-”，时态统一由句末谓语体现，故应为“수정하느라고”。"}, {"id": "orig-g3-1", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar3", "unitTitle": "语法·接续表达(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "5. 이미 마감 기한이 지난 뒤에 뒤늦게 <u>후회할 김에</u> 잃어버린 기회를 되돌릴 수는 없다.", "options": ["A. 후회해 봤자", "B. 후회할 바에야", "C. 후회할뿐더러", "D. 후회하거니와"], "answer": 0, "explanation": "【答案】A｜让步接续表达。\n【句意】截止日期过了之后再追悔莫及，也无法挽回失去的机会。\n【解析】“-어 봤자”表示“即使做某事也没用”。B项“-(으)ㄹ 바에야”意为“与其……不如……”；C项“-(으)ㄹ뿐더러”意为“不仅……而且……”；D项“-거니와”意为“既……又……”。"}, {"id": "orig-g3-2", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar3", "unitTitle": "语法·接续表达(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "6. 현장에 비상 발전기가 미리 설치되어 <u>있었기에 물론이지</u> 큰 사고로 이어질 뻔했다.", "options": ["A. 있었기에 망정이지", "B. 있었기에 마련이지", "C. 있었기에 셈이지", "D. 있었기에 따름이지"], "answer": 0, "explanation": "【答案】A｜固定接续句式。\n【句意】幸亏现场提前安装了备用发电机，否则差点酿成大事故。\n【解析】“-기에 망정이지”意为“幸亏……，还好……（否则就糟了）”，常与后文“-(으)ㄹ 뻔했다”呼应。"}, {"id": "orig-g4-1", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar4", "unitTitle": "语法·句末表达(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "7. 철저한 사전 대비 없이 무리하게 사업을 확장하면 재정난을 겪기 <u>법이다</u>.", "options": ["A. 십상이다", "B. 짝이 없다", "C. 나름이다", "D. 따름이다"], "answer": 0, "explanation": "【答案】A｜句末惯用表达。\n【句意】如果没有充分的事前准备就盲目扩张业务，极易遭遇财政困难。\n【解析】“-기 십상이다”接动词词干后表示“极易……，多半会……”。B项“-기 짝이 없다”接形容词表程度极高；C项“-기 나름이다”意为“取决于……”；D项“-(으)ㄹ 따름이다”意为“只是……而已”。"}, {"id": "orig-g4-2", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar4", "unitTitle": "语法·句末表达(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "8. 오랜만에 고향 친구들을 만나 반가운 마음에 밤이 새도록 이야기꽃을 피우길 <u>바랬습니다</u>.", "options": ["A. 바라겠습니다", "B. 바래겠습니다", "C. 바랬어요", "D. 바래요"], "answer": 0, "explanation": "【答案】A｜正字法与句末常用表达。\n【句意】难得见到家乡老友，衷心希望借着这份喜悦彻夜畅谈。\n【解析】表示“希望、盼望”的动词原形是“바라다”，因此应写为“바라겠습니다”；“바래다”意为“褪色”或“送行”，考试中极易误写为“바랬습니다”。"}, {"id": "orig-g5-1", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar5", "unitTitle": "语法·敬语辨析(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "9. 오랜만에 선배님과 식사 자리를 마련했으니, 먼저 어른께 인사를 <u>드려야 하시겠습니다</u>.", "options": ["A. 드려야 하겠습니다", "B. 주셔야 하겠습니다", "C. 드려야 하시겠다", "D. 주어야 하시겠습니다"], "answer": 0, "explanation": "【答案】A｜主体敬语与客体敬语区分。\n【句意】难得和前辈安排了聚餐，理应先向长辈问好。\n【解析】动作发出者是说话人自己（不可用主体敬语“-시-”），问候对象是长辈（用客体敬语“인사를 드리다”），故应为“드려야 하겠습니다”。"}, {"id": "orig-g5-2", "category": "grammar", "categoryTitle": "第二部分 · 语法篇", "unit": "orig_grammar5", "unitTitle": "语法·敬语辨析(原创)", "instruction": "画线部分为错误表达，请选择可以替换的正确选项。", "stem": "10. 할아버지께서 요즘 몸이 많이 <u>편하지 않으시다고</u> 하셔서 주말에 뵈러 갈 예정이다.", "options": ["A. 편찮으시다고", "B. 편하시다고", "C. 편하지 않다고", "D. 편치 않으신다고"], "answer": 0, "explanation": "【答案】A｜特殊敬语词汇。\n【句意】听说爷爷最近身体很不舒服，我打算周末去看望他。\n【解析】表示长辈“身体不适、生病”时固定使用敬语特殊词“편찮으시다”，间接引用形式为“편찮으시다고”。"}, {"id": "orig-r1-1", "category": "reading", "categoryTitle": "第三部分 · 阅读理解篇", "unit": "orig_reading1", "unitTitle": "阅读·科技与行业(原创文章1)", "instruction": "위 글을 읽고 물음에 답하시오.", "passage": "<p>① 최근 생성형 인공지능의 확산과 함께 번역 업계에서도 초벌 번역에 도구를 활용하는 사례가 빠르게 늘고 있다. 단순 정보 전달 문서에서는 작업 속도가 크게 향상되었으나, 맥락과 문화적 함의가 중요한 외교·문학 분야에서는 여전히 인간 번역사의 판단력이 핵심 역할을 한다.</p><p>② 전문가들은 향후 번역사의 경쟁력이 단순한 어휘 암기에서 벗어나, 원문의 논리 구조를 정확히 <u>파악</u>하고 목표 언어의 독자에게 자연스럽게 재구성하는 편집·검수 역량으로 이동할 것이라고 전망한다.</p>", "translation": "<p>① 随着近期生成式人工智能的普及，翻译行业在初译阶段使用辅助工具的案例迅速增多。虽然在单纯的信息传递类文本中工作效率大幅提升，但在注重语境与文化内涵的外交、文学领域，人工译员的判断力依然发挥着核心作用。</p><p>② 专家预测，未来译员的核心竞争力将不再局限于单纯的词汇记忆，而是转向准确把握原文逻辑结构、并面向目标语读者进行地道重构的编辑与审校能力。</p>", "stem": "1. 위 글의 핵심 내용과 일치하는 것은 무엇입니까?", "options": ["A. 인공지능의 등장으로 외교·문학 분야의 인간 번역사가 완전히 대체되었다.", "B. 향후 번역사에게는 단순 어휘 암기보다 문맥 파악과 재구성 역량이 더욱 중요해진다.", "C. 단순 정보 전달 문서에서는 번역 도구를 활용해도 속도 향상이 거의 없다.", "D. 전문가들은 번역 업계에서 인공지능 도구 사용이 점차 줄어들 것으로 본다."], "answer": 1, "explanation": "【答案】B｜主旨与细节辨析。\n【解析】第二段明确指出，译员未来的核心竞争力将从单纯背词转向准确把握逻辑结构与重构审校能力，与B项完全一致。"}, {"id": "orig-r1-2", "category": "reading", "categoryTitle": "第三部分 · 阅读理解篇", "unit": "orig_reading1", "unitTitle": "阅读·科技与行业(原创文章1)", "instruction": "위 글을 읽고 물음에 답하시오.", "passage": "<p>① 최근 생성형 인공지능의 확산과 함께 번역 업계에서도 초벌 번역에 도구를 활용하는 사례가 빠르게 늘고 있다. 단순 정보 전달 문서에서는 작업 속도가 크게 향상되었으나, 맥락과 문화적 함의가 중요한 외교·문학 분야에서는 여전히 인간 번역사의 판단력이 핵심 역할을 한다.</p><p>② 전문가들은 향후 번역사의 경쟁력이 단순한 어휘 암기에서 벗어나, 원문의 논리 구조를 정확히 <u>파악</u>하고 목표 언어의 독자에게 자연스럽게 재구성하는 편집·검수 역량으로 이동할 것이라고 전망한다.</p>", "translation": "<p>① 随着近期生成式人工智能的普及，翻译行业在初译阶段使用辅助工具的案例迅速增多。虽然在单纯的信息传递类文本中工作效率大幅提升，但在注重语境与文化内涵的外交、文学领域，人工译员的判断力依然发挥着核心作用。</p><p>② 专家预测，未来译员的核心竞争力将不再局限于单纯的词汇记忆，而是转向准确把握原文逻辑结构、并面向目标语读者进行地道重构的编辑与审校能力。</p>", "stem": "2. 밑줄 친 '파악'과 의미가 가장 비슷한 어휘는 무엇입니까?", "options": ["A. 이해", "B. 왜곡", "C. 생략", "D. 방치"], "answer": 0, "explanation": "【答案】A｜近义词替换题。\n【解析】“파악(把握)”意为“把握，领会，掌握”，与A项“이해(理解)”最接近。B项“왜곡(歪曲)”意为歪曲；C项“생략(省略)”意为省略；D项“방치(放置)”意为放任不管。"}, {"id": "orig-r2-1", "category": "reading", "categoryTitle": "第三部分 · 阅读理解篇", "unit": "orig_reading2", "unitTitle": "阅读·城市与环保(原创文章2)", "instruction": "위 글을 읽고 물음에 답하시오.", "passage": "<p>① 최근 여러 대도시에서 일회용 컵 사용을 줄이기 위해 다회용기 순환 시스템을 도입하는 시범 사업이 확대되고 있다. 소비자가 카페에서 음료를 주문할 때 소액의 보증금을 내고 다회용 컵을 사용한 뒤, 지정된 반납기에 컵을 넣으면 보증금을 즉시 환급받는 방식이다.</p><p>② 초기에는 반납 장소가 부족해 이용률이 저조하다는 지적이 있었으나, 지하철역과 대형 오피스 건물에 무인 반납기가 확충되면서 참여율이 눈에 띄게 높아졌다. 전문가들은 제도가 정착되려면 소비자 편의성 개선과 더불어 세척 과정의 위생에 대한 <u>신뢰</u> 확보가 필수적이라고 강조한다.</p>", "translation": "<p>① 近期多个大城市为减少一次性杯子的使用，正不断扩大引入可循环容器系统的试点项目。消费者在咖啡店点饮品时支付少量押金使用循环杯，饮用完毕后投入指定回收机即可即时退还押金。</p><p>② 初期曾有观点指出因归还点不足导致使用率偏低，但随着地铁站和大型写字楼增设无人回收机，参与率显著提高。专家强调，该制度要真正扎根，除了提升消费者便利性外，确保清洗环节的卫生信任也至关重要。</p>", "stem": "1. 위 글의 내용과 일치하지 않는 것은 무엇입니까?", "options": ["A. 다회용 컵을 반납기에 넣으면 보증금을 돌려받을 수 있다.", "B. 무인 반납기가 늘어나면서 소비자의 참여율이 높아졌다.", "C. 제도가 정착하려면 세척 위생에 대한 신뢰가 중요하다.", "D. 사업 초기부터 반납 장소가 충분해 이용률이 매우 높았다."], "answer": 3, "explanation": "【答案】D｜正误辨析题。\n【解析】原文第二段指出“초기에는 반납 장소가 부족해 이용률이 저조하다는 지적이 있었으나（初期曾因归还点不足导致使用率偏低）”，与D项表述相反。"}, {"id": "orig-r2-2", "category": "reading", "categoryTitle": "第三部分 · 阅读理解篇", "unit": "orig_reading2", "unitTitle": "阅读·城市与环保(原创文章2)", "instruction": "위 글을 읽고 물음에 답하시오.", "passage": "<p>① 최근 여러 대도시에서 일회용 컵 사용을 줄이기 위해 다회용기 순환 시스템을 도입하는 시범 사업이 확대되고 있다. 소비자가 카페에서 음료를 주문할 때 소액의 보증금을 내고 다회용 컵을 사용한 뒤, 지정된 반납기에 컵을 넣으면 보증금을 즉시 환급받는 방식이다.</p><p>② 초기에는 반납 장소가 부족해 이용률이 저조하다는 지적이 있었으나, 지하철역과 대형 오피스 건물에 무인 반납기가 확충되면서 참여율이 눈에 띄게 높아졌다. 전문가들은 제도가 정착되려면 소비자 편의성 개선과 더불어 세척 과정의 위생에 대한 <u>신뢰</u> 확보가 필수적이라고 강조한다.</p>", "translation": "<p>① 近期多个大城市为减少一次性杯子的使用，正不断扩大引入可循环容器系统的试点项目。消费者在咖啡店点饮品时支付少量押金使用循环杯，饮用完毕后投入指定回收机即可即时退还押金。</p><p>② 初期曾有观点指出因归还点不足导致使用率偏低，但随着地铁站和大型写字楼增设无人回收机，参与率显著提高。专家强调，该制度要真正扎根，除了提升消费者便利性外，确保清洗环节的卫生信任也至关重要。</p>", "stem": "2. 밑줄 친 '신뢰'의 반의어로 가장 적절한 것은 무엇입니까?", "options": ["A. 불신", "B. 확신", "C. 신념", "D. 신용"], "answer": 0, "explanation": "【答案】A｜反义词辨析。\n【解析】“신뢰(信賴)”的反义词为“불신(不信，不信任)”。B项“확신(確信)”意为确信；C项“신념(信念)”意为信念；D项“신용(信用)”意为信用。"}];
+const SAMPLE_TRANS = [{"id": "trans-demo-k2c-1", "direction": "k2c", "directionLabel": "朝/韩译汉", "topic": "经贸科技（原创）", "title": "实务 1：东亚供应链协作与绿色转型", "sourceParagraphs": ["글로벌 공급망의 불확실성이 장기화되는 가운데, 동북아 주요 제조 기업들은 핵심 부품의 안정적 조달과 친환경 공정 전환이라는 두 가지 과제를 동시에 마주하고 있다.", "특히 반도체와 차세대 통신 부품 분야에서는 단기적인 원가 절감보다 기술 신뢰성과 장기 협력 네트워크 구축이 경쟁력을 좌우하는 핵심 요소로 부상하고 있다.", "이에 따라 양국 기업들은 공동 연구개발과 품질 검증 체계를 한층 정교화하며, 변화하는 국제 통상 환경 속에서도 지속 가능한 상생 모델을 모색하고 있다."], "referenceParagraphs": ["在全球供应链不确定性长期持续的背景下，东北亚主要制造企业正同时面临核心零部件稳定供应与绿色低碳工艺转型这两大课题。", "尤其是在半导体和新一代通信器件领域，相较于短期的成本压缩，技术可靠性与长期协作网络的构建正日益成为决定竞争力的核心要素。", "为此，两国企业正进一步完善联合研发与质量认证体系，力求在不断变化的国际经贸环境中探索可持续的互利共赢模式。"], "notes": "【笔译要点】\n1. 长定语拆译：“핵심 부품의 안정적 조달과 친환경 공정 전환이라는 두 가지 과제”→“核心零部件稳定供应与绿色低碳工艺转型这两大课题”。\n2. 四字格润色：“상생 모델”→“互利共赢模式”；“한층 정교화하며”→“进一步完善”。"}, {"id": "trans-demo-k2c-2", "direction": "k2c", "directionLabel": "朝/韩译汉", "topic": "社会民生（原创）", "title": "实务 2：老龄化背景下的银发数字鸿沟", "sourceParagraphs": ["무인 단말기와 모바일 애플리케이션이 일상 전반으로 빠르게 확산되면서, 디지털 기기 사용에 익숙하지 않은 고령층이 생활 속 소외를 겪는 사례가 늘고 있다.", "단순히 기기 사용법을 일회성으로 교육하는 데 그칠 것이 아니라, 글자 크기를 키우고 결제 단계를 단순화하는 등 고령자 친화적인 설계 기준을 마련해야 한다는 목소리가 높다."], "referenceParagraphs": ["随着自助终端和移动应用程序迅速渗透到日常生活的方方面面，不熟悉数字设备操作的老年群体在生活中遭遇边缘化的现象日益增多。", "舆论普遍呼吁，不应止步于一次性的设备操作培训，更应通过放大字体、简化支付流程等举措，建立面向老年人的适老化设计标准。"], "notes": "【笔译要点】\n1. 术语地道化：“무인 단말기”→“自助终端/自助点单机”；“고령자 친화적인 설계 기준”→“适老化设计标准”。\n2. 句式衔接：“-는 데 그칠 것이 아니라 ... -어야 한다는 목소리가 높다”→“不应止步于……，更应……的呼声高涨”。"}, {"id": "trans-demo-c2k-1", "direction": "c2k", "directionLabel": "汉译朝/韩", "topic": "城市文化（原创）", "title": "实务 3：数字时代下的城市公共阅读空间", "sourceParagraphs": ["近年来，随着人们阅读习惯的数字化转型，许多城市的传统书店和公共图书馆并未走向衰落，而是通过空间改造焕发出新的活力。", "这些新型阅读空间不仅提供纸质图书借阅与电子资源检索服务，还定期举办文化沙龙和青年交流活动，逐渐成为市民日常休憩与思想碰撞的“城市客厅”。"], "referenceParagraphs": ["최근 몇 년간 사람들의 독서 습관이 디지털화됨에 따라 많은 도시의 전통 서점과 공공도서관은 쇠퇴하기는커녕 공간 리모델링을 통해 새로운 활력을 되찾고 있다.", "이러한 신형 독서 공간은 종이책 대출과 전자 자료 검색 서비스를 제공할 뿐만 아니라 문화 살롱과 청년 교류 행사도 정기적으로 개최하며, 시민들이 일상 속에서 휴식을 취하고 사상을 교류하는 '도시의 거실'로 자리매김하고 있다."], "notes": "【笔译要点】\n1. 否定转折增色：“并未走向衰落，而是……”→“-기는커녕……”。\n2. 书面语动词：“焕发新活力”→“새로운 활력을 되찾다”；“逐渐成为”→“……(으)로 자리매김하다”。"}, {"id": "trans-demo-c2k-2", "direction": "c2k", "directionLabel": "汉译朝/韩", "topic": "生态环保（原创）", "title": "实务 4：绿色出行与城市慢行系统建设", "sourceParagraphs": ["为缓解交通拥堵并降低碳排放，越来越多的大中城市开始重视步行道与自行车专用道的规划与衔接。", "当安全、连贯的慢行网络延伸到社区和地铁站周边时，绿色出行才能真正从倡导口号转变为市民触手可及的生活方式。"], "referenceParagraphs": ["교통 체증을 완화하고 탄소 배출을 줄이기 위해 점점 더 많은 대·중도시가 보행로와 자전거 전용도로의 계획 및 연계에 주목하고 있다.", "안전하고 연속적인 보행·자전거 네트워크가 주거 단지와 지하철역 주변까지 뻗어 나갈 때 비로소 친환경 이동은 단순한 구호에서 벗어나 시민들이 일상에서 손쉽게 실천할 수 있는 생활 방식으로 자리 잡을 수 있다."], "notes": "【笔译要点】\n1. 关键表达：“缓解交通拥堵”→“교통 체증을 완화하다”；“触手可及的生活方式”→“일상에서 손쉽게 실천할 수 있는 생활 방식”。\n2. 逻辑强调：“……时，才能真正……”→“-(으)ㄹ 때 비로소……”。"}];
 const SAMPLE_VOCAB = [{"id": "vb-demo-1", "kr": "간파하다", "zh": "看破，看透，识穿", "hanja": "看破", "tag": "option", "collocations": [{"kr": "의도를 간파하다", "zh": "看穿意图"}, {"kr": "본질을 간파하다", "zh": "看透本质"}], "extensions": [{"kr": "간과하다", "zh": "忽视，无视（看過）", "note": "搭配：문제를 간과하다"}, {"kr": "감수하다", "zh": "承受，忍受（甘受）", "note": "搭配：손실을 감수하다"}, {"kr": "가담하다", "zh": "参与，加入（加擔）", "note": "搭配：사건에 가담하다"}], "exampleKr": "회의 도중 상대방의 숨은 의도를 단번에 간파했다.", "exampleZh": "在会议中途一眼看穿了对方隐藏的意图。", "sourceQ": "词汇示例 · 第1题", "mastered": false, "wrongCount": 0}, {"id": "vb-demo-2", "kr": "베일을 벗다", "zh": "揭开神秘面纱，正式亮相", "hanja": "外来词+固有词", "tag": "idiom", "collocations": [{"kr": "신제품이 베일을 벗다", "zh": "新产品揭开面纱"}, {"kr": "사건의 베일을 벗기다", "zh": "揭开事件真相（使动）"}], "extensions": [{"kr": "막을 내리다", "zh": "落幕，画上句号", "note": "搭配：축제가 막을 내리다"}, {"kr": "발을 빼다", "zh": "抽身退出", "note": "搭配：사업에서 발을 빼다"}, {"kr": "벽에 부딪히다", "zh": "碰壁，遇瓶颈", "note": "搭配：현실의 벽에 부딪히다"}], "exampleKr": "오랜 준비 끝에 신규 프로젝트가 드디어 베일을 벗고 공개되었다.", "exampleZh": "经过长期筹备，新项目终于揭开面纱向外界公开。", "sourceQ": "词汇示例 · 第2题", "mastered": false, "wrongCount": 0}];
 
 // PERMANENT STORAGE KEY — DO NOT CHANGE IN FUTURE UPDATES!
@@ -874,6 +1016,7 @@ let aiLastWebPrompt = '';
 
 function saveDB() {
   try { localStorage.setItem(MASTER_KEY, JSON.stringify(db)); } catch (e) { console.warn(e); }
+  scheduleCloudPush();
 }
 
 function inferCategory(q) {
@@ -1660,6 +1803,8 @@ function switchModule(mod, shouldSave = true) {
   ['comprehensive', 'vocab', 'practice'].forEach(m => {
     document.getElementById('sec-' + m).classList.toggle('active', mod === m);
     document.getElementById('nav-' + m).classList.toggle('active', mod === m);
+    const mbn = document.getElementById('mbn-' + m);
+    if (mbn) mbn.classList.toggle('active', mod === m);
   });
   if (mod === 'comprehensive') renderObjStudio();
   else if (mod === 'vocab') renderVocabStudio();
@@ -2503,7 +2648,294 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') goObjStep(-1);
 });
 
+
+/* ================= CLOUD SYNC (GitHub Secret Gist) ================= */
+const CLOUD_CFG_KEY = 'CATTI_KR2_CLOUD_CFG';
+const CLOUD_FILENAME = 'catti_kr2_cloud_db.json';
+let cloudCfg = { token: '', gistId: '', autoSync: true, lastSyncAt: '' };
+let cloudPushTimer = null;
+let cloudSyncBusy = false;
+
+function loadCloudCfg() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY));
+    if (saved && typeof saved === 'object') cloudCfg = { ...cloudCfg, ...saved };
+  } catch (e) {}
+  updateCloudUi('idle');
+}
+
+function saveCloudCfg() {
+  try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (e) {}
+}
+
+function updateCloudUi(state, msg = '') {
+  const dot = document.getElementById('cloud-status-dot');
+  const txt = document.getElementById('cloud-btn-text');
+  const log = document.getElementById('cloud-sync-log');
+  if (dot) {
+    dot.className = 'cloud-dot';
+    if (state === 'syncing') dot.classList.add('syncing');
+    else if (state === 'err') dot.classList.add('err');
+    else if (cloudCfg.token) dot.classList.add('ok');
+  }
+  if (txt) {
+    if (state === 'syncing') txt.textContent = '☁️ 同步中...';
+    else if (state === 'err') txt.textContent = '☁️ 同步失败';
+    else txt.textContent = cloudCfg.token ? '☁️ 已连云端' : '☁️ 云同步';
+  }
+  if (log) {
+    if (msg) log.innerHTML = msg;
+    else if (cloudCfg.token) {
+      log.innerHTML = `<strong>✓ 已绑定 GitHub 私密云端</strong><br>Gist ID：<code>${escapeHtml(cloudCfg.gistId || '自动匹配')}</code><br>上次同步：${escapeHtml(cloudCfg.lastSyncAt || '尚未同步')}`;
+    } else {
+      log.innerHTML = '状态：未连接。填入你的 <code>ghp_</code> 同步码后，公司电脑、自己电脑和手机将自动共用同一份题库与进度。';
+    }
+  }
+}
+
+function openCloudSyncModal() {
+  document.getElementById('cloud-token-input').value = cloudCfg.token || '';
+  document.getElementById('cloud-gist-input').value = cloudCfg.gistId || '';
+  document.getElementById('cloud-auto-chk').checked = cloudCfg.autoSync !== false;
+  updateCloudUi('idle');
+  openModal('cloud-sync-modal');
+}
+
+function disconnectCloud() {
+  if (!confirm('断开云同步？（不会删除本地数据，也不会删除你 GitHub 上的云端存档）')) return;
+  cloudCfg = { token: '', gistId: '', autoSync: true, lastSyncAt: '' };
+  saveCloudCfg();
+  document.getElementById('cloud-token-input').value = '';
+  document.getElementById('cloud-gist-input').value = '';
+  updateCloudUi('idle');
+  showToast('已断开云端同步');
+}
+
+function mergeIncomingDB(remote) {
+  if (!remote || typeof remote !== 'object') return;
+  if (remote.obj) {
+    mergeQuestionsArray(remote.obj.questions || []);
+    // Merge answers (keep existing + add missing from remote)
+    if (remote.obj.answers && typeof remote.obj.answers === 'object') {
+      db.obj.answers = { ...remote.obj.answers, ...db.obj.answers };
+    }
+    if (Array.isArray(remote.obj.wrongIds)) {
+      db.obj.wrongIds = Array.from(new Set([...(db.obj.wrongIds || []), ...remote.obj.wrongIds]));
+    }
+    if (Array.isArray(remote.obj.bookmarks)) {
+      db.obj.bookmarks = Array.from(new Set([...(db.obj.bookmarks || []), ...remote.obj.bookmarks]));
+    }
+  }
+  if (remote.vocab && Array.isArray(remote.vocab.words)) {
+    const ignored = new Set([...(db.vocab.ignoredWords || []), ...(remote.vocab.ignoredWords || [])]);
+    db.vocab.ignoredWords = Array.from(ignored);
+    remote.vocab.words.forEach(w => {
+      const nw = normalizeVocabItem(w);
+      if (nw.kr && !ignored.has(nw.kr)) upsertWordToNotebook(nw, false);
+    });
+  }
+  if (remote.trans) {
+    const tMap = new Map(db.trans.tasks.map(t => [t.id, t]));
+    (remote.trans.tasks || []).forEach(t => { if (t.id && !tMap.has(t.id)) tMap.set(t.id, t); });
+    db.trans.tasks = Array.from(tMap.values());
+    db.trans.drafts = { ...(remote.trans.drafts || {}), ...(db.trans.drafts || {}) };
+    db.trans.myNotes = { ...(remote.trans.myNotes || {}), ...(db.trans.myNotes || {}) };
+    db.trans.statuses = { ...(remote.trans.statuses || {}), ...(db.trans.statuses || {}) };
+  }
+}
+
+async function findExistingCloudGist(token) {
+  const resp = await fetch('https://api.github.com/gists?per_page=50', {
+    headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+  });
+  if (!resp.ok) throw new Error(`GitHub 鉴权失败 (HTTP ${resp.status})，请检查同步码是否正确且勾选了 gist 权限`);
+  const list = await resp.json();
+  const found = (list || []).find(g => g.files && g.files[CLOUD_FILENAME]);
+  return found ? found.id : '';
+}
+
+async function pullFromCloud(notify = false) {
+  if (!cloudCfg.token) {
+    if (notify) showToast('请先填写 GitHub 同步码并点击连接');
+    return false;
+  }
+  if (cloudSyncBusy) return false;
+  cloudSyncBusy = true;
+  updateCloudUi('syncing', '正在从 GitHub 私密云端拉取最新题库与进度...');
+  try {
+    if (!cloudCfg.gistId) {
+      cloudCfg.gistId = await findExistingCloudGist(cloudCfg.token);
+      saveCloudCfg();
+    }
+    if (!cloudCfg.gistId) {
+      updateCloudUi('idle', '云端尚未建立存档，将为你自动上传当前数据创建私密云端存档。');
+      cloudSyncBusy = false;
+      return false;
+    }
+    const resp = await fetch(`https://api.github.com/gists/${cloudCfg.gistId}`, {
+      headers: { 'Authorization': 'Bearer ' + cloudCfg.token, 'Accept': 'application/vnd.github+json' }
+    });
+    if (!resp.ok) throw new Error(`拉取失败 (HTTP ${resp.status})`);
+    const gist = await resp.json();
+    const fileObj = gist.files && gist.files[CLOUD_FILENAME];
+    if (fileObj) {
+      let rawContent = fileObj.content || '';
+      if (fileObj.truncated && fileObj.raw_url) {
+        const rawResp = await fetch(fileObj.raw_url);
+        rawContent = await rawResp.text();
+      }
+      const remoteDB = JSON.parse(rawContent);
+      mergeIncomingDB(remoteDB);
+      if (db.vocab.autoCollectOptions) syncAllOptionWordsFromBank(false);
+      localStorage.setItem(MASTER_KEY, JSON.stringify(db));
+      renderAllModules();
+    }
+    cloudCfg.lastSyncAt = new Date().toLocaleString();
+    saveCloudCfg();
+    updateCloudUi('idle');
+    if (notify) showToast(`☁️ 已从云端合并同步（共 ${db.obj.questions.length} 题、${Object.keys(db.obj.answers).length} 条记录、${db.vocab.words.length} 词）`);
+    return true;
+  } catch (e) {
+    updateCloudUi('err', `✗ 拉取失败：${escapeHtml(e.message)}`);
+    if (notify) showToast('云端拉取失败：' + e.message);
+    return false;
+  } finally {
+    cloudSyncBusy = false;
+  }
+}
+
+async function pushToCloud(notify = false) {
+  if (!cloudCfg.token) {
+    if (notify) showToast('请先填写 GitHub 同步码并点击连接');
+    return false;
+  }
+  if (cloudSyncBusy) return false;
+  cloudSyncBusy = true;
+  updateCloudUi('syncing', '正在上传题库、刷题进度与默写本到私密云端...');
+  try {
+    const payloadStr = JSON.stringify(getSafeBackupCopy());
+    const bodyObj = {
+      description: 'CATTI Level 2 Korean Study Private Cloud Sync (Auto-managed)',
+      public: false,
+      files: { [CLOUD_FILENAME]: { content: payloadStr } }
+    };
+    let resp;
+    if (cloudCfg.gistId) {
+      resp = await fetch(`https://api.github.com/gists/${cloudCfg.gistId}`, {
+        method: 'PATCH',
+        headers: {
+          'Authorization': 'Bearer ' + cloudCfg.token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(bodyObj)
+      });
+    } else {
+      resp = await fetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + cloudCfg.token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(bodyObj)
+      });
+    }
+    if (!resp.ok) throw new Error(`上传失败 (HTTP ${resp.status})`);
+    const resData = await resp.json();
+    if (resData.id) cloudCfg.gistId = resData.id;
+    cloudCfg.lastSyncAt = new Date().toLocaleString();
+    saveCloudCfg();
+    updateCloudUi('idle');
+    if (notify) showToast('☁️ 已安全上传到 GitHub 私密云端！换其他电脑或手机即可同步');
+    return true;
+  } catch (e) {
+    updateCloudUi('err', `✗ 上传失败：${escapeHtml(e.message)}`);
+    if (notify) showToast('云端上传失败：' + e.message);
+    return false;
+  } finally {
+    cloudSyncBusy = false;
+  }
+}
+
+async function connectAndSyncCloud() {
+  const token = document.getElementById('cloud-token-input').value.trim();
+  const gistId = document.getElementById('cloud-gist-input').value.trim();
+  const autoSync = document.getElementById('cloud-auto-chk').checked;
+  if (!token) return alert('请粘贴你的 GitHub 同步码（ghp_ 开头）');
+  cloudCfg.token = token;
+  cloudCfg.gistId = gistId;
+  cloudCfg.autoSync = autoSync;
+  saveCloudCfg();
+
+  // First pull & merge existing cloud gist (if any), then push merged result back
+  await pullFromCloud(false);
+  const ok = await pushToCloud(false);
+  if (ok) {
+    document.getElementById('cloud-gist-input').value = cloudCfg.gistId;
+    showToast(`✓ 三端云同步已打通！当前共 ${db.obj.questions.length} 题、${db.vocab.words.length} 词已上云`);
+  }
+}
+
+function scheduleCloudPush() {
+  if (!cloudCfg.token || !cloudCfg.autoSync) return;
+  clearTimeout(cloudPushTimer);
+  cloudPushTimer = setTimeout(() => { pushToCloud(false); }, 2600);
+}
+
+/* ================= VISUAL MANUAL QUESTION ADD ================= */
+function saveManualObjQuestion() {
+  const cat = document.getElementById('ao-cat').value;
+  const unitName = document.getElementById('ao-unit').value.trim() || (cat === 'vocab' ? '自录词汇' : cat === 'grammar' ? '自录语法' : '自录阅读');
+  const stem = document.getElementById('ao-stem').value.trim();
+  const optA = document.getElementById('ao-a').value.trim();
+  const optB = document.getElementById('ao-b').value.trim();
+  const optC = document.getElementById('ao-c').value.trim();
+  const optD = document.getElementById('ao-d').value.trim();
+  const ans = Number(document.getElementById('ao-ans').value);
+  const inst = document.getElementById('ao-inst').value.trim() || '请选出最恰当的选项。';
+  const exp = document.getElementById('ao-exp').value.trim() || '（自录题目）';
+  const passageRaw = document.getElementById('ao-passage').value.trim();
+
+  if (!stem || !optA || !optB) return alert('请至少填写题干和选项 A、B');
+  const fmtOpt = (L, v) => /^[A-D]\./i.test(v) ? v : `${L}. ${v}`;
+  const options = [fmtOpt('A', optA), fmtOpt('B', optB)];
+  if (optC) options.push(fmtOpt('C', optC));
+  if (optD) options.push(fmtOpt('D', optD));
+
+  const catTitles = { vocab: '第一部分 · 词汇篇', grammar: '第二部分 · 语法篇', reading: '第三部分 · 阅读理解篇' };
+  const qItem = {
+    id: 'custom-' + Date.now(),
+    category: cat,
+    categoryTitle: catTitles[cat] || '综合能力',
+    unit: 'unit_' + unitName.replace(/\s+/g, '_'),
+    unitTitle: unitName,
+    instruction: inst,
+    stem,
+    options,
+    answer: Math.min(ans, options.length - 1),
+    explanation: exp
+  };
+  if (passageRaw) {
+    qItem.passage = passageRaw.split(/\n+/).map(p => `<p>${escapeHtml(p.trim())}</p>`).join('');
+  }
+
+  // If still only showing original demo set, keep them or append
+  db.obj.questions.unshift(qItem);
+  if (db.vocab.autoCollectOptions) collectQuestionOptions(qItem, false, false);
+  db.obj.category = 'all';
+  db.obj.unit = 'all';
+  db.obj.currentIndex = 0;
+  saveDB();
+  renderObjStudio();
+  closeModal('add-obj-modal');
+  ['ao-stem', 'ao-a', 'ao-b', 'ao-c', 'ao-d', 'ao-exp', 'ao-passage'].forEach(id => document.getElementById(id).value = '');
+  showToast('✓ 新题目已保存（并自动同步选项词与云端）！');
+}
+
+loadCloudCfg();
 loadDB();
+if (cloudCfg.token && cloudCfg.autoSync) { setTimeout(() => pullFromCloud(false), 600); }
 </script>
 </body>
 </html>
